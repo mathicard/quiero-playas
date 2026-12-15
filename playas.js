@@ -43,19 +43,73 @@
   // Datos del punto de pronóstico de cada playa (La Paloma si no se indica otro)
   const weatherFor = (b, h) => (h.pts && h.pts[b.point || "paloma"]) || h;
 
-  function scoreBeach(b, hour) {
+  // Actividades. Los puntajes son estimaciones con umbrales ajustables (tablas de abajo).
+  const ACTIVITIES = [
+    { id: "sol", name: "Sol y baño", short: "tomar sol y bañarse" },
+    { id: "surf", name: "Surf", short: "surfear" },
+    { id: "caminar", name: "Caminar", short: "caminar" }
+  ];
+  // Interpolación lineal por tramos: pts = [[x, puntaje], ...] con x creciente
+  const curve = (pts, x) => {
+    if (x <= pts[0][0]) return pts[0][1];
+    for (let i = 1; i < pts.length; i++) {
+      if (x <= pts[i][0]) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; return y0 + (y1 - y0) * (x - x0) / (x1 - x0); }
+    }
+    return pts[pts.length - 1][1];
+  };
+  // Surf: altura de ola en la orilla (m), período (s) y viento efectivo (km/h)
+  const SURF_H = [[0.3, 0], [0.6, 45], [1.0, 85], [1.3, 100], [2.0, 100], [2.8, 50], [3.8, 0]];
+  const SURF_P = [[4, 0], [6, 30], [8, 65], [10, 90], [12, 100]];
+  const SURF_W = [[0, 100], [6, 100], [12, 70], [20, 30], [30, 0]];
+  // Caminar: viento efectivo, temperatura del aire, horas hasta la bajamar, ola en la orilla, UV, nubes
+  const WALK_W = [[0, 100], [12, 100], [22, 60], [35, 0]];
+  const WALK_T = [[8, 0], [14, 40], [19, 85], [22, 100], [26, 100], [30, 50], [35, 0]];
+  const WALK_TIDE = [[0, 100], [2, 85], [4, 50], [6, 20]];
+  const WALK_WAVE = [[0.5, 100], [1.2, 60], [2.0, 20]];
+  const WALK_UV = [[0, 100], [7, 100], [10, 70], [12, 40]];
+
+  const windKind = theta => theta > 120 ? "de tierra" : theta >= 60 ? "de costado" : "de frente";
+  const hoursToLow = h => (h.tideLows && h.tideLows.length) ? Math.min(...h.tideLows.map(l => Math.abs(h.hour - l))) : null;
+
+  function scoreBeach(b, hour, act = "sol") {
     const h = weatherFor(b, hour);
     // Viento: 0° = viene del mar de frente, 180° = viene de tierra
     const wind = Math.max(h.ws, 0.6 * h.wg);
     const theta = angDiff(h.wd, b.face);
     const expo = (1 + Math.cos(rad(theta))) / 2;
+    const kind = windKind(theta);
+    const reach = h.wh != null && h.wvd != null ? Math.max(0, Math.cos(rad(angDiff(h.wvd, b.face)))) : null;
+
+    if (act === "surf") {
+      if (reach == null) return { b, total: 0, kind, effH: null, act, detail: "sin datos de olas" };
+      const effH = h.wh * (0.15 + 0.85 * reach) * b.shelter;       // las playas protegidas casi no reciben mar
+      const effW = wind * (0.35 + 0.65 * expo);                    // el viento de tierra casi no molesta
+      const hS = curve(SURF_H, effH), pS = h.wp == null ? 50 : curve(SURF_P, h.wp), wS = curve(SURF_W, effW);
+      const rain = 1 - 0.3 * clamp((h.pp - 40) / 60, 0, 1);
+      const gate = clamp(hS / 50, 0, 1);                           // sin olas suficientes no hay surf, sea cual sea el viento
+      const total = Math.round((0.5 * hS + 0.15 * pS + 0.35 * wS) * gate * rain);
+      return { b, total, kind, effH, act, detail: "olas ~" + m1(effH) + " m" + (h.wp != null ? " · " + Math.round(h.wp) + " s" : "") + " · viento " + kind };
+    }
+
+    if (act === "caminar") {
+      const effW = wind * (0.3 + 0.7 * expo * b.shelter);
+      const effH = reach == null ? null : h.wh * (0.2 + 0.8 * reach) * b.shelter;
+      const lo = hoursToLow(h);
+      const wS = curve(WALK_W, effW), tS = curve(WALK_T, h.t);
+      const tideS = lo == null ? 60 : curve(WALK_TIDE, lo);
+      const waveS = effH == null ? 70 : curve(WALK_WAVE, effH);
+      const uvS = curve(WALK_UV, h.uv), cS = h.cc <= 70 ? 100 : 100 - (h.cc - 70);
+      const rain = 1 - 0.8 * clamp((h.pp - 15) / 70, 0, 1);
+      const total = Math.round((0.30 * wS + 0.25 * tS + 0.20 * tideS + 0.10 * waveS + 0.10 * uvS + 0.05 * cS) * rain);
+      return { b, total, kind, effH, act, detail: "viento " + kind + (lo != null && lo <= 2 ? " · marea baja" : "") + (effH != null ? " · olas ~" + m1(effH) + " m" : "") };
+    }
+
     const effW = wind * (0.3 + 0.7 * expo * b.shelter);
     const windS = clamp(100 * (WIND_MAX - effW) / (WIND_MAX - WIND_OK), 0, 100);
     // Olas: pegan de frente si vienen desde donde mira la playa; algo siempre entra por refracción
     let waveS = null, effH = null;
-    if (h.wh != null && h.wvd != null) {
-      const d = angDiff(h.wvd, b.face);
-      effH = h.wh * (0.2 + 0.8 * Math.max(0, Math.cos(rad(d)))) * b.shelter;
+    if (reach != null) {
+      effH = h.wh * (0.2 + 0.8 * reach) * b.shelter;
       waveS = clamp(100 * (WAVE_MAX - effH) / (WAVE_MAX - WAVE_OK), 0, 100);
     }
     const beachS = waveS == null ? windS : 0.6 * windS + 0.4 * waveS;
@@ -64,10 +118,31 @@
     const cloudS = clamp(100 - h.cc, 0, 100);
     const rain = 1 - 0.6 * clamp((h.pp - 20) / 80, 0, 1);
     const total = Math.round(beachS * (0.5 + 0.5 * (tempS + cloudS) / 200) * rain);
-    const kind = theta > 120 ? "de tierra" : theta >= 60 ? "de costado" : "de frente";
-    return { b, total, kind, effH };
+    return { b, total, kind, effH, act, detail: "viento " + kind + (effH != null ? " · olas ~" + m1(effH) + " m" : "") };
   }
-  const rankAt = (beaches, h) => beaches.map(b => scoreBeach(b, h)).sort((x, y) => y.total - x.total);
+  const rankAt = (beaches, h, act = "sol") => beaches.map(b => scoreBeach(b, h, act)).sort((x, y) => y.total - x.total);
+
+  // Explicación corta del mejor puesto para surf y caminar (para sol y baño la arma la página)
+  function explain(s, hour) {
+    const h = weatherFor(s.b, hour), n = s.b.name, wind = Math.round(h.ws);
+    if (s.act === "surf") {
+      if (s.effH == null) return "No hay datos de olas en este momento, así que no se puede calcular el puntaje de surf.";
+      let t = "Olas de " + m1(h.wh) + " m mar adentro; en " + n + " llegan ~" + m1(s.effH) + " m.";
+      if (h.wp != null) t += " Período de " + Math.round(h.wp) + " s" + (h.wp < 7 ? " (mar picado, poca fuerza)." : h.wp <= 10 ? " (olas ordenadas)." : " (olas largas y con fuerza).");
+      t += " Viento " + s.kind + " de " + wind + " km/h" + (s.kind === "de tierra" ? ": ayuda a limpiar la ola." : s.kind === "de frente" ? ": la desordena." : ": la ensucia un poco.");
+      if (s.effH < 0.5) t += " Hay poco oleaje para surfear.";
+      if (s.effH > 2.5) t += " Olas grandes: solo con experiencia.";
+      return t;
+    }
+    if (s.act === "caminar") {
+      let t = "Viento del " + dirName(h.wd) + " a " + wind + " km/h (" + s.kind + "), " + Math.round(h.t) + "°C";
+      t += h.t > 30 ? ": calor, mejor temprano o al atardecer." : h.t < 14 ? ": hace fresco, conviene abrigarse." : ": temperatura agradable.";
+      const td = tideText(h);
+      if (td) t += " Marea " + td.dir + ", baja a las " + td.lowText + (hoursToLow(h) <= 2 ? ": hay más arena firme." : ".");
+      return t;
+    }
+    return "";
+  }
 
   async function getJSON(u) { const r = await fetch(u); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }
 
@@ -77,7 +152,7 @@
     const tz = "&timezone=" + encodeURIComponent(TZ) + "&forecast_days=3";
     const wUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + pt.lat + "&longitude=" + pt.lon +
       "&hourly=temperature_2m,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation_probability,uv_index&daily=sunset&wind_speed_unit=kmh" + tz;
-    const mUrl = "https://marine-api.open-meteo.com/v1/marine?latitude=" + pt.mlat + "&longitude=" + pt.mlon + "&hourly=wave_height,wave_direction,sea_surface_temperature,sea_level_height_msl" + tz;
+    const mUrl = "https://marine-api.open-meteo.com/v1/marine?latitude=" + pt.mlat + "&longitude=" + pt.mlon + "&hourly=wave_height,wave_direction,wave_period,sea_surface_temperature,sea_level_height_msl" + tz;
     const [w, m] = await Promise.allSettled([getJSON(wUrl), getJSON(mUrl)]);
     if (w.status !== "fulfilled") throw w.reason;
     const x = w.value.hourly, mar = {}, out = {};
@@ -85,7 +160,7 @@
       const y = m.value.hourly;
       y.time.forEach((t, i) => {
         mar[t] = {
-          wh: y.wave_height?.[i] ?? null, wvd: y.wave_direction?.[i] ?? null,
+          wh: y.wave_height?.[i] ?? null, wvd: y.wave_direction?.[i] ?? null, wp: y.wave_period?.[i] ?? null,
           sst: y.sea_surface_temperature?.[i] ?? null, sl: y.sea_level_height_msl?.[i] ?? null
         };
         if (mar[t].wh == null || mar[t].wvd == null) { mar[t].wh = null; mar[t].wvd = null; }
@@ -107,7 +182,7 @@
       out[t] = {
         t: x.temperature_2m[i], cc: x.cloud_cover[i], ws: x.wind_speed_10m[i], wd: x.wind_direction_10m[i],
         wg: x.wind_gusts_10m[i] ?? x.wind_speed_10m[i], pp: x.precipitation_probability[i] ?? 0, uv: x.uv_index[i] ?? 0,
-        wh: mar[t]?.wh ?? null, wvd: mar[t]?.wvd ?? null, sst: mar[t]?.sst ?? null, sl: mar[t]?.sl ?? null, slUp: mar[t]?.slUp ?? null,
+        wh: mar[t]?.wh ?? null, wvd: mar[t]?.wvd ?? null, wp: mar[t]?.wp ?? null, sst: mar[t]?.sst ?? null, sl: mar[t]?.sl ?? null, slUp: mar[t]?.slUp ?? null,
         sunset: sunset[t.slice(0, 10)] ?? null, tideLows: tide[t.slice(0, 10)] ?? []
       };
     });
@@ -137,5 +212,5 @@
     return new Intl.DateTimeFormat("sv-SE", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date()).replace(" ", "T");
   }
 
-  globalThis.PLAYAS = { TZ, BEACHES, CITIES, tideText, POINTS, weatherFor, scoreBeach, rankAt, fetchForecast, nowLocal, dirName, label, m1, angDiff };
+  globalThis.PLAYAS = { TZ, BEACHES, CITIES, tideText, POINTS, weatherFor, scoreBeach, rankAt, explain, ACTIVITIES, fetchForecast, nowLocal, dirName, label, m1, angDiff };
 })();
