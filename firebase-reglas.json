@@ -1,0 +1,16 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "likes": {
+      ".read": true,
+      "$day": {
+        ".validate": "$day.matches(/^20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]$/)",
+        "$beach": {
+          ".write": true,
+          ".validate": "$beach.matches(/^[a-z-]{3,30}$/) && newData.isNumber() && newData.val() >= 0 && (newData.val() == (data.exists() ? data.val() : 0) + 1 || newData.val() == (data.exists() ? data.val() : 0) - 1)"
+        }
+      }
+    }
+  }
+}

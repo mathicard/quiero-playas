@@ -1,0 +1,50 @@
+# ¿A qué playa vamos? · La Paloma
+
+Página que recomienda la mejor playa de La Paloma, el faro y La Pedrera según el viento, las olas, la temperatura y la nubosidad. Usa los datos gratuitos de [Open-Meteo](https://open-meteo.com/) (CC BY 4.0).
+
+## Archivos
+
+| Archivo | Para qué sirve |
+|---|---|
+| `index.html` | La página |
+| `playas.js` | Lista de playas (orientación y reparo) y cálculo del puntaje. Lo usan la página y el bot |
+| `config.js` | Dirección de la base de Firebase para los "me gusta" |
+| `bot/enviar-ranking.mjs` | Arma el ranking del día y lo manda por Telegram |
+| `.github/workflows/ranking-diario.yml` | Corre el bot todos los días a las 8:17 de Uruguay |
+| `firebase-reglas.json` | Reglas de seguridad para la base de "me gusta" |
+
+## 1. Publicar en GitHub Pages
+
+1. Entrá a github.com (creá una cuenta si no tenés) y tocá **New repository**. Nombre: `quiero-playas`. Marcá **Public**. Crear.
+2. En el repositorio vacío tocá **uploading an existing file**. Arrastrá `index.html`, `playas.js`, `config.js`, `README.md`, `firebase-reglas.json` y la carpeta `bot`. Tocá **Commit changes**.
+3. La carpeta `.github` suele quedar oculta en la computadora. Creala a mano: **Add file → Create new file**, escribí como nombre `.github/workflows/ranking-diario.yml`, pegá el contenido de ese archivo y tocá **Commit changes**.
+4. Andá a **Settings → Pages**. En **Source** elegí **Deploy from a branch**, rama `main`, carpeta `/ (root)`. Guardar.
+5. En uno o dos minutos la página queda en `https://mathicard.github.io/quiero-playas/`.
+
+Para cambiar algo después, abrí el archivo en GitHub, tocá el lápiz, editá y guardá. La página se actualiza sola.
+
+## 2. Activar los "me gusta" (Firebase, gratis)
+
+1. Entrá a [console.firebase.google.com](https://console.firebase.google.com/) con una cuenta de Google y creá un proyecto (podés desactivar Google Analytics).
+2. En el menú, **Realtime Database → Create database**. Elegí una ubicación y arrancá en **modo bloqueado**.
+3. En la pestaña **Rules**, borrá lo que hay, pegá el contenido de `firebase-reglas.json` y tocá **Publish**. Estas reglas dejan leer los votos y solo sumar o restar de a uno.
+4. Copiá la dirección de la base que aparece arriba (algo como `https://quiero-playas-default-rtdb.firebaseio.com`).
+5. En GitHub, editá `config.js` y pegala entre las comillas de `FIREBASE_URL`. Guardar.
+
+Cada teléfono puede dar un "me gusta" por playa por día. No hay usuarios ni contraseñas, así que alguien con mala intención podría inflar los números; para uso familiar alcanza.
+
+## 3. Mensaje diario por Telegram
+
+1. En Telegram, hablale a **@BotFather**, mandá `/newbot` y seguí los pasos. Te da un **token** (guardalo, es secreto).
+2. Creá un grupo con tu familia y agregá el bot. En el grupo mandá `/start@NOMBRE_DE_TU_BOT`.
+3. En el navegador abrí `https://api.telegram.org/botTU_TOKEN/getUpdates`. Buscá `"chat":{"id":` y copiá el número (en grupos empieza con `-`).
+4. En GitHub, **Settings → Secrets and variables → Actions**:
+   - Pestaña **Secrets**, botón **New repository secret**: `TELEGRAM_TOKEN` con el token y `TELEGRAM_CHAT_ID` con el número del grupo.
+   - Pestaña **Variables** (opcional): `SITE_URL` con el link de la página y `FIREBASE_URL` con la dirección de Firebase, para que el mensaje diga cuál fue la playa más votada ayer.
+5. Pestaña **Actions → Ranking diario por Telegram → Run workflow** para probarlo. Si llega el mensaje, desde mañana sale solo cada día cerca de las 8:20.
+
+GitHub puede atrasar unos minutos los envíos programados. Si el repositorio pasa 60 días sin cambios, GitHub pausa el envío diario y te avisa por mail: se vuelve a activar con un clic en la pestaña Actions.
+
+## 4. Ajustar las playas
+
+Las orientaciones iniciales son estimadas. Para corregirlas para todos, editá `face` (grados hacia el mar) y `shelter` (reparo) en `playas.js`. Desde la página también se pueden probar valores en "Ajustar playas", pero eso solo cambia en tu teléfono.
