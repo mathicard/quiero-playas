@@ -11,7 +11,8 @@ Página que recomienda la mejor playa de La Paloma, el faro y La Pedrera según 
 | `config.js` | Dirección de la base de Firebase para los "me gusta" |
 | `bot/enviar-ranking.mjs` | Arma el ranking del día y lo manda por Telegram |
 | `.github/workflows/ranking-diario.yml` | Corre el bot cerca de las 8 y las 15, y a las 19:50 manda un aviso solo si al día siguiente pinta un día ideal |
-| `firebase-reglas.json` | Reglas de seguridad para la base de "me gusta" |
+| `firebase-reglas.json` | Reglas de seguridad de la base: "me gusta" y reportes de la gente |
+| `sw.js` y `manifest.webmanifest` | Permiten instalar la página como app y abrir la última versión sin internet |
 | `bot/fuentes.mjs` | Lee el pronóstico y las advertencias de INUMET y los comunicados de cianobacterias del Ministerio de Ambiente |
 | `.github/workflows/fuentes-oficiales.yml` | Cada 3 horas guarda esas fuentes en `data/oficial.json`, que usa la página |
 
@@ -25,15 +26,15 @@ Página que recomienda la mejor playa de La Paloma, el faro y La Pedrera según 
 
 Para cambiar algo después, abrí el archivo en GitHub, tocá el lápiz, editá y guardá. La página se actualiza sola.
 
-## 2. Activar los "me gusta" (Firebase, gratis)
+## 2. Activar los "me gusta" y los reportes (Firebase, gratis)
 
 1. Entrá a [console.firebase.google.com](https://console.firebase.google.com/) con una cuenta de Google y creá un proyecto (podés desactivar Google Analytics).
 2. En el menú, **Realtime Database → Create database**. Elegí una ubicación y arrancá en **modo bloqueado**.
-3. En la pestaña **Rules**, borrá lo que hay, pegá el contenido de `firebase-reglas.json` y tocá **Publish**. Estas reglas dejan leer los votos y solo sumar o restar de a uno.
+3. En la pestaña **Rules**, borrá lo que hay, pegá el contenido de `firebase-reglas.json` y tocá **Publish**. Estas reglas dejan leer los votos y solo sumar o restar de a uno, y dejan agregar reportes de "cómo está ahora" (agua, gente, viento, medusas) que no se pueden modificar ni borrar. Si ya tenías reglas anteriores, volvé a pegar este archivo para activar los reportes.
 4. Copiá la dirección de la base que aparece arriba (algo como `https://quiero-playas-default-rtdb.firebaseio.com`).
 5. En GitHub, editá `config.js` y pegala entre las comillas de `FIREBASE_URL`. Guardar.
 
-Cada teléfono puede dar un "me gusta" por playa por día. No hay usuarios ni contraseñas, así que alguien con mala intención podría inflar los números; para uso familiar alcanza.
+Cada teléfono puede dar un "me gusta" por playa por día y un reporte de cada tipo por playa por hora. No hay usuarios ni contraseñas, así que alguien con mala intención podría inflar los números; para uso familiar alcanza.
 
 ## 3. Mensaje diario por Telegram
 

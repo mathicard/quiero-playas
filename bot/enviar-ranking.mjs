@@ -172,7 +172,7 @@ async function mensajeAviso(todas, today, f) {
 export async function armarMensaje() {
   const now = P.nowLocal(), today = now.slice(0, 10);
   const turno = elegirTurno(now);
-  const [todas, f] = await Promise.all([P.fetchForecast(), obtenerFuentes().catch(() => null)]);
+  const [todas, f] = await Promise.all([P.fetchForecast(3), obtenerFuentes().catch(() => null)]);
   return turno === "aviso" ? mensajeAviso(todas, today, f) : mensajeTurno(todas, today, turno, f);
 }
 

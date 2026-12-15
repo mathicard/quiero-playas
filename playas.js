@@ -148,8 +148,8 @@
 
   // Devuelve las horas de 8 a 20 de hoy y los dos días siguientes, con viento, tiempo y olas.
   // Los campos de primer nivel son de La Paloma; h.pts tiene los datos de cada punto.
-  async function fetchPoint(pt) {
-    const tz = "&timezone=" + encodeURIComponent(TZ) + "&forecast_days=3";
+  async function fetchPoint(pt, nDays) {
+    const tz = "&timezone=" + encodeURIComponent(TZ) + "&forecast_days=" + nDays;
     const wUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + pt.lat + "&longitude=" + pt.lon +
       "&hourly=temperature_2m,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation_probability,uv_index&daily=sunset&wind_speed_unit=kmh" + tz;
     const mUrl = "https://marine-api.open-meteo.com/v1/marine?latitude=" + pt.mlat + "&longitude=" + pt.mlon + "&hourly=wave_height,wave_direction,wave_period,sea_surface_temperature,sea_level_height_msl" + tz;
@@ -189,9 +189,9 @@
     return { times: x.time, byTime: out };
   }
 
-  async function fetchForecast() {
+  async function fetchForecast(nDays = 7) {
     const names = Object.keys(POINTS);
-    const res = await Promise.allSettled(names.map(n => fetchPoint(POINTS[n])));
+    const res = await Promise.allSettled(names.map(n => fetchPoint(POINTS[n], nDays)));
     if (res[0].status !== "fulfilled") throw res[0].reason;   // sin La Paloma no hay página
     const base = res[0].value;
     return base.times.map(t => {

@@ -110,6 +110,10 @@ main{padding-block:22px 8px}
 .stat b{font-family:var(--disp);font-size:19px;line-height:1.15}
 </style>
 <main class="wrap">
+  <div class="install card" id="install" hidden role="region" aria-label="Instalar la app">
+    <div class="it"><b>Instalá Quiero Playas</b><span id="installTxt"></span></div>
+    <div class="ib"><button type="button" id="installGo" class="share">Instalar</button><button type="button" id="installNo" class="later">Ahora no</button></div>
+  </div>
   <div id="avisos"></div>
   <div id="msg" class="msg">Cargando pronóstico…</div>
   <div id="content" hidden>
@@ -198,10 +202,23 @@ main{padding-block:22px 8px}
 .cfg .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .cfg .btns button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 16px;min-height:44px}
 </style>
+  <section class="card panel" id="weekCard">
+    <h2 id="weekTitle">Los próximos 7 días</h2>
+    <p class="note" id="weekNote"></p>
+    <div class="week" id="week"></div>
+  </section>
   <section class="card panel" id="hrsCard">
     <h2>Temperatura y nubosidad por hora</h2>
     <p class="note" id="hrsNote"></p>
     <div class="hrs" id="hrs" role="group" aria-label="Pronóstico por hora"></div>
+  </section>
+  <section class="card panel" id="repCard" hidden>
+    <h2>¿Cómo está ahora?</h2>
+    <p class="note">Si estás en la playa, contá qué ves. Los reportes de las últimas 3 horas aparecen en el ranking, y sirven para completar lo que el pronóstico no sabe.</p>
+    <label class="replabel" for="repBeach">Playa</label>
+    <select id="repBeach" class="repsel"></select>
+    <div class="repchips" id="repChips" role="group" aria-label="Qué ves en la playa"></div>
+    <p class="note" id="repMsg" role="status" aria-live="polite"></p>
   </section>
   <div class="two">
     <section class="card panel">
@@ -245,6 +262,7 @@ footer p{margin:4px 0}
 <footer>
   <div class="wrap">
     <p>Datos del tiempo y del oleaje: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). Se actualiza cada vez que abrís la página. La marea es aproximada: el modelo tiene poca precisión junto a la costa.</p>
+    <p><button type="button" class="linkbtn" id="installLink">Instalar Quiero Playas como app</button></p>
     <p>¿Querés el ranking en el celular todos los días? <a href="https://t.me/quieroPlayasBot" target="_blank" rel="noopener">Abrí el bot de Telegram</a>.</p>
     <p>El puntaje es una guía. Respetá siempre las banderas y las indicaciones de los guardavidas.</p>
     <p id="updated"></p>
@@ -299,6 +317,42 @@ footer{background:transparent!important;color:var(--soft)!important;border-top:1
 .hrs svg{color:var(--sea-acc)}
 .hrs .cc{font-size:12px;color:var(--soft)}
 .hrs .past{opacity:.45}
+#weekCard{margin-top:20px}
+#days{overflow-x:auto;max-width:100%;scrollbar-width:none}
+#days::-webkit-scrollbar{display:none}
+#days button{flex:none;white-space:nowrap}
+.week{display:grid;gap:6px;margin-top:12px}
+.week button{display:grid;grid-template-columns:minmax(70px,.7fr) minmax(0,1.5fr) 52px minmax(160px,.9fr);align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:14px;padding:9px 10px;color:var(--ink);font:inherit;cursor:pointer}
+.week button:hover,.week button[aria-pressed=true]{background:var(--gl,var(--card));border-color:var(--gl-line,var(--line))}
+.week button:focus-visible{outline:3px solid #ffb703;outline-offset:1px}
+.week .wd{font-weight:800}
+.week .wd small{display:block;font-weight:600;font-size:12px;color:var(--soft)}
+.week .wb b{display:block;font-weight:700}
+.week .wb small{display:block;font-size:12px;color:var(--soft)}
+.week .wv{font:800 16px/1 var(--disp);color:#fff;border-radius:11px;padding:7px 10px;min-width:44px;text-align:center}
+.week .wt{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--soft);white-space:nowrap}
+.week .wt svg{color:var(--sea-acc)}
+.week .best{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#0e8f8f}
+.week .far{opacity:.8}
+@media(max-width:620px){.week button{grid-template-columns:minmax(64px,.7fr) minmax(0,1.3fr) 52px;row-gap:2px}.week .wt{grid-column:1/-1}}
+#repCard{margin-top:20px}
+.replabel{display:block;font-size:13px;font-weight:700;color:var(--soft);margin:12px 0 4px}
+.repsel{width:100%;max-width:320px;min-height:44px;border-radius:12px;border:1px solid var(--gl-line,var(--line));background:var(--gl,var(--card));color:var(--ink);font:600 16px "Inter",system-ui,sans-serif;padding:8px 12px}
+.repchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.repchips button{display:inline-flex;align-items:center;gap:8px;min-height:44px;border-radius:999px;border:1px solid var(--gl-line,var(--line));background:var(--gl,var(--card));color:var(--ink);font:700 14px "Inter",system-ui,sans-serif;padding:8px 14px;cursor:pointer}
+.repchips button[aria-pressed=true]{background:var(--ocean,#0a3d62);color:#fff;border-color:transparent}
+:root[data-theme=dark] .repchips button[aria-pressed=true]{background:#fff;color:#0b2236}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .repchips button[aria-pressed=true]{background:#fff;color:#0b2236}}
+.repchips button:focus-visible,.repsel:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+.rep{display:block;margin-top:3px;font-size:12px;color:var(--ink);font-weight:600}
+.install{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 18px;margin-bottom:16px}
+.install .it b{display:block;font-family:var(--disp);font-size:17px}
+.install .it span{display:block;font-size:14px;color:var(--soft);margin-top:2px;max-width:42em}
+.install .ib{display:flex;gap:8px;align-items:center}
+.install .later{background:transparent;border:0;color:var(--soft);font:700 14px "Inter",system-ui,sans-serif;min-height:44px;padding:0 10px;cursor:pointer;text-decoration:underline}
+.install .share{cursor:pointer}
+.install[hidden],.install [hidden]{display:none!important}
+footer .linkbtn{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 </style>
 <script src="config.js?v=7"></script>
 <script src="playas.js?v=7"></script>
@@ -330,7 +384,7 @@ function save(){
 const slug=c=>c.toLowerCase().replace(/\s+/g,"-");
 let city=(()=>{const hsh=location.hash.slice(1);const f=P.CITIES.find(c=>slug(c)===hsh);if(f)return f;try{const v=localStorage.getItem(CITY_KEY);if(v==="todas"||P.CITIES.includes(v))return v}catch(e){}return "todas"})();
 const ACTS=P.ACTIVITIES, ACT_ICON={sol:"☀️",surf:"🏄",caminar:"🚶"};
-let act=(()=>{try{const v=localStorage.getItem(ACT_KEY);if(ACTS.some(a=>a.id===v))return v}catch(e){}return "sol"})();
+let act=(()=>{try{const q=new URLSearchParams(location.search).get("act");if(ACTS.some(a=>a.id===q))return q}catch(e){}try{const v=localStorage.getItem(ACT_KEY);if(ACTS.some(a=>a.id===v))return v}catch(e){}return "sol"})();
 const actInfo=()=>ACTS.find(a=>a.id===act);
 const visible=()=>city==="todas"?beaches:beaches.filter(b=>b.city===city);
 const rankAt=h=>P.rankAt(visible(),h,act);
@@ -389,6 +443,14 @@ function renderOficial(){
   $("links").innerHTML=LINKS.map(([u,t,d])=>`<a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join("");
 }
 
+function dayShort(d,i){
+  if(i===0) return "Hoy";
+  if(i===1) return "Mañana";
+  const [y,m,dd]=d.split("-").map(Number);
+  const w=new Date(y,m-1,dd).toLocaleDateString("es-UY",{weekday:"short"}).replace(".","");
+  return w.charAt(0).toUpperCase()+w.slice(1)+" "+dd;
+}
+function dateTxt(d){const [y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd).toLocaleDateString("es-UY",{day:"numeric",month:"short"}).replace(".","")}
 function dayLabel(d,i){
   if(i===0) return "Hoy";
   if(i===1) return "Mañana";
@@ -435,6 +497,87 @@ function likeBtn(b){
   return `<button type="button" class="like" data-like="${esc(b.id)}" aria-pressed="${on}" aria-label="${on?"Quitar me gusta de":"Me gusta"} ${esc(b.name)} hoy, ${n} en total">${HEART}<span>${n}</span></button>`;
 }
 
+
+// Reportes de la gente ("cómo está ahora"): se guardan en Firebase con la hora del servidor y se muestran las últimas 3 horas
+const REP=[
+  {k:"agua-clara",ico:"💧",txt:"Agua clara"},{k:"agua-turbia",ico:"🌫️",txt:"Agua turbia",warn:1},
+  {k:"gente-poca",ico:"🙂",txt:"Poca gente"},{k:"gente-mucha",ico:"👥",txt:"Mucha gente"},
+  {k:"viento-calmo",ico:"🍃",txt:"Sin viento"},{k:"viento-molesto",ico:"💨",txt:"Viento molesto"},
+  {k:"medusas",ico:"🪼",txt:"Medusas",warn:1},{k:"verdin",ico:"🌿",txt:"Verdín o algas",warn:1}
+];
+const REP_WINDOW=3*3600e3, REP_COOLDOWN=3600e3, REP_KEY="playas-lp-rep";
+let reps={}, repSel=null;
+const repsSent=()=>{try{const o=JSON.parse(localStorage.getItem(REP_KEY)||"{}");return o.day===today()?o:{day:today(),s:{}}}catch(e){return {day:today(),s:{}}}};
+function repsSave(o){try{localStorage.setItem(REP_KEY,JSON.stringify(o))}catch(e){}}
+async function loadReps(){
+  if(!FB) return;
+  try{
+    const r=await fetch(FB+"/reportes/"+today()+".json",{cache:"no-store"});
+    if(!r.ok) return;
+    const o=(await r.json())||{}, out={};
+    Object.entries(o).forEach(([b,v])=>{out[b]=Object.values(v||{}).filter(x=>x&&typeof x.k==="string"&&typeof x.t==="number")});
+    reps=out; if(H.length) render();
+  }catch(e){}
+}
+function repTally(id){
+  const lim=Date.now()-REP_WINDOW, c={};
+  (reps[id]||[]).forEach(x=>{if(x.t>=lim) c[x.k]=(c[x.k]||0)+1});
+  return c;
+}
+function repLine(id){
+  const c=repTally(id), a=REP.filter(r=>c[r.k]);
+  return a.length?`<span class="rep">Últimas 3 h: ${a.map(r=>`${r.ico} ${esc(r.txt)}${c[r.k]>1?" ×"+c[r.k]:""}`).join(" · ")}</span>`:"";
+}
+function repWarn(id,name){
+  const c=repTally(id), w=REP.filter(r=>r.warn&&c[r.k]>=2).map(r=>r.txt.toLowerCase());
+  return w.length?` Ojo: en las últimas 3 horas ${w.join(" y ")} en ${name}, según reportes de la gente.`:"";
+}
+function renderRep(top){
+  const card=$("repCard");
+  const on=!!FB&&selDay===days[0];
+  card.hidden=!on; if(!on) return;
+  const vis=visible();
+  if(!vis.some(b=>b.id===repSel)) repSel=top.id;
+  const sel=$("repBeach"), sig=vis.map(b=>b.id).join(",");
+  if(sel.dataset.sig!==sig){sel.innerHTML=vis.map(b=>`<option value="${esc(b.id)}">${esc(b.name)}</option>`).join("");sel.dataset.sig=sig}
+  sel.value=repSel;
+  const sent=repsSent().s, c=repTally(repSel), now=Date.now();
+  $("repChips").innerHTML=REP.map(r=>{const done=sent[repSel+"|"+r.k]&&now-sent[repSel+"|"+r.k]<REP_COOLDOWN;return `<button type="button" data-k="${r.k}" aria-pressed="${!!done}">${r.ico} ${esc(r.txt)}${c[r.k]?` <small>(${c[r.k]})</small>`:""}</button>`}).join("");
+}
+async function sendRep(k){
+  const id=repSel, o=repsSent(), key=id+"|"+k, now=Date.now();
+  if(o.s[key]&&now-o.s[key]<REP_COOLDOWN){$("repMsg").textContent="Ya lo informaste hace poco. ¡Gracias!";return}
+  o.s[key]=now; repsSave(o);
+  (reps[id]=reps[id]||[]).push({k,t:now});
+  $("repMsg").textContent="¡Gracias! Tu reporte ya aparece en el ranking."; render();
+  try{
+    const r=await fetch(FB+"/reportes/"+today()+"/"+id+".json",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({k,t:{".sv":"timestamp"}})});
+    if(!r.ok) throw new Error("HTTP "+r.status);
+  }catch(e){
+    delete o.s[key]; repsSave(o); reps[id]=(reps[id]||[]).filter(x=>!(x.k===k&&x.t===now));
+    $("repMsg").textContent="No se pudo enviar el reporte. Probá de nuevo en un rato."; render();
+  }
+  loadReps();
+}
+
+// Resumen de la semana: mejor playa de cada día según la actividad elegida (promedio de 10 a 18 h)
+function renderWeek(){
+  const vis=visible(), now=P.nowLocal().slice(0,13);
+  const rows=days.map((d,di)=>{
+    let hs=H.filter(h=>h.day===d&&h.hour>=10&&h.hour<=18&&!(di===0&&h.time.slice(0,13)<now));
+    if(!hs.length) hs=H.filter(h=>h.day===d&&!(di===0&&h.time.slice(0,13)<now));
+    if(!hs.length) return null;
+    const avg=vis.map(b=>({b,a:Math.round(hs.reduce((t,h)=>t+P.scoreBeach(b,h,act).total,0)/hs.length)})).sort((x,y)=>y.a-x.a)[0];
+    const ws=hs.map(h=>P.weatherFor(avg.b,h));
+    return {d,di,b:avg.b,a:avg.a,tmax:Math.round(Math.max(...ws.map(w=>w.t))),tmin:Math.round(Math.min(...ws.map(w=>w.t))),cc:Math.round(ws.reduce((t,w)=>t+w.cc,0)/ws.length),pp:Math.max(...ws.map(w=>w.pp)),n:hs.length};
+  }).filter(Boolean);
+  if(!rows.length){$("week").innerHTML="";return}
+  const top=rows.reduce((a,b)=>b.a>a.a?b:a);
+  $("weekTitle").textContent="Los próximos "+rows.length+" días";
+  $("weekNote").textContent=`Mejor día para ${actInfo().short}: ${dayLabel(top.d,top.di)} en ${top.b.name} (${top.a}). Promedio de 10 a 18 h. Más allá de 3 días el pronóstico es menos preciso.`;
+  $("week").innerHTML=rows.map(r=>`<button type="button" data-d="${esc(r.d)}" aria-pressed="${r.d===selDay}" class="${r.di>=4?"far":""}" aria-label="${esc(dayLabel(r.d,r.di))}: ${esc(r.b.name)}, puntaje ${r.a}, máxima ${r.tmax} grados, lluvia hasta ${r.pp} por ciento"><span class="wd">${esc(dayShort(r.d,r.di))}${r===top?'<small class="best">Mejor día</small>':`<small>${esc(dateTxt(r.d))}</small>`}</span><span class="wb"><b>${esc(r.b.name)}</b><small>${esc(r.b.city)}</small></span><span class="wv" style="background:${color(r.a)}">${r.a}</span><span class="wt">${skyIco(r.cc,18)}${r.tmin}° a ${r.tmax}°${r.pp>=30?" · lluvia "+r.pp+"%":""}</span></button>`).join("");
+}
+
 // Temperatura y nubosidad hora por hora del día elegido (en el punto de la playa destacada)
 const SKY={
   sun:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>',
@@ -461,7 +604,7 @@ function renderHours(idx,beach){
 function render(){
   $("acts").innerHTML=ACTS.map(a=>`<button type="button" data-a="${esc(a.id)}" aria-pressed="${a.id===act}"><span aria-hidden="true">${ACT_ICON[a.id]}</span>${esc(a.name)}</button>`).join("");
   $("cities").innerHTML=[["todas","Todas"],...P.CITIES.map(c=>[c,c])].map(([v,t])=>`<button type="button" data-c="${esc(v)}" aria-pressed="${v===city}">${esc(t)}</button>`).join("");
-  $("days").innerHTML=days.map((d,i)=>`<button type="button" data-d="${esc(d)}" aria-pressed="${d===selDay}">${esc(dayLabel(d,i))}</button>`).join("");
+  $("days").innerHTML=days.map((d,i)=>`<button type="button" data-d="${esc(d)}" aria-pressed="${d===selDay}">${esc(dayShort(d,i))}</button>`).join("");
   const now=P.nowLocal().slice(0,13);
   const idxs=H.map((h,i)=>i).filter(i=>H[i].day===selDay&&!(H[i].day===days[0]&&H[i].time.slice(0,13)<now));
   if(!idxs.includes(selIdx)) selIdx=idxs[0];
@@ -474,6 +617,7 @@ function render(){
   $("bestScore").innerHTML=`${top.total} <small>${esc(label(top.total))}</small>`;
   let why=act!=="sol"?P.explain(top,hh):`Viento del ${dirName(h.wd)} a ${Math.round(h.ws)} km/h (ráfagas ${Math.round(h.wg)}): en ${top.b.name} sopla ${top.kind}`+(top.kind==="de frente"?" desde el mar.":".");
   if(act==="sol"&&top.effH!=null) why+=` Olas de ${m1(h.wh)} m mar adentro; en la orilla, alrededor de ${m1(top.effH)} m.`;
+  why+=repWarn(top.b.id,top.b.name);
   if(h.pp>40) why+=` Ojo: ${h.pp}% de probabilidad de lluvia.`;
   if(top.b.lowTide&&tide&&tide.isLow) why+=` Marea baja: ${top.b.lowTide}.`;
   $("why").textContent=why;
@@ -494,7 +638,7 @@ function render(){
   $("rank").innerHTML=r.map(s=>{
     const w=P.weatherFor(s.b,hh), td=P.tideText(w);
     const extra=s.b.lowTide&&td?.isLow?" · "+esc(s.b.lowTide):"";
-    return `<div class="item"><div class="v" style="background:${color(s.total)}">${s.total}</div><div class="n"><b>${esc(s.b.name)}</b><a href="${esc(maps(s.b))}" target="_blank" rel="noopener">Cómo llegar</a><small>${esc(s.b.city)} · ${esc(s.detail)}${extra}</small></div>${likeBtn(s.b)||"<span></span>"}<div class="bar"><i style="width:${s.total}%;background:${color(s.total)}"></i></div></div>`;
+    return `<div class="item"><div class="v" style="background:${color(s.total)}">${s.total}</div><div class="n"><b>${esc(s.b.name)}</b><a href="${esc(maps(s.b))}" target="_blank" rel="noopener">Cómo llegar</a><small>${esc(s.b.city)} · ${esc(s.detail)}${extra}</small>${repLine(s.b.id)}</div>${likeBtn(s.b)||"<span></span>"}<div class="bar"><i style="width:${s.total}%;background:${color(s.total)}"></i></div></div>`;
   }).join("");
 
   const dayIdx=H.map((x,i)=>i).filter(i=>H[i].day===selDay);
@@ -503,6 +647,8 @@ function render(){
   $("dayTitle").textContent=`Mejor hora: ${H[bestH.i].hour}:00 en ${bestH.s.b.name}`;
   $("cols").innerHTML=tops.map(t=>`<button type="button" data-i="${t.i}" aria-label="${H[t.i].hour} horas: ${esc(t.s.b.name)}, ${t.s.total}"><i style="height:${Math.max(4,t.s.total)}%;background:${color(t.s.total)};opacity:${t.i===selIdx?1:.5}"></i><span>${H[t.i].hour}</span></button>`).join("");
 
+  renderWeek();
+  renderRep(top.b);
   renderHours(dayIdx,top.b);
   drawMap(hh,r);
   renderCfg();
@@ -576,7 +722,11 @@ function renderCfg(){
 
 $("acts").addEventListener("click",e=>{const a=e.target.closest("button")?.dataset.a;if(!a||a===act)return;act=a;try{localStorage.setItem(ACT_KEY,a)}catch(err){}if(H.length)render()});
 $("cities").addEventListener("click",e=>{const c=e.target.closest("button")?.dataset.c;if(!c)return;city=c;delete $("mapwrap").dataset.centered;try{localStorage.setItem(CITY_KEY,c)}catch(err){}history.replaceState(null,"",c==="todas"?location.pathname+location.search:"#"+slug(c));if(H.length)render()});
-$("days").addEventListener("click",e=>{const d=e.target.closest("button")?.dataset.d;if(!d)return;selDay=d;const now=P.nowLocal().slice(0,13);const i=H.findIndex(h=>h.day===d&&h.hour===12&&h.time.slice(0,13)>=now);selIdx=i>=0?i:H.findIndex(h=>h.day===d);render()});
+const pickDay=d=>{selDay=d;const now=P.nowLocal().slice(0,13);const i=H.findIndex(h=>h.day===d&&h.hour===12&&h.time.slice(0,13)>=now);selIdx=i>=0?i:H.findIndex(h=>h.day===d);render()};
+$("days").addEventListener("click",e=>{const d=e.target.closest("button")?.dataset.d;if(d)pickDay(d)});
+$("repChips").addEventListener("click",e=>{const k=e.target.closest("button")?.dataset.k;if(k)sendRep(k)});
+$("repBeach").addEventListener("change",e=>{repSel=e.target.value;$("repMsg").textContent="";renderRep({id:repSel})});
+$("week").addEventListener("click",e=>{const d=e.target.closest("button")?.dataset.d;if(d){pickDay(d);window.scrollTo({top:0,behavior:"smooth"})}});
 const pickHour=e=>{const i=e.target.closest("button")?.dataset.i;if(i==null)return;selIdx=+i;render()};
 $("hrs").addEventListener("click",pickHour);
 $("hours").addEventListener("click",pickHour);
@@ -599,7 +749,33 @@ $("share").addEventListener("click",async()=>{
 renderCfg();
 renderOficial();
 init();
+// Instalar como app: Chrome y Android ofrecen un botón; en iPhone hay que usar "Agregar a inicio" desde Compartir
+const INSTALL_KEY="playas-lp-install";
+const isStandalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+let installEv=null;
+const installDismissed=()=>{try{return Date.now()-(+localStorage.getItem(INSTALL_KEY)||0)<14*864e5}catch(e){return false}};
+function showInstall(force){
+  if(isStandalone) return;
+  if(!force&&installDismissed()) return;
+  const txt=installEv?"Se abre más rápido, ocupa una sola pantalla y queda en el inicio de tu celular, como una app más."
+    :isIOS?"En el iPhone: tocá el botón Compartir (el cuadrado con una flecha hacia arriba) y elegí \"Agregar a inicio\"."
+    :"Abrí el menú de tu navegador y elegí \"Instalar app\" o \"Agregar a la pantalla de inicio\".";
+  $("installTxt").textContent=txt;
+  $("installGo").hidden=!installEv;
+  $("install").hidden=false;
+}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEv=e;showInstall()});
+window.addEventListener("appinstalled",()=>{installEv=null;$("install").hidden=true});
+$("installGo").addEventListener("click",async()=>{if(!installEv)return;installEv.prompt();try{await installEv.userChoice}catch(e){}installEv=null;$("install").hidden=true});
+$("installNo").addEventListener("click",()=>{try{localStorage.setItem(INSTALL_KEY,String(Date.now()))}catch(e){}$("install").hidden=true});
+$("installLink").addEventListener("click",()=>{if(isStandalone){$("installTxt").textContent="Ya estás usando la app instalada.";$("installGo").hidden=true;$("install").hidden=false;return}showInstall(true);$("install").scrollIntoView({behavior:"smooth",block:"center"})});
+if(isIOS&&!isStandalone) showInstall();
+if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+
 loadLikes();
+loadReps();
+setInterval(loadReps,5*60e3);
 loadOficial();
 setInterval(loadLikes,60000);
 }
