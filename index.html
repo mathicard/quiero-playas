@@ -67,6 +67,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 .hours button{flex:none;scroll-snap-align:start;background:rgba(255,255,255,.08);color:#fff;border:0;border-radius:12px;padding:6px 8px 7px;min-width:54px;min-height:50px;text-align:center;box-shadow:inset 0 -3px 0 var(--c,transparent)}
 .hours button b{display:block;font-size:14px}
 .hours button span{display:block;font-size:12px;opacity:.8}
+.hours button small{display:flex;align-items:center;justify-content:center;gap:2px;margin-top:3px;font-size:11px;font-weight:600;white-space:nowrap;opacity:.9}
+.hours button small svg{flex:none}
 .hours button[aria-pressed=true]{background:#fff;color:#0b2236}
 </style>
 <header class="top">
@@ -440,7 +442,7 @@ const SKY={
   cloud:'<path d="M7 19h10.5a4 4 0 0 0 .4-8 6 6 0 0 0-11.4 1.4A3.4 3.4 0 0 0 7 19z"/>'
 };
 const sky=cc=>cc<25?"sun":cc<60?"part":"cloud";
-const skyIco=cc=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SKY[sky(cc)]}</svg>`;
+const skyIco=(cc,z=24)=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SKY[sky(cc)]}</svg>`;
 function renderHours(idx,beach){
   const rows=idx.map(i=>({i,hr:H[i].hour,w:P.weatherFor(beach,H[i])}));
   const ts=rows.map(r=>r.w.t), min=Math.min(...ts), max=Math.max(...ts);
@@ -463,7 +465,7 @@ function render(){
   const now=P.nowLocal().slice(0,13);
   const idxs=H.map((h,i)=>i).filter(i=>H[i].day===selDay&&!(H[i].day===days[0]&&H[i].time.slice(0,13)<now));
   if(!idxs.includes(selIdx)) selIdx=idxs[0];
-  $("hours").innerHTML=idxs.map(i=>{const best=rankAt(H[i])[0];return `<button type="button" data-i="${i}" aria-pressed="${i===selIdx}" style="--c:${color(best.total)}"><b>${H[i].hour} h</b><span>${best.total}</span></button>`}).join("");
+  $("hours").innerHTML=idxs.map(i=>{const best=rankAt(H[i])[0], w=P.weatherFor(best.b,H[i]);return `<button type="button" data-i="${i}" aria-pressed="${i===selIdx}" style="--c:${color(best.total)}" aria-label="${H[i].hour} horas, puntaje ${best.total}, ${Math.round(w.t)} grados, ${Math.round(w.cc)} por ciento de nubes"><b>${H[i].hour} h</b><span>${best.total}</span><small>${Math.round(w.t)}° ${skyIco(w.cc,12)}${Math.round(w.cc)}%</small></button>`}).join("");
 
   const hh=H[selIdx], r=rankAt(hh), top=r[0], h=P.weatherFor(top.b,hh), tide=P.tideText(h);
   $("when").textContent=dayLabel(hh.day,days.indexOf(hh.day))+" a las "+hh.hour+":00 · la mejor opción para "+actInfo().short+(city==="todas"?"":" en "+city);
