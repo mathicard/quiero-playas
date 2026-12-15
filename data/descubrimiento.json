@@ -1,261 +1,327 @@
 {
-  "fecha": "2026-12-15T14:58:19.698Z",
-  "robots": {
-    "status": 200,
-    "texto": "<!DOCTYPE html><html lang=\"es\" dir=\"ltr\" prefix=\"content: http://purl.org/rss/1.0/modules/content/ dc: http://purl.org/dc/terms/ foaf: http://xmlns.com/foaf/0.1/ og: http://ogp.me/ns# rdfs: http://www.w3.org/2000/01/rdf-schema# schema: http://schema.org/ sioc: http://rdfs.org/sioc/ns# sioct: http://rdfs.org/sioc/types# skos: http://www.w3.org/2004/02/skos/core# xsd: http://www.w3.org/2001/XMLSchema# \"><head><meta charset=\"utf-8\" /><link rel=\"canonical\" href=\"https://www.gub.uy/ministerio-ambiente/\" /><link rel=\"shortlink\" href=\"https://www.gub.uy/ministerio-ambiente/\" /><link rel=\"image_src\" href=\"https://www.gub.uy/ministerio-ambiente/profiles/custom/gub_uy/modules/custom/portal_base_share_social_media/assets/img/gubuy.png\" /><meta property=\"og:site_name\" content=\"Ministerio de Ambiente\" /><meta property=\"og:type\" content=\"website\" /><meta property=\"og:url\" content=\"https://www.gub.uy/ministerio-ambiente/inicio\" /><meta property=\"og:title\" content=\"Ministerio de Ambiente\" /><meta property=\"og:image\" content=\"https://www.gub.uy/ministerio-ambiente/profiles/custom/gub_uy/modules/custom/portal_base_share_social_media/assets/img/gubuy.png\" /><meta name=\"twitter:card\" content=\"summary_large_image\" /><meta name=\"twitter:title\" content=\"Ministerio de Ambiente\" /><meta name=\"twitter:image\" content=\"https://www.gub.uy/ministerio-ambiente/profiles/custom/gub_uy/modules/custom/portal_base_share_social_media/assets/img/gubuy.png\" /><meta name=\"google-site-verification\" content=\"nrOLcm0_aZyQbPMw8U9Rnc5HCcRsXna77YiaZtGfdQQ\" /><meta name=\"MobileOptimized\" content=\"width\" /><meta name=\"HandheldFriendly\" content=\"true\" /><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" /><link rel=\"shortcut icon\" type=\"image/ico\" href=\"https://www.gub.uy/ministerio-ambiente/themes/custom/portalbase/favicon.ico?v=4\" /><link rel=\"icon\" type=\"image/png\" href=\"https://www.gub.uy/ministerio-ambiente/themes/custom/portalbase/favicon-512.png?v=4\" /><link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"https://www.gub.uy/ministerio-ambiente/themes/custom/portalbase/favicon-192.png?v=4\" /><link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"https://www.gub.uy/ministerio-ambiente/themes/custom/portalbase/favicon-180.png?v=4\" /><link rel=\"icon\" href=\"/ministerio-ambiente/themes/custom/starterkits/favicon.ico\" type=\"image/vnd.microsoft.icon\" /><link rel=\"alternate\" hreflang=\"es\" href=\"https://www.gub.uy/ministerio-ambiente/\" /><title>Ministerio de Ambiente - GUB.UY</title><link rel=\"stylesheet\" media=\"all\" href=\"/ministerio-ambiente/sites/ministerio-ambiente/files/css/optimized/css_OrHcSjAubQib1RG2ufGkW-owtpW_jeyKBk-4HEqrWoQ.bdIpa5w-SpPt0JhBe2BKtYBJVeQyX8LVbCrl18AGKuc.css?tpx8ui\" /><link rel=\"stylesheet\" media=\"all\" href=\"/ministerio-ambiente/sites/ministerio-ambiente/files/css/optimized/css_xjDNdympdMChKrJAmjtEqlYk94XtTOWZmfqFtQ3fKT0.xf2VjlXJRyX0xj9jaOg7mor0iqCLOE8Rr6lV2wFTmn0.css?tpx8ui\" /><link rel=\"stylesheet\" media=\"all\" href=\"/ministerio-ambiente/sites/ministerio-"
-  },
-  "paginas": [
-    {
-      "id": "floraciones",
-      "url": "https://www.ambiente.gub.uy/visualizador/reporte.php?vis=reportes",
+  "fecha": "2026-12-15T15:07:16.323Z",
+  "version": 2,
+  "floraciones": {
+    "visor": {
       "error": null,
       "pedidos": [
         {
           "tipo": "document",
           "metodo": "GET",
           "url": "https://www.ambiente.gub.uy/visualizador/reporte.php?vis=reportes",
-          "status": 200,
-          "ct": "text/html; charset=UTF-8",
-          "cuerpo": null,
-          "muestra": "<!DOCTYPE html>\n\n\n<html>\n    <head>\n   <meta charset=\"utf-8\">\n        <title>Reporte de floraciones algales</title>\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no\">\n\n        <!-- Bootstrap 5.5 -->\t\n        <link rel=\"stylesheet\" type=\"text/css\" href=\"bootstrap530/css/bootstrap.css\"/>        \n\n        <link rel=\"stylesheet\" type=\"text/css\" href=\"css/ol53b.css\"/>\n        <link rel=\"stylesheet\" type=\"text/css\" href=\"css/font-awesome.min.css\"/>\n<link rel=\"stylesheet\" type=\"text/css\" href=\"js/bonsai2023/jquery.bonsai.css\"/>\t\n\t\t<link rel=\"stylesheet\" type=\"text/css\" href=\"js/minicolors2023/jquery.minicolors.css\"/>\t\n\t\n        <link rel=\"stylesheet\" type=\"text/css\" href=\"css/s5.css?v=>1797346702\"/>  \n\n\t\t<!-- JQUERY - NUEVO -->\n\t\t<script src=\"js/jquery-3.7.0.min.js\" type=\"text/javascript\"></script>\n\n\t\t<!-- OL 5.3 -->\n\t\t<script src=\"js/olnuevo2.js\" type=\"text/javascript\"></script>\n\n\t\t<!-- JQUERY - UI - NUEVO -->\n\t\t<link rel=\"stylesheet\" type=\"text/css\" href=\"js/jquery-ui-1.13.2/jquery-ui.css\"/>\t\t\n\t\t<script src=\"js/jquery-ui-1.13.2/jquery-ui.js\" type=\"text/javascript\"></script>\n\t\t<!-- JQUERY - UI - NUEVO -->\n\t\t\n        \n\n\n        <script src=\"js/jquery.maskedinput.js\" type=\"text/javascript\"></script>\n        <script src=\"js/jquery.bonsai.js\" type=\"text/javascript\"></script>\n        <script src=\"js/jquery.qubit.js\" type=\"text/javascript\"></script>\n\n        <!--GEOCODER-->\n        <link rel=\"stylesheet\" href=\"css/ol-geocod"
-        },
-        {
-          "tipo": "script",
-          "metodo": "GET",
-          "url": "https://www.ambiente.gub.uy/visualizador/js/jquery.maskedinput.js",
-          "status": 200,
-          "ct": "text/javascript",
-          "cuerpo": null,
-          "muestra": "/*\n    jQuery Masked Input Plugin\n    Copyright (c) 2007 - 2015 Josh Bush (digitalbush.com)\n    Licensed under the MIT license (http://digitalbush.com/projects/masked-input-plugin/#license)\n    Version: 1.4.1\n*/\n!function(a){\"function\"==typeof define&&define.amd?define([\"jquery\"],a):a(\"object\"==typeof exports?require(\"jquery\"):jQuery)}(function(a){var b,c=navigator.userAgent,d=/iphone/i.test(c),e=/chrome/i.test(c),f=/android/i.test(c);a.mask={definitions:{9:\"[0-9]\",a:\"[A-Za-z]\",\"*\":\"[A-Za-z0-9]\"},autoclear:!0,dataName:\"rawMaskFn\",placeholder:\"_\"},a.fn.extend({caret:function(a,b){var c;if(0!==this.length&&!this.is(\":hidden\"))return\"number\"==typeof a?(b=\"number\"==typeof b?b:a,this.each(function(){this.setSelectionRange?this.setSelectionRange(a,b):this.createTextRange&&(c=this.createTextRange(),c.collapse(!0),c.moveEnd(\"character\",b),c.moveStart(\"character\",a),c.select())})):(this[0].setSelectionRange?(a=this[0].selectionStart,b=this[0].selectionEnd):document.selection&&document.selection.createRange&&(c=document.selection.createRange(),a=0-c.duplicate().moveStart(\"character\",-1e5),b=a+c.text.length),{begin:a,end:b})},unmask:function(){return this.trigger(\"unmask\")},mask:function(c,g){var h,i,j,k,l,m,n,o;if(!c&&this.length>0){h=a(this[0]);var p=h.data(a.mask.dataName);return p?p():void 0}return g=a.extend({autoclear:a.mask.autoclear,placeholder:a.mask.placeholder,completed:null},g),i=a.mask.definitions,j=[],k=n=c.length,l=null,a.each(c.split(\"\"),function(a,b){\"?\"==b?(n--,k=a):i["
+          "cuerpo": null
         },
         {
           "tipo": "script",
           "metodo": "GET",
           "url": "https://www.ambiente.gub.uy/visualizador/js/jquery-3.7.0.min.js",
-          "status": 200,
-          "ct": "text/javascript",
-          "cuerpo": null,
-          "muestra": "/*! jQuery v3.7.0 | (c) OpenJS Foundation and other contributors | jquery.org/license */\n!function(e,t){\"use strict\";\"object\"==typeof module&&\"object\"==typeof module.exports?module.exports=e.document?t(e,!0):function(e){if(!e.document)throw new Error(\"jQuery requires a window with a document\");return t(e)}:t(e)}(\"undefined\"!=typeof window?window:this,function(ie,e){\"use strict\";var oe=[],r=Object.getPrototypeOf,ae=oe.slice,g=oe.flat?function(e){return oe.flat.call(e)}:function(e){return oe.concat.apply([],e)},s=oe.push,se=oe.indexOf,n={},i=n.toString,ue=n.hasOwnProperty,o=ue.toString,a=o.call(Object),le={},v=function(e){return\"function\"==typeof e&&\"number\"!=typeof e.nodeType&&\"function\"!=typeof e.item},y=function(e){return null!=e&&e===e.window},C=ie.document,u={type:!0,src:!0,nonce:!0,noModule:!0};function m(e,t,n){var r,i,o=(n=n||C).createElement(\"script\");if(o.text=e,t)for(r in u)(i=t[r]||t.getAttribute&&t.getAttribute(r))&&o.setAttribute(r,i);n.head.appendChild(o).parentNode.removeChild(o)}function x(e){return null==e?e+\"\":\"object\"==typeof e||\"function\"==typeof e?n[i.call(e)]||\"object\":typeof e}var t=\"3.7.0\",l=/HTML$/i,ce=function(e,t){return new ce.fn.init(e,t)};function c(e){var t=!!e&&\"length\"in e&&e.length,n=x(e);return!v(e)&&!y(e)&&(\"array\"===n||0===t||\"number\"==typeof t&&0<t&&t-1 in e)}function fe(e,t){return e.nodeName&&e.nodeName.toLowerCase()===t.toLowerCase()}ce.fn=ce.prototype={jquery:t,constructor:ce,length:0,toArray:function(){return ae.call(this)},get:functi"
-        },
-        {
-          "tipo": "script",
-          "metodo": "GET",
-          "url": "https://www.ambiente.gub.uy/visualizador/js/jquery.bonsai.js",
-          "status": 200,
-          "ct": "text/javascript",
-          "cuerpo": null,
-          "muestra": "(function($){\n  $.fn.bonsai = function(options) {\n    var args = arguments;\n    return this.each(function() {\n      var bonsai = $(this).data('bonsai');\n      if (!bonsai) {\n        bonsai = new Bonsai(this, options);\n        $(this).data('bonsai', bonsai);\n      }\n      if (typeof options == 'string') {\n        var method = options;\n        return bonsai[method].apply(bonsai, [].slice.call(args, 1));\n      }\n    });\n  };\n  $.bonsai = {};\n  $.bonsai.defaults = {\n    expandAll: false, // expand all items\n    expand: null, // optional function to expand an item\n    collapse: null, // optional function to collapse an item\n    addExpandAll: false, // add a link to expand all items\n    addSelectAll: false, // add a link to select all checkboxes\n    selectAllExclude: null, // a filter selector or function for selectAll\n\n    checkboxes: false, // requires jquery.qubit\n    // createCheckboxes: creates checkboxes for each list item.\n    //\n    // The name and value for the checkboxes can be declared in the\n    // markup using `data-name` and `data-value`.\n    //\n    // The name is inherited from parent items if not specified.\n    //\n    // Checked state can be indicated using `data-checked`.\n    createCheckboxes: false,\n    // handleDuplicateCheckboxes: update any other checkboxes that\n    // have the same value\n    handleDuplicateCheckboxes: false\n  };\n  var Bonsai = function(el, options) {\n    var self = this;\n    options = options || {};\n    this.options = $.extend({}, $.bonsai.def"
-        },
-        {
-          "tipo": "script",
-          "metodo": "GET",
-          "url": "https://www.ambiente.gub.uy/visualizador/js/ol-geocoder/ol-geocoder.js",
-          "status": 200,
-          "ct": "text/javascript",
-          "cuerpo": null,
-          "muestra": "/*!\n * ol-geocoder - v4.3.2-dev\n * A geocoder extension compatible with OpenLayers v6.x, v7.x & v8.x\n * https://github.com/Dominique92/ol-geocoder\n * Built: 09/10/2023 10:43:17\n */\n!function(e,t){\"object\"==typeof exports&&\"undefined\"!=typeof module?module.exports=t(require(\"ol/control/Control\"),require(\"ol/style/Style\"),require(\"ol/style/Icon\"),require(\"ol/layer/Vector\"),require(\"ol/source/Vector\"),require(\"ol/geom/Point\"),require(\"ol/Feature\"),require(\"ol/proj\")):\"function\"==typeof define&&define.amd?define([\"ol/control/Control\",\"ol/style/Style\",\"ol/style/Icon\",\"ol/layer/Vector\",\"ol/source/Vector\",\"ol/geom/Point\",\"ol/Feature\",\"ol/proj\"],t):(e=\"undefined\"!=typeof globalThis?globalThis:e||self).Geocoder=t(e.ol.control.Control,e.ol.style.Style,e.ol.style.Icon,e.ol.layer.Vector,e.ol.source.Vector,e.ol.geom.Point,e.ol.Feature,e.ol.proj)}(this,(function(e,t,s,r,n,o,a,i){\"use strict\";function l(e){return e&&\"object\"==typeof e&&\"default\"in e?e:{default:e}}function c(e){if(e&&e.__esModule)return e;var t=Object.create(null);return e&&Object.keys(e).forEach((function(s){if(\"default\"!==s){var r=Object.getOwnPropertyDescriptor(e,s);Object.defineProperty(t,s,r.get?r:{enumerable:!0,get:function(){return e[s]}})}})),t.default=e,Object.freeze(t)}var d=l(e),u=l(t),p=l(s),h=l(r),m=l(n),g=l(o),y=l(a),f=c(i),b=\"gcd-container\",v=\"gcd-button-control\",w=\"gcd-input-query\",x=\"gcd-input-label\",$=\"gcd-input-search\",k={namespace:\"ol-geocoder\",spin:\"gcd-pseudo-rotate\",hidden:\"gcd-hidden\",address:\"gcd-add"
-        },
-        {
-          "tipo": "script",
-          "metodo": "GET",
-          "url": "https://www.ambiente.gub.uy/visualizador/js/jquery.qubit.js",
-          "status": 200,
-          "ct": "text/javascript",
-          "cuerpo": null,
-          "muestra": "(function($) {\n  $.fn.qubit = function(options) {\n    return this.each(function() {\n      new Qubit(this, options);\n    });\n  };\n  var Qubit = function(el) {\n    var self = this;\n    this.scope = $(el);\n    var handler = function(e) {\n      if (!self.suspendListeners) {\n        self.process(e.target);\n      }\n    };\n    this.scope.on('change', 'input[type=checkbox]', handler);\n    // workaround for IE<10\n    if (document.documentMode && document.documentMode <= 9) {\n      this.scope.on('click', 'input[type=checkbox]:indeterminate', handler);\n    }\n    this.processParents();\n  };\n  Qubit.prototype = {\n    itemSelector: 'li',\n    process: function(checkbox) {\n      checkbox = $(checkbox);\n      var parentItems = checkbox.parentsUntil(this.scope, this.itemSelector);\n      var self = this;\n      try {\n        this.suspendListeners = true;\n        // all children inherit my state\n        parentItems.eq(0).find('input[type=checkbox]').not(':disabled')\n          .filter(checkbox.prop('checked') ? ':not(:checked)' : ':checked')\n          .each(function() {\n            if (!$(this).parent().hasClass('hidden')) {\n              self.setChecked($(this), checkbox.prop('checked'));\n            }\n          })\n          .trigger('change');\n        this.processParents();\n      } finally {\n        this.suspendListeners = false;\n      }\n    },\n    processParents: function() {\n      var self = this, changed = false;\n      this.scope.find('input[type=checkbox]').not(':disabled').each(function() {"
-        },
-        {
-          "tipo": "script",
-          "metodo": "GET",
-          "url": "https://www.ambiente.gub.uy/visualizador/js/HC/modules/data.js",
-          "status": 200,
-          "ct": "text/javascript",
-          "cuerpo": null,
-          "muestra": "/**\n * Highcharts JS v11.2.0 (2023-10-30)\n *\n * Data module\n *\n * (c) 2012-2021 Torstein Honsi\n *\n * License: www.highcharts.com/license\n */!function(e){\"object\"==typeof module&&module.exports?(e.default=e,module.exports=e):\"function\"==typeof define&&define.amd?define(\"highcharts/modules/data\",[\"highcharts\"],function(t){return e(t),e.Highcharts=t,e}):e(\"undefined\"!=typeof Highcharts?Highcharts:void 0)}(function(e){\"use strict\";var t=e?e._modules:{};function s(e,t,s,r){e.hasOwnProperty(t)||(e[t]=r.apply(null,s),\"function\"==typeof CustomEvent&&window.dispatchEvent(new CustomEvent(\"HighchartsModuleLoaded\",{detail:{path:t,module:e[t]}})))}s(t,\"Core/HttpUtilities.js\",[t[\"Core/Globals.js\"],t[\"Core/Utilities.js\"]],function(e,t){let{doc:s}=e,{createElement:r,discardElement:i,merge:a,objectEach:n}=t,o={ajax:function(e){let t={json:\"application/json\",xml:\"application/xml\",text:\"text/plain\",octet:\"application/octet-stream\"},s=new XMLHttpRequest;function r(t,s){e.error&&e.error(t,s)}if(!e.url)return!1;s.open((e.type||\"get\").toUpperCase(),e.url,!0),e.headers&&e.headers[\"Content-Type\"]||s.setRequestHeader(\"Content-Type\",t[e.dataType||\"json\"]||t.text),n(e.headers,function(e,t){s.setRequestHeader(t,e)}),e.responseType&&(s.responseType=e.responseType),s.onreadystatechange=function(){let t;if(4===s.readyState){if(200===s.status){if(\"blob\"!==e.responseType&&(t=s.responseText,\"json\"===e.dataType))try{t=JSON.parse(t)}catch(e){if(e instanceof Error)return r(s,e)}return e.success&&e.success(t,s)}r("
-        },
-        {
-          "tipo": "script",
-          "metodo": "GET",
-          "url": "https://www.ambiente.gub.uy/visualizador/js/HC/modules/exporting.js",
-          "status": 200,
-          "ct": "text/javascript",
-          "cuerpo": null,
-          "muestra": "/**\n * Highcharts JS v11.2.0 (2023-10-30)\n *\n * Exporting module\n *\n * (c) 2010-2021 Torstein Honsi\n *\n * License: www.highcharts.com/license\n */!function(e){\"object\"==typeof module&&module.exports?(e.default=e,module.exports=e):\"function\"==typeof define&&define.amd?define(\"highcharts/modules/exporting\",[\"highcharts\"],function(t){return e(t),e.Highcharts=t,e}):e(\"undefined\"!=typeof Highcharts?Highcharts:void 0)}(function(e){\"use strict\";var t=e?e._modules:{};function n(e,t,n,i){e.hasOwnProperty(t)||(e[t]=i.apply(null,n),\"function\"==typeof CustomEvent&&window.dispatchEvent(new CustomEvent(\"HighchartsModuleLoaded\",{detail:{path:t,module:e[t]}})))}n(t,\"Core/Chart/ChartNavigationComposition.js\",[],function(){var e;return function(e){e.compose=function(e){return e.navigation||(e.navigation=new t(e)),e};class t{constructor(e){this.updates=[],this.chart=e}addUpdate(e){this.chart.navigation.updates.push(e)}update(e,t){this.updates.forEach(n=>{n.call(this.chart,e,t)})}}e.Additions=t}(e||(e={})),e}),n(t,\"Extensions/Exporting/ExportingDefaults.js\",[t[\"Core/Globals.js\"]],function(e){let{isTouchDevice:t}=e;return{exporting:{allowTableSorting:!0,type:\"image/png\",url:\"https://export.highcharts.com/\",pdfFont:{normal:void 0,bold:void 0,bolditalic:void 0,italic:void 0},printMaxWidth:780,scale:2,buttons:{contextButton:{className:\"highcharts-contextbutton\",menuClassName:\"highcharts-contextmenu\",symbol:\"menu\",titleKey:\"contextButtonTitle\",menuItems:[\"viewFullscreen\",\"printChart\",\"separator\",\"down"
+          "cuerpo": null
         },
         {
           "tipo": "script",
           "metodo": "GET",
           "url": "https://www.ambiente.gub.uy/visualizador/js/olnuevo2.js",
-          "status": 200,
-          "ct": "text/javascript",
-          "cuerpo": null,
-          "muestra": "!function(t,e){\"object\"==typeof exports&&\"object\"==typeof module?module.exports=e():\"function\"==typeof define&&define.amd?define([],e):\"object\"==typeof exports?exports.ol=e():t.ol=e()}(window,function(){return function(t){var e={};function i(r){if(e[r])return e[r].exports;var n=e[r]={i:r,l:!1,exports:{}};return t[r].call(n.exports,n,n.exports,i),n.l=!0,n.exports}return i.m=t,i.c=e,i.d=function(t,e,r){i.o(t,e)||Object.defineProperty(t,e,{enumerable:!0,get:r})},i.r=function(t){\"undefined\"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(t,Symbol.toStringTag,{value:\"Module\"}),Object.defineProperty(t,\"__esModule\",{value:!0})},i.t=function(t,e){if(1&e&&(t=i(t)),8&e)return t;if(4&e&&\"object\"==typeof t&&t&&t.__esModule)return t;var r=Object.create(null);if(i.r(r),Object.defineProperty(r,\"default\",{enumerable:!0,value:t}),2&e&&\"string\"!=typeof t)for(var n in t)i.d(r,n,function(e){return t[e]}.bind(null,n));return r},i.n=function(t){var e=t&&t.__esModule?function(){return t.default}:function(){return t};return i.d(e,\"a\",e),e},i.o=function(t,e){return Object.prototype.hasOwnProperty.call(t,e)},i.p=\"\",i(i.s=9)}([function(t,e,i){\"use strict\";t.exports=n,t.exports.default=n;var r=i(5);function n(t,e){if(!(this instanceof n))return new n(t,e);this._maxEntries=Math.max(4,t||9),this._minEntries=Math.max(2,Math.ceil(.4*this._maxEntries)),e&&this._initFormat(e),this.clear()}function o(t,e,i){if(!i)return e.indexOf(t);for(var r=0;r<e.length;r++)if(i(t,e[r]))return r;return-1}function s"
+          "cuerpo": null
         },
         {
           "tipo": "script",
           "metodo": "GET",
           "url": "https://www.ambiente.gub.uy/visualizador/js/jquery-ui-1.13.2/jquery-ui.js",
-          "status": 200,
-          "ct": "text/javascript",
-          "cuerpo": null,
-          "muestra": "/*! jQuery UI - v1.13.2 - 2022-07-14\n* http://jqueryui.com\n* Includes: widget.js, position.js, data.js, disable-selection.js, effect.js, effects/effect-blind.js, effects/effect-bounce.js, effects/effect-clip.js, effects/effect-drop.js, effects/effect-explode.js, effects/effect-fade.js, effects/effect-fold.js, effects/effect-highlight.js, effects/effect-puff.js, effects/effect-pulsate.js, effects/effect-scale.js, effects/effect-shake.js, effects/effect-size.js, effects/effect-slide.js, effects/effect-transfer.js, focusable.js, form-reset-mixin.js, jquery-patch.js, keycode.js, labels.js, scroll-parent.js, tabbable.js, unique-id.js, widgets/accordion.js, widgets/autocomplete.js, widgets/button.js, widgets/checkboxradio.js, widgets/controlgroup.js, widgets/datepicker.js, widgets/dialog.js, widgets/draggable.js, widgets/droppable.js, widgets/menu.js, widgets/mouse.js, widgets/progressbar.js, widgets/resizable.js, widgets/selectable.js, widgets/selectmenu.js, widgets/slider.js, widgets/sortable.js, widgets/spinner.js, widgets/tabs.js, widgets/tooltip.js\n* Copyright jQuery Foundation and other contributors; Licensed MIT */\n\n( function( factory ) {\n\t\"use strict\";\n\t\n\tif ( typeof define === \"function\" && define.amd ) {\n\n\t\t// AMD. Register as an anonymous module.\n\t\tdefine( [ \"jquery\" ], factory );\n\t} else {\n\n\t\t// Browser globals\n\t\tfactory( jQuery );\n\t}\n} )( function( $ ) {\n\"use strict\";\n\n$.ui = $.ui || {};\n\nvar version = $.ui.version = \"1.13.2\";\n\n\n/*!\n * jQuery UI Widget 1.13.2\n * http:"
+          "cuerpo": null
         },
         {
           "tipo": "script",
           "metodo": "GET",
-          "url": "https://www.ambiente.gub.uy/visualizador/js/HC/modules/offline-exporting.js",
-          "status": 200,
-          "ct": "text/javascript",
-          "cuerpo": null,
-          "muestra": "/**\n * Highcharts JS v11.2.0 (2023-10-30)\n *\n * Client side exporting module\n *\n * (c) 2015-2021 Torstein Honsi / Oystein Moseng\n *\n * License: www.highcharts.com/license\n */!function(t){\"object\"==typeof module&&module.exports?(t.default=t,module.exports=t):\"function\"==typeof define&&define.amd?define(\"highcharts/modules/offline-exporting\",[\"highcharts\",\"highcharts/modules/exporting\"],function(e){return t(e),t.Highcharts=e,t}):t(\"undefined\"!=typeof Highcharts?Highcharts:void 0)}(function(t){\"use strict\";var e=t?t._modules:{};function o(t,e,o,n){t.hasOwnProperty(e)||(t[e]=n.apply(null,o),\"function\"==typeof CustomEvent&&window.dispatchEvent(new CustomEvent(\"HighchartsModuleLoaded\",{detail:{path:e,module:t[e]}})))}o(e,\"Extensions/DownloadURL.js\",[e[\"Core/Globals.js\"]],function(t){let{isSafari:e,win:o,win:{document:n}}=t,i=o.URL||o.webkitURL||o;function r(t){let e=t.replace(/filename=.*;/,\"\").match(/data:([^;]*)(;base64)?,([0-9A-Za-z+/]+)/);if(e&&e.length>3&&o.atob&&o.ArrayBuffer&&o.Uint8Array&&o.Blob&&i.createObjectURL){let t=o.atob(e[3]),n=new o.ArrayBuffer(t.length),r=new o.Uint8Array(n);for(let e=0;e<r.length;++e)r[e]=t.charCodeAt(e);return i.createObjectURL(new o.Blob([r],{type:e[1]}))}}return{dataURLtoBlob:r,downloadURL:function(t,i){let l=o.navigator,a=n.createElement(\"a\");if(\"string\"!=typeof t&&!(t instanceof String)&&l.msSaveOrOpenBlob){l.msSaveOrOpenBlob(t,i);return}t=\"\"+t;let s=/Edge\\/\\d+/.test(l.userAgent),c=e&&\"string\"==typeof t&&0===t.indexOf(\"data:application/pdf\")"
+          "url": "https://www.ambiente.gub.uy/visualizador/js/jquery.maskedinput.js",
+          "cuerpo": null
         },
         {
           "tipo": "script",
           "metodo": "GET",
-          "url": "https://www.ambiente.gub.uy/visualizador/js/HC/modules/export-data.js",
-          "status": 200,
-          "ct": "text/javascript",
-          "cuerpo": null,
-          "muestra": "/**\n * Highcharts JS v11.2.0 (2023-10-30)\n *\n * Exporting module\n *\n * (c) 2010-2021 Torstein Honsi\n *\n * License: www.highcharts.com/license\n */!function(e){\"object\"==typeof module&&module.exports?(e.default=e,module.exports=e):\"function\"==typeof define&&define.amd?define(\"highcharts/modules/export-data\",[\"highcharts\",\"highcharts/modules/exporting\"],function(t){return e(t),e.Highcharts=t,e}):e(\"undefined\"!=typeof Highcharts?Highcharts:void 0)}(function(e){\"use strict\";var t=e?e._modules:{};function a(e,t,a,o){e.hasOwnProperty(t)||(e[t]=o.apply(null,a),\"function\"==typeof CustomEvent&&window.dispatchEvent(new CustomEvent(\"HighchartsModuleLoaded\",{detail:{path:t,module:e[t]}})))}a(t,\"Extensions/DownloadURL.js\",[t[\"Core/Globals.js\"]],function(e){let{isSafari:t,win:a,win:{document:o}}=e,n=a.URL||a.webkitURL||a;function i(e){let t=e.replace(/filename=.*;/,\"\").match(/data:([^;]*)(;base64)?,([0-9A-Za-z+/]+)/);if(t&&t.length>3&&a.atob&&a.ArrayBuffer&&a.Uint8Array&&a.Blob&&n.createObjectURL){let e=a.atob(t[3]),o=new a.ArrayBuffer(e.length),i=new a.Uint8Array(o);for(let t=0;t<i.length;++t)i[t]=e.charCodeAt(t);return n.createObjectURL(new a.Blob([i],{type:t[1]}))}}return{dataURLtoBlob:i,downloadURL:function(e,n){let r=a.navigator,s=o.createElement(\"a\");if(\"string\"!=typeof e&&!(e instanceof String)&&r.msSaveOrOpenBlob){r.msSaveOrOpenBlob(e,n);return}e=\"\"+e;let l=/Edge\\/\\d+/.test(r.userAgent),h=t&&\"string\"==typeof e&&0===e.indexOf(\"data:application/pdf\");if((h||l||e.length>2e6)&&!(e=i(e)|"
+          "url": "https://www.ambiente.gub.uy/visualizador/js/jquery.bonsai.js",
+          "cuerpo": null
         },
         {
           "tipo": "script",
           "metodo": "GET",
-          "url": "https://www.ambiente.gub.uy/visualizador/js/HC/indicators/indicators.js",
-          "status": 200,
-          "ct": "text/javascript",
-          "cuerpo": null,
-          "muestra": "/**\n * Highstock JS v11.2.0 (2023-10-30)\n *\n * Indicator series type for Highcharts Stock\n *\n * (c) 2010-2021 Pawel Fus, Sebastian Bochan\n *\n * License: www.highcharts.com/license\n */!function(t){\"object\"==typeof module&&module.exports?(t.default=t,module.exports=t):\"function\"==typeof define&&define.amd?define(\"highcharts/indicators/indicators\",[\"highcharts\",\"highcharts/modules/stock\"],function(e){return t(e),t.Highcharts=e,t}):t(\"undefined\"!=typeof Highcharts?Highcharts:void 0)}(function(t){\"use strict\";var e=t?t._modules:{};function a(t,e,a,i){t.hasOwnProperty(e)||(t[e]=i.apply(null,a),\"function\"==typeof CustomEvent&&window.dispatchEvent(new CustomEvent(\"HighchartsModuleLoaded\",{detail:{path:e,module:t[e]}})))}a(e,\"Stock/Indicators/SMA/SMAIndicator.js\",[e[\"Core/Chart/Chart.js\"],e[\"Core/Series/SeriesRegistry.js\"],e[\"Core/Utilities.js\"]],function(t,e,a){let{line:i}=e.seriesTypes,{addEvent:s,fireEvent:n,error:o,extend:r,isArray:d,merge:l,pick:h,splat:u}=a;class c extends i{constructor(){super(...arguments),this.data=void 0,this.dataEventsToUnbind=void 0,this.linkedParent=void 0,this.options=void 0,this.points=void 0}destroy(){this.dataEventsToUnbind.forEach(function(t){t()}),super.destroy.apply(this,arguments)}getName(){let t=[],e=this.name;return e||((this.nameComponents||[]).forEach(function(e,a){t.push(this.options.params[e]+h(this.nameSuffixes[a],\"\"))},this),e=(this.nameBase||this.type.toUpperCase())+(this.nameComponents?\" (\"+t.join(\", \")+\")\":\"\")),e}getValues(t,e){let a=e."
+          "url": "https://www.ambiente.gub.uy/visualizador/js/jquery.qubit.js",
+          "cuerpo": null
         },
         {
           "tipo": "script",
           "metodo": "GET",
-          "url": "https://www.ambiente.gub.uy/visualizador/js/HC/highstock.js",
-          "status": 200,
-          "ct": "text/javascript",
-          "cuerpo": null,
-          "muestra": "/**\n * Highstock JS v11.2.0 (2023-10-30)\n *\n * (c) 2009-2021 Torstein Honsi\n *\n * License: www.highcharts.com/license\n */!function(t,e){\"object\"==typeof module&&module.exports?(e.default=e,module.exports=t.document?e(t):e):\"function\"==typeof define&&define.amd?define(\"highcharts/highstock\",function(){return e(t)}):(t.Highcharts&&t.Highcharts.error(16,!0),t.Highcharts=e(t))}(\"undefined\"!=typeof window?window:this,function(t){\"use strict\";var e={};function i(e,i,s,o){e.hasOwnProperty(i)||(e[i]=o.apply(null,s),\"function\"==typeof CustomEvent&&t.dispatchEvent(new CustomEvent(\"HighchartsModuleLoaded\",{detail:{path:i,module:e[i]}})))}return i(e,\"Core/Globals.js\",[],function(){var e,i;return(i=e||(e={})).SVG_NS=\"http://www.w3.org/2000/svg\",i.product=\"Highcharts\",i.version=\"11.2.0\",i.win=void 0!==t?t:{},i.doc=i.win.document,i.svg=i.doc&&i.doc.createElementNS&&!!i.doc.createElementNS(i.SVG_NS,\"svg\").createSVGRect,i.userAgent=i.win.navigator&&i.win.navigator.userAgent||\"\",i.isChrome=-1!==i.userAgent.indexOf(\"Chrome\"),i.isFirefox=-1!==i.userAgent.indexOf(\"Firefox\"),i.isMS=/(edge|msie|trident)/i.test(i.userAgent)&&!i.win.opera,i.isSafari=!i.isChrome&&-1!==i.userAgent.indexOf(\"Safari\"),i.isTouchDevice=/(Mobile|Android|Windows Phone)/.test(i.userAgent),i.isWebKit=-1!==i.userAgent.indexOf(\"AppleWebKit\"),i.deg2rad=2*Math.PI/360,i.hasBidiBug=i.isFirefox&&4>parseInt(i.userAgent.split(\"Firefox/\")[1],10),i.hasTouch=!!i.win.TouchEvent,i.marginNames=[\"plotTop\",\"marginRight\",\"marginBottom\",\"plotLeft"
-        },
-        {
-          "tipo": "script",
-          "metodo": "GET",
-          "url": "https://www.ambiente.gub.uy/visualizador/js/HC/indicators/stochastic.js",
-          "status": 200,
-          "ct": "text/javascript",
-          "cuerpo": null,
-          "muestra": "/**\n * Highstock JS v11.2.0 (2023-10-30)\n *\n * Indicator series type for Highcharts Stock\n *\n * (c) 2010-2021 Paweł Fus\n *\n * License: www.highcharts.com/license\n */!function(t){\"object\"==typeof module&&module.exports?(t.default=t,module.exports=t):\"function\"==typeof define&&define.amd?define(\"highcharts/indicators/stochastic\",[\"highcharts\",\"highcharts/modules/stock\"],function(e){return t(e),t.Highcharts=e,t}):t(\"undefined\"!=typeof Highcharts?Highcharts:void 0)}(function(t){\"use strict\";var e=t?t._modules:{};function i(t,e,i,o){t.hasOwnProperty(e)||(t[e]=o.apply(null,i),\"function\"==typeof CustomEvent&&window.dispatchEvent(new CustomEvent(\"HighchartsModuleLoaded\",{detail:{path:e,module:t[e]}})))}i(e,\"Stock/Indicators/ArrayUtilities.js\",[],function(){return{getArrayExtremes:function(t,e,i){return t.reduce((t,o)=>[Math.min(t[0],o[e]),Math.max(t[1],o[i])],[Number.MAX_VALUE,-Number.MAX_VALUE])}}}),i(e,\"Stock/Indicators/MultipleLinesComposition.js\",[e[\"Core/Series/SeriesRegistry.js\"],e[\"Core/Utilities.js\"]],function(t,e){var i;let{sma:{prototype:o}}=t.seriesTypes,{defined:s,error:a,merge:r}=e;return function(t){let i=[],n=[\"bottomLine\"],l=[\"top\",\"bottom\"],p=[\"top\"];function h(t){return\"plot\"+t.charAt(0).toUpperCase()+t.slice(1)}function c(t,e){let i=[];return(t.pointArrayMap||[]).forEach(t=>{t!==e&&i.push(h(t))}),i}function u(){let t=this,e=t.pointValKey,i=t.linesApiNames,n=t.areaLinesNames,l=t.points,p=t.options,u=t.graph,d={options:{gapSize:p.gapSize}},f=[],m=c(t,e),y=l.length,g;"
-        },
-        {
-          "tipo": "script",
-          "metodo": "GET",
-          "url": "https://www.ambiente.gub.uy/visualizador/js/HC/highcharts-more.js",
-          "status": 200,
-          "ct": "text/javascript",
-          "cuerpo": null,
-          "muestra": "/**\n * Highcharts JS v11.2.0 (2023-10-30)\n *\n * (c) 2009-2021 Torstein Honsi\n *\n * License: www.highcharts.com/license\n */!function(t){\"object\"==typeof module&&module.exports?(t.default=t,module.exports=t):\"function\"==typeof define&&define.amd?define(\"highcharts/highcharts-more\",[\"highcharts\"],function(e){return t(e),t.Highcharts=e,t}):t(\"undefined\"!=typeof Highcharts?Highcharts:void 0)}(function(t){\"use strict\";var e=t?t._modules:{};function i(t,e,i,s){t.hasOwnProperty(e)||(t[e]=s.apply(null,i),\"function\"==typeof CustomEvent&&window.dispatchEvent(new CustomEvent(\"HighchartsModuleLoaded\",{detail:{path:e,module:t[e]}})))}i(e,\"Extensions/Pane.js\",[e[\"Core/Chart/Chart.js\"],e[\"Series/CenteredUtilities.js\"],e[\"Core/Globals.js\"],e[\"Core/Pointer.js\"],e[\"Core/Utilities.js\"]],function(t,e,i,s,o){let{addEvent:a,correctFloat:r,defined:n,extend:l,merge:h,pick:p,splat:d}=o;t.prototype.collectionsWithUpdate.push(\"pane\");class c{constructor(t,e){this.background=void 0,this.center=void 0,this.chart=void 0,this.options=void 0,this.coll=\"pane\",this.defaultOptions={center:[\"50%\",\"50%\"],size:\"85%\",innerSize:\"0%\",startAngle:0},this.defaultBackgroundOptions={shape:\"circle\",borderWidth:1,borderColor:\"#cccccc\",backgroundColor:{linearGradient:{x1:0,y1:0,x2:0,y2:1},stops:[[0,\"#ffffff\"],[1,\"#e6e6e6\"]]},from:-Number.MAX_VALUE,innerRadius:0,to:Number.MAX_VALUE,outerRadius:\"105%\"},this.init(t,e)}init(t,e){this.chart=e,this.background=[],e.pane.push(this),this.setOptions(t)}setOptions(t){this.options=t=h(t"
-        },
-        {
-          "tipo": "script",
-          "metodo": "GET",
-          "url": "https://www.ambiente.gub.uy/visualizador/js/HC/modules/stock-tools.js",
-          "status": 200,
-          "ct": "text/javascript",
-          "cuerpo": null,
-          "muestra": "/**\n * Highstock JS v11.2.0 (2023-10-30)\n *\n * Advanced Highcharts Stock tools\n *\n * (c) 2010-2021 Highsoft AS\n * Author: Torstein Honsi\n *\n * License: www.highcharts.com/license\n */!function(t){\"object\"==typeof module&&module.exports?(t.default=t,module.exports=t):\"function\"==typeof define&&define.amd?define(\"highcharts/modules/stock-tools\",[\"highcharts\",\"highcharts/modules/stock\"],function(i){return t(i),t.Highcharts=i,t}):t(\"undefined\"!=typeof Highcharts?Highcharts:void 0)}(function(t){\"use strict\";var i=t?t._modules:{};function e(t,i,e,s){t.hasOwnProperty(i)||(t[i]=s.apply(null,e),\"function\"==typeof CustomEvent&&window.dispatchEvent(new CustomEvent(\"HighchartsModuleLoaded\",{detail:{path:i,module:t[i]}})))}e(i,\"Core/Chart/ChartNavigationComposition.js\",[],function(){var t;return function(t){t.compose=function(t){return t.navigation||(t.navigation=new i(t)),t};class i{constructor(t){this.updates=[],this.chart=t}addUpdate(t){this.chart.navigation.updates.push(t)}update(t,i){this.updates.forEach(e=>{e.call(this.chart,t,i)})}}t.Additions=i}(t||(t={})),t}),e(i,\"Extensions/Annotations/NavigationBindingsDefaults.js\",[i[\"Extensions/Annotations/NavigationBindingsUtilities.js\"],i[\"Core/Utilities.js\"]],function(t,i){let{getAssignedAxis:e}=t,{isNumber:s,merge:n}=i;return{lang:{navigation:{popup:{simpleShapes:\"Simple shapes\",lines:\"Lines\",circle:\"Circle\",ellipse:\"Ellipse\",rectangle:\"Rectangle\",label:\"Label\",shapeOptions:\"Shape options\",typeOptions:\"Details\",fill:\"Fill\",format:\"Text\",st"
-        },
-        {
-          "tipo": "script",
-          "metodo": "GET",
-          "url": "https://www.ambiente.gub.uy/visualizador/js/utm_decimal_utm.js",
-          "status": 200,
-          "ct": "text/javascript",
-          "cuerpo": null,
-          "muestra": "var pi = 3.14159265358979;\n\n/* Ellipsoid model constants (actual values here are for WGS84) */\nvar sm_a = 6378137.0;\nvar sm_b = 6356752.314;\nvar sm_EccSquared = 6.69437999013e-03;\n\nvar UTMScaleFactor = 0.9996;\n\n\n/*\n* DegToRad\n*\n* Converts degrees to radians.\n*\n*/\nfunction DegToRad (deg)\n{\n    return (deg / 180.0 * pi)\n}\n\n\n\n\n/*\n* RadToDeg\n*\n* Converts radians to degrees.\n*\n*/\nfunction RadToDeg (rad)\n{\n    return (rad / pi * 180.0)\n}\n\n\n\n\n/*\n* ArcLengthOfMeridian\n*\n* Computes the ellipsoidal distance from the equator to a point at a\n* given latitude.\n*\n* Reference: Hoffmann-Wellenhof, B., Lichtenegger, H., and Collins, J.,\n* GPS: Theory and Practice, 3rd ed.  New York: Springer-Verlag Wien, 1994.\n*\n* Inputs:\n*     phi - Latitude of the point, in radians.\n*\n* Globals:\n*     sm_a - Ellipsoid model major axis.\n*     sm_b - Ellipsoid model minor axis.\n*\n* Returns:\n*     The ellipsoidal distance of the point from the equator, in meters.\n*\n*/\nfunction ArcLengthOfMeridian (phi)\n{\n    var alpha, beta, gamma, delta, epsilon, n;\n    var result;\n\n    /* Precalculate n */\n    n = (sm_a - sm_b) / (sm_a + sm_b);\n\n    /* Precalculate alpha */\n    alpha = ((sm_a + sm_b) / 2.0)\n       * (1.0 + (Math.pow (n, 2.0) / 4.0) + (Math.pow (n, 4.0) / 64.0));\n\n    /* Precalculate beta */\n    beta = (-3.0 * n / 2.0) + (9.0 * Math.pow (n, 3.0) / 16.0)\n       + (-3.0 * Math.pow (n, 5.0) / 32.0);\n\n    /* Precalculate gamma */\n    gamma = (15.0 * Math.pow (n, 2.0) / 16.0)\n        + (-15.0 * Math.pow (n, 4.0) /"
-        },
-        {
-          "tipo": "script",
-          "metodo": "GET",
-          "url": "https://www.ambiente.gub.uy/visualizador/js/html2canvas.js",
-          "status": 200,
-          "ct": "text/javascript",
-          "cuerpo": null,
-          "muestra": "/*\n  html2canvas 0.5.0-alpha1 <http://html2canvas.hertzen.com>\n  Copyright (c) 2015 Niklas von Hertzen\n\n  Released under MIT License\n*/\n\n(function(window, document, exports, global, define, undefined){\n\n/*!\n * @overview es6-promise - a tiny implementation of Promises/A+.\n * @copyright Copyright (c) 2014 Yehuda Katz, Tom Dale, Stefan Penner and contributors (Conversion to ES6 API by Jake Archibald)\n * @license   Licensed under MIT license\n *            See https://raw.githubusercontent.com/jakearchibald/es6-promise/master/LICENSE\n * @version   2.0.1\n */\n\n(function(){function r(a,b){n[l]=a;n[l+1]=b;l+=2;2===l&&A()}function s(a){return\"function\"===typeof a}function F(){return function(){process.nextTick(t)}}function G(){var a=0,b=new B(t),c=document.createTextNode(\"\");b.observe(c,{characterData:!0});return function(){c.data=a=++a%2}}function H(){var a=new MessageChannel;a.port1.onmessage=t;return function(){a.port2.postMessage(0)}}function I(){return function(){setTimeout(t,1)}}function t(){for(var a=0;a<l;a+=2)(0,n[a])(n[a+1]),n[a]=void 0,n[a+1]=void 0;\nl=0}function p(){}function J(a,b,c,d){try{a.call(b,c,d)}catch(e){return e}}function K(a,b,c){r(function(a){var e=!1,f=J(c,b,function(c){e||(e=!0,b!==c?q(a,c):m(a,c))},function(b){e||(e=!0,g(a,b))});!e&&f&&(e=!0,g(a,f))},a)}function L(a,b){1===b.a?m(a,b.b):2===a.a?g(a,b.b):u(b,void 0,function(b){q(a,b)},function(b){g(a,b)})}function q(a,b){if(a===b)g(a,new TypeError(\"You cannot resolve a promise with itself\"));else if(\"function\"="
-        },
-        {
-          "tipo": "script",
-          "metodo": "GET",
-          "url": "https://www.ambiente.gub.uy/visualizador/js/minicolors2023/jquery.minicolors.js",
-          "status": 200,
-          "ct": "text/javascript",
-          "cuerpo": null,
-          "muestra": "//\n// jQuery MiniColors: A tiny color picker built on jQuery\n//\n// Developed by Cory LaViska for A Beautiful Site, LLC\n//\n// Licensed under the MIT license: http://opensource.org/licenses/MIT\n//\n(function (factory) {\n  if(typeof define === 'function' && define.amd) {\n    // AMD. Register as an anonymous module.\n    define(['jquery'], factory);\n  } else if(typeof exports === 'object') {\n    // Node/CommonJS\n    module.exports = factory(require('jquery'));\n  } else {\n    // Browser globals\n    factory(jQuery);\n  }\n}(function ($) {\n  'use strict';\n\n  // Defaults\n  $.minicolors = {\n    defaults: {\n      animationSpeed: 50,\n      animationEasing: 'swing',\n      change: null,\n      changeDelay: 0,\n      control: 'hue',\n      defaultValue: '',\n      format: 'hex',\n      hide: null,\n      hideSpeed: 100,\n      inline: false,\n      keywords: '',\n      letterCase: 'lowercase',\n      opacity: false,\n      position: 'bottom',\n      show: null,\n      showSpeed: 100,\n      theme: 'default',\n      swatches: []\n    }\n  };\n\n  // Public methods\n  $.extend($.fn, {\n    minicolors: function(method, data) {\n\n      switch(method) {\n        // Destroy the control\n        case 'destroy':\n          $(this).each(function() {\n            destroy($(this));\n          });\n          return $(this);\n\n        // Hide the color picker\n        case 'hide':\n          hide();\n          return $(this);\n\n        // Get/set opacity\n        case 'opacity':\n          // Getter\n          if(data === undefined) {\n      "
-        },
-        {
-          "tipo": "script",
-          "metodo": "GET",
-          "url": "https://www.ambiente.gub.uy/visualizador/js/canvas-toBlob.js",
-          "status": 200,
-          "ct": "text/javascript",
-          "cuerpo": null,
-          "muestra": "/* canvas-toBlob.js\n * A canvas.toBlob() implementation.\n * 2013-12-27\n * \n * By Eli Grey, http://eligrey.com and Devin Samarin, https://github.com/eboyjr\n * License: X11/MIT\n *   See https://github.com/eligrey/canvas-toBlob.js/blob/master/LICENSE.md\n */\n\n/*global self */\n/*jslint bitwise: true, regexp: true, confusion: true, es5: true, vars: true, white: true,\n  plusplus: true */\n\n/*! @source http://purl.eligrey.com/github/canvas-toBlob.js/blob/master/canvas-toBlob.js */\n\n(function(view) {\n\"use strict\";\nvar\n\t  Uint8Array = view.Uint8Array\n\t, HTMLCanvasElement = view.HTMLCanvasElement\n\t, canvas_proto = HTMLCanvasElement && HTMLCanvasElement.prototype\n\t, is_base64_regex = /\\s*;\\s*base64\\s*(?:;|$)/i\n\t, to_data_url = \"toDataURL\"\n\t, base64_ranks\n\t, decode_base64 = function(base64) {\n\t\tvar\n\t\t\t  len = base64.length\n\t\t\t, buffer = new Uint8Array(len / 4 * 3 | 0)\n\t\t\t, i = 0\n\t\t\t, outptr = 0\n\t\t\t, last = [0, 0]\n\t\t\t, state = 0\n\t\t\t, save = 0\n\t\t\t, rank\n\t\t\t, code\n\t\t\t, undef\n\t\t;\n\t\twhile (len--) {\n\t\t\tcode = base64.charCodeAt(i++);\n\t\t\trank = base64_ranks[code-43];\n\t\t\tif (rank !== 255 && rank !== undef) {\n\t\t\t\tlast[1] = last[0];\n\t\t\t\tlast[0] = code;\n\t\t\t\tsave = (save << 6) | rank;\n\t\t\t\tstate++;\n\t\t\t\tif (state === 4) {\n\t\t\t\t\tbuffer[outptr++] = save >>> 16;\n\t\t\t\t\tif (last[1] !== 61 /* padding character */) {\n\t\t\t\t\t\tbuffer[outptr++] = save >>> 8;\n\t\t\t\t\t}\n\t\t\t\t\tif (last[0] !== 61 /* padding character */) {\n\t\t\t\t\t\tbuffer[outptr++] = save;\n\t\t\t\t\t}\n\t\t\t\t\tstate = 0;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\t// 2/3 chance there's going to be"
-        },
-        {
-          "tipo": "script",
-          "metodo": "GET",
-          "url": "https://www.ambiente.gub.uy/visualizador/js/Blob.js",
-          "status": 200,
-          "ct": "text/javascript",
-          "cuerpo": null,
-          "muestra": "/* Blob.js\n * A Blob implementation.\n * 2014-07-24\n *\n * By Eli Grey, http://eligrey.com\n * By Devin Samarin, https://github.com/dsamarin\n * License: X11/MIT\n *   See https://github.com/eligrey/Blob.js/blob/master/LICENSE.md\n */\n\n/*global self, unescape */\n/*jslint bitwise: true, regexp: true, confusion: true, es5: true, vars: true, white: true,\n  plusplus: true */\n\n/*! @source http://purl.eligrey.com/github/Blob.js/blob/master/Blob.js */\n\n(function (view) {\n\t\"use strict\";\n\n\tview.URL = view.URL || view.webkitURL;\n\n\tif (view.Blob && view.URL) {\n\t\ttry {\n\t\t\tnew Blob;\n\t\t\treturn;\n\t\t} catch (e) {}\n\t}\n\n\t// Internally we use a BlobBuilder implementation to base Blob off of\n\t// in order to support older browsers that only have BlobBuilder\n\tvar BlobBuilder = view.BlobBuilder || view.WebKitBlobBuilder || view.MozBlobBuilder || (function(view) {\n\t\tvar\n\t\t\t  get_class = function(object) {\n\t\t\t\treturn Object.prototype.toString.call(object).match(/^\\[object\\s(.*)\\]$/)[1];\n\t\t\t}\n\t\t\t, FakeBlobBuilder = function BlobBuilder() {\n\t\t\t\tthis.data = [];\n\t\t\t}\n\t\t\t, FakeBlob = function Blob(data, type, encoding) {\n\t\t\t\tthis.data = data;\n\t\t\t\tthis.size = data.length;\n\t\t\t\tthis.type = type;\n\t\t\t\tthis.encoding = encoding;\n\t\t\t}\n\t\t\t, FBB_proto = FakeBlobBuilder.prototype\n\t\t\t, FB_proto = FakeBlob.prototype\n\t\t\t, FileReaderSync = view.FileReaderSync\n\t\t\t, FileException = function(type) {\n\t\t\t\tthis.code = this[this.name = type];\n\t\t\t}\n\t\t\t, file_ex_codes = (\n\t\t\t\t  \"NOT_FOUND_ERR SECURITY_ERR ABORT_ERR NOT_READABLE_ERR ENC"
-        },
-        {
-          "tipo": "script",
-          "metodo": "GET",
-          "url": "https://www.ambiente.gub.uy/visualizador/js/FileSaver.js",
-          "status": 200,
-          "ct": "text/javascript",
-          "cuerpo": null,
-          "muestra": "/* FileSaver.js\n * A saveAs() FileSaver implementation.\n * 2015-05-07.2\n *\n * By Eli Grey, http://eligrey.com\n * License: X11/MIT\n *   See https://github.com/eligrey/FileSaver.js/blob/master/LICENSE.md\n */\n\n/*global self */\n/*jslint bitwise: true, indent: 4, laxbreak: true, laxcomma: true, smarttabs: true, plusplus: true */\n\n/*! @source http://purl.eligrey.com/github/FileSaver.js/blob/master/FileSaver.js */\n\nvar saveAs = saveAs || (function(view) {\n\t\"use strict\";\n\t// IE <10 is explicitly unsupported\n\tif (typeof navigator !== \"undefined\" && /MSIE [1-9]\\./.test(navigator.userAgent)) {\n\t\treturn;\n\t}\n\tvar\n\t\t  doc = view.document\n\t\t  // only get URL when necessary in case Blob.js hasn't overridden it yet\n\t\t, get_URL = function() {\n\t\t\treturn view.URL || view.webkitURL || view;\n\t\t}\n\t\t, save_link = doc.createElementNS(\"http://www.w3.org/1999/xhtml\", \"a\")\n\t\t, can_use_save_link = \"download\" in save_link\n\t\t, click = function(node) {\n\t\t\tvar event = new MouseEvent(\"click\");\n\t\t\tnode.dispatchEvent(event);\n\t\t}\n\t\t, webkit_req_fs = view.webkitRequestFileSystem\n\t\t, req_fs = view.requestFileSystem || webkit_req_fs || view.mozRequestFileSystem\n\t\t, throw_outside = function(ex) {\n\t\t\t(view.setImmediate || view.setTimeout)(function() {\n\t\t\t\tthrow ex;\n\t\t\t}, 0);\n\t\t}\n\t\t, force_saveable_type = \"application/octet-stream\"\n\t\t, fs_min_size = 0\n\t\t// See https://code.google.com/p/chromium/issues/detail?id=375297#c7 and\n\t\t// https://github.com/eligrey/FileSaver.js/commit/485930a#commitcomment-8768047\n\t\t// for the"
-        },
-        {
-          "tipo": "script",
-          "metodo": "GET",
-          "url": "https://www.ambiente.gub.uy/visualizador/js/mousestop.js",
-          "status": 200,
-          "ct": "text/javascript",
-          "cuerpo": null,
-          "muestra": "(function($) {\n    $.event.special.mousestop = {\n        setup: function(data) {\n            $(this).data('mousestop', _data(data))\n                   .bind('mouseenter.mousestop', _mouseenter)\n                   .bind('mouseleave.mousestop', _mouseleave)\n                   .bind('mousemove.mousestop', _mousemove);\n        },\n        teardown: function() {\n            $(this).removeData('mousestop')\n                   .unbind('.mousestop');\n        }\n    };\n\n    function _mouseenter() {\n        var _self = this,\n            data = $(this).data('mousestop');\n\n        this.movement = true;\n\n        if(data.timeToStop) {\n            this.timeToStopTimer = window.setTimeout(function() {\n                _self.movement = false;\n                window.clearTimeout(_self.timer);\n            }, data.timeToStop);\n        }\n    }\n\n    function _mouseleave() {\n        window.clearTimeout(this.timer);\n        window.clearTimeout(this.timeToStopTimer);\n    }\n    \n    function _mousemove() {\n        var $el = $(this),\n            data = $el.data('mousestop');\n\n        if(this.movement) {\n            window.clearTimeout(this.timer);\n            this.timer = window.setTimeout(function() {\n                $el.trigger('mousestop');\n            }, data.delay);\n        }\n    }\n\n    function _data(data) {\n        if($.isNumeric(data)) {\n            data = {delay: data};\n        }\n        else if(typeof data !== 'object') {\n            data = {};\n        }\n\n        return $.extend({}, $.fn.mousesto"
+          "url": "https://www.ambiente.gub.uy/visualizador/js/ol-geocoder/ol-geocoder.js",
+          "cuerpo": null
         },
         {
           "tipo": "script",
           "metodo": "GET",
           "url": "https://www.ambiente.gub.uy/visualizador/js/ol-geocoder/ol-ext.js",
-          "status": 200,
-          "ct": "text/javascript",
-          "cuerpo": null,
-          "muestra": "/**\n * ol-ext - A set of cool extensions for OpenLayers (ol) in node modules structure\n * @description ol3,openlayers,popup,menu,symbol,renderer,filter,canvas,interaction,split,statistic,charts,pie,LayerSwitcher,toolbar,animation\n * @version v4.0.12\n * @author Jean-Marc Viglino\n * @see https://github.com/Viglino/ol-ext#,\n * @license BSD-3-Clause\n */\n/*global ol*/\nif (window.ol) {\n  /** @namespace  ol.ext */\n  if (!ol.ext) ol.ext = {};\n  /** @namespace  ol.legend */\n  if (!ol.legend) ol.legend = {};\n  /** @namespace  ol.particule */\n  if (!ol.particule) ol.particule = {};\n  /** @namespace ol.ext.imageLoader */\n  if (!ol.ext.imageLoader) ol.ext.imageLoader = {};\n  /** @namespace  ol.ext.input */\n  if (!ol.ext.input) ol.ext.input = {};\n  /* Version */\n  if (!ol.util) {\n    ol.util = {\n      VERSION: ol.VERSION || '5.3.0'\n    };\n  } else if (!ol.util.VERSION) {\n    ol.util.VERSION = ol.VERSION || '6.1.0'\n  }\n}\n/** Inherit the prototype methods from one constructor into another.\n * replace deprecated ol method\n *\n * @param {!Function} childCtor Child constructor.\n * @param {!Function} parentCtor Parent constructor.\n * @function module:ol.inherits\n * @api\n */\nol.ext.inherits = function(child,parent) {\n  child.prototype = Object.create(parent.prototype);\n  child.prototype.constructor = child;\n};\n// Compatibilty with ol > 5 to be removed when v6 is out\nif (window.ol) {\n  if (!ol.inherits) ol.inherits = ol.ext.inherits;\n}\n/* IE Polyfill */\n// NodeList.forEach\nif (window.NodeList && !N"
-        }
-      ],
-      "texto": " Reporte de floraciones algales",
-      "html": "<!DOCTYPE html><html><head>\n   <meta charset=\"utf-8\">\n        <title>Reporte de floraciones algales</title>\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no\">\n\n        <!-- Bootstrap 5.5 -->\t\n        <link rel=\"stylesheet\" type=\"text/css\" href=\"bootstrap530/css/bootstrap.css\">        \n\n        <link rel=\"stylesheet\" type=\"text/css\" href=\"css/ol53b.css\">\n        <link rel=\"stylesheet\" type=\"text/css\" href=\"css/font-awesome.min.css\">\n<link rel=\"stylesheet\" type=\"text/css\" href=\"js/bonsai2023/jquery.bonsai.css\">\t\n\t\t<link rel=\"stylesheet\" type=\"text/css\" href=\"js/minicolors2023/jquery.minicolors.css\">\t\n\t\n        <link rel=\"stylesheet\" type=\"text/css\" href=\"css/s5.css?v=>1797346702\">  \n\n\t\t<!-- JQUERY - NUEVO -->\n\t\t<script src=\"js/jquery-3.7.0.min.js\" type=\"text/javascript\"></script>\n\n\t\t<!-- OL 5.3 -->\n\t\t<script src=\"js/olnuevo2.js\" type=\"text/javascript\"></script>\n\n\t\t<!-- JQUERY - UI - NUEVO -->\n\t\t<link rel=\"stylesheet\" type=\"text/css\" href=\"js/jquery-ui-1.13.2/jquery-ui.css\">\t\t\n\t\t<script src=\"js/jquery-ui-1.13.2/jquery-ui.js\" type=\"text/javascript\"></script>\n\t\t<!-- JQUERY - UI - NUEVO -->\n\t\t\n        \n\n\n        <script src=\"js/jquery.maskedinput.js\" type=\"text/javascript\"></script>\n        <script src=\"js/jquery.bonsai.js\" type=\"text/javascript\"></script>\n        <script src=\"js/jquery.qubit.js\" type=\"text/javascript\"></script>\n\n        <!--GEOCODER-->\n        <link rel=\"stylesheet\" href=\"css/ol-geocoder.css?v=>1797346702\" type=\"text/css\">\n        <script src=\"js/ol-geocoder/ol-geocoder.js\"></script>\n        <link rel=\"stylesheet\" href=\"css/ol-ext.css\" type=\"text/css\">\n        <script src=\"js/ol-geocoder/ol-ext.js\"></script>\n\n\n\n\n\n\t\t\n\n<script src=\"js/HC/highstock.js\"></script>\n<script src=\"js/HC/modules/data.js\"></script>\n<script src=\"js/HC/modules/exporting.js\"></script>\n<script src=\"js/HC/modules/offline-exporting.js\"></script>\n<script src=\"js/HC/modules/export-data.js\"></script>\n<script src=\"js/HC/indicators/indicators.js\"></script>\n<script src=\"js/HC/highcharts-more.js\"></script>\n<script src=\"js/HC/indicators/stochastic.js\"></script>\n<script src=\"js/HC/modules/stock-tools.js\"></script>\t\t\n\t\t\n\t\t\n\t\t\n        <script src=\"js/utm_decimal_utm.js\" type=\"text/javascript\"></script>\n        <script src=\"js/html2canvas.js\" type=\"text/javascript\"></script>\n\t\t<script src=\"js/minicolors2023/jquery.minicolors.js\" type=\"text/javascript\"></script>        \n        <script src=\"js/Blob.js\" type=\"text/javascript\"></script>\n        <script src=\"js/canvas-toBlob.js\" type=\"text/javascript\"></script>\n        <script src=\"js/FileSaver.js\" type=\"text/javascript\"></script>\n        \n        <script src=\"js/mousestop.js\" type=\"text/javascript\"></script>\n\n        <!-- FAVICON -->\n        <link rel=\"shortcut icon\" href=\"https://www.ambiente.gub.uy/visualizador/img/favicon.ico\" type=\"image/png\">\n        <meta name=\"application-name\" content=\"&nbsp;\">\n        <meta name=\"msapplication-TileColor\" content=\"#FFFFFF\">\n        <meta name=\"msapplication-TileImage\" content=\"img/mstile-144x144.png\">\n        <meta name=\"msapplication-square70x70logo\" content=\"img/mstile-70x70.png\">\n        <meta name=\"msapplication-square150x150logo\" content=\"img/mstile-150x150.png\">\n        <meta name=\"msapplication-wide310x150logo\" content=\"img/mstile-310x150.png\">\n        <meta name=\"msapplication-square310x310logo\" content=\"img/mstile-310x310.png\">\n        \n        <style>@media (max-width: 767px) {#adire{display: none !important}#akml{display: none !important}#area{display: none !important}#arrow{display: none !important}#ashp{display: none !important}#awms{display: none !important}#borra{display: none !important}#bp{display: none !important}#cmenu{display: none !important}#cyf{display: none !important}#dborr{display: none !important}#ddown{display: none !important}#dedit{display: none !important}#dista{display: none !important}#dtext{display: none !important}#epng{display: none !important}#fmenu{display: none !important}#gps{display: none !important}#infoh{display: none !important}#linea{display: none !important}#local{display: none !important}#mborr{display: none !important}#mcapa{display: none !important}#mmsjs{display: none !important}#opmap{display: none !important}#polig{display: none !important}#punto{display: none !important}#qhc{display: none !important}#tocoo{display: none !important}#trcoo{display: none !important}#user{display: none !important}}</style>\n    </head>\n        \n    <body>\n\n    <!-- COMIENZO NAVBAR -->\n\n     \n\t\t <!-- <nav class=\"navbar navbar-expand-lg bg-body-tertiary rounded\" aria-label=\"\">-->\n\t\t <nav class=\"navbar navbar-default navbar-static-top navbar-expand-lg\">\n\n <div class=\"container-fluid\">\n        <!--<button class=\"navbar-toggler\" type=\"button\" data-bs-toggle=\"collapse\" data-bs-target=\"#bs-example-navbar-collapse-1\" aria-controls=\"bs-example-navbar-collapse-1\" aria-expanded=\"false\" aria-label=\"Toggle navigation\">\n          <span class=\"navbar-toggler-icon\"></span>\n        </button>-->\n\n\n\n\t\t\t\t\t<div class=\"collapse navbar-collapse d-lg-flex\" id=\"bs-example-navbar-collapse-1\">\n\n\n\t\t\t<div class=\"navbar-brand col-lg-3 me-0\">\t\n             <p class=\"division\"><a href=\"#\" title=\"Reporte de floraciones algales\"><img class=\"img-responsive\" src=\"img/Logo-M_de_Ambiente-Horizontal-azul.png\"></a>\tReporte de floraciones algales</p>\t</div> \n\t\t\t \n\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t<ul class=\"navbar-nav col-lg-6 justify-content-lg-center\">\n\n\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\n\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t  \n\n\n\n\t\t\t\t\t\t\t\t\t\t\t\t\n\n\t\t\t\t\t\t\n\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\n\n\t\t\t\t\t\t\n\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\n\t\t\t\t\t\t                          <!-- AGUS -->\n\n                         <!-- <li id=\"documentacion\" class=\"nav-item dropdown\">\n\t\t\t\t\t\t\t<a href=\"#\" id=\"documentacion\" class=\"nav-link dropdown-toggle\" data-bs-toggle=\"dropdown\" aria-expanded=\"false\" title=\"Manuales\">\n\t\t\t\t\t\t\t\t<i class=\"fa fa-book\"></i>    \n                                <span class=\"caret\"></span>                   \n\t\t\t\t\t\t\t</a>\n                            <ul class=\"dropdown-menu\">\n\t\t\t\t\t\t\t\t<li id=\"videoTutorial\">\n\t\t\t\t\t\t\t\t\t<a  href=\"https://www.ambiente.gub.uy/videos/visualizador\" target=\"_blank\" style=\"text-decoration: none;\"  id=\"videoTutorial\">\n\t\t\t\t\t\t\t\t\t\t<i class=\"fa fa-book\"></i> Video tutorial\n\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t</li>\n\t\t\t\t\t\t\t\t<li id=\"manualUso\">\n\t\t\t\t\t\t\t\t\t<a href=\"https://www.ambiente.gub.uy/visualizador/documentos/PDFvisualizador2016web.pdf\" target=\"_blank\" style=\"text-decoration: none;\" id=\"manualUso\">\n\t\t\t\t\t\t\t\t\t\t<i class=\"fa fa-book\"></i> Manual de uso\n\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t</li>                              \n\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t</li>  \n                     \n                        <li id=\"apps\" class=\"nav-item dropdown\">\n\t\t\t\t\t\t\t<a href=\"#\" id=\"apps\" class=\"nav-link dropdown-toggle\" data-bs-toggle=\"dropdown\" aria-expanded=\"false\" title=\"Aplicaciones externas\">\n\t\t\t\t\t\t\t\t<i class=\"fa fa-link\"></i>   \n                                <span class=\"caret\"></span>                   \n\t\t\t\t\t\t\t</a>\n                            <ul class=\"dropdown-menu\">\n\t\t\t\t\t\t\t\t<li id=\"geoservicios\">\n\t\t\t\t\t\t\t\t\t<a href=\"https://www.ambiente.gub.uy/oan/listado-de-capas/\"  style=\"text-decoration: none;\" id=\"geoservicios\">\n\t\t\t\t\t\t\t\t\t\t<i class=\"fa fa-link\"></i> Geoservicios\n\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t</li>\n\t\t\t\t\t\t\t\t<li id=\"metadatos\">\n\t\t\t\t\t\t\t\t\t<a href=\"https://www.ambiente.gub.uy/oan/listado-de-metadatos/\"  style=\"text-decoration: none;\" id=\"metadatos\">\n\t\t\t\t\t\t\t\t\t\t<i class=\"fa fa-link\"></i> Metadatos\n\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t</li>                              \n\t\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t</li>  -->\n\n\n\t\t\t\t\t\t<li id=\"localidades-gc\" class=\"nav-item\" style=\"display: none;\">\n\t\t\t\t\t\t\t\t<i class=\"fa fa-thumb-tack\"></i><div id=\"gc-busqueda\" data-toggle=\"tooltip\" title=\"Buscar Localidad\"></div> \n\t\t\t\t\t\t</li>\n\n\n                     \n\t\t\t\t\t</ul> \n\n          <div class=\"d-lg-flex col-lg-3 justify-content-lg-end\">\n            <img src=\"img/toplogo2-1.png\" alt=\"...\" style=\"height: 30px; margin-right: 20px; float: right\">\n          </div>\n\t\t  \n\t\t  \n\t\t  \n\t\t</div>\n\t\t\n\t\t</div>\n\t\t</nav>\n\t\t\n    <!-- /FIN NAVBAR -->\n\n    <!-- COMIENZO TREE MENU FLOTANTE -->\n\n\t\t\t\n\t\t<!--\n\t\t<div id=\"draggable\" class=\"ui-widget-content\">\n\t\t\t<div id=\"menu\" class=\"menu\">\n\t\t\t\t<a href=\"#\" id=\"opcionesid\" class=\"menuButton\" data-toggle=\"tooltip\" data-placement=\"left\" title=\"Opciones\"><i class=\"fa fa-wrench aisloIcono2\"></i></a>\n\t\t\t\t<div id=\"treeMenu\">\n\t\t\t\t\n\t\t\t\t-->\n\n\n<script>\nvar bstate = 0;\nvar astate = 0;\nvar mstate = 1;\n\n\nfunction ocSi() {\n\t\n\tif (bstate == 0) {\n\t\n\t\t$(\".sidebar_content_i\").hide();\n\t\tdocument.getElementById(\"izs\").style.width = \"0\";\n\t\tdocument.getElementById(\"chevrona\").style.transform=\"rotate(180deg)\";\n\t\tbstate = 1;\n\t}else{\n\t\t\n\t\t\n\t\tdocument.getElementById(\"izs\").style.width = \"400px\";\n\t\tdocument.getElementById(\"chevrona\").style.transform=\"rotate(0deg)\";\n\t\t\n\t\t$(\".sidebar_content_i\").show();\n\t\t\n\t\tbstate = 0;\n\t}\t\n}\n\n\n\n\n\nfunction ocSd() {\n\t\n\tif (astate == 0) {\n\t\n\t\t//$(\".graphsBox\").hide();\n\t\t//$(\"#capas_info\").hide();\n\t\t//$(\".encabezado\").hide();\n\t\tdocument.getElementById(\"des\").style.width = \"0\";\n\t\tdocument.getElementById(\"chevronb\").style.transform=\"rotate(180deg)\";\n\t\tastate = 1;\n\t\t\n\t}else{\n\t\t\n\t\t\tvar screenWidth = window.innerWidth;\n\n\t\t\tif (screenWidth > 600) {\n\t\t\t\tdocument.getElementById(\"des\").style.width = \"550px\";\n\t\t\t} else {\n\t\t\t\tdocument.getElementById(\"des\").style.width = \"300px\";\n\t\t\t}\n\n\n\n\n\t\tdocument.getElementById(\"chevronb\").style.transform=\"rotate(0deg)\";\n\t\t$(\".graphsBox\").show();\n\t\t$(\"#capas_info\").show();\n\t\t$(\".encabezado\").show();\n\n\t\t\n\t\tastate = 0;\n\t}\t\n}\n\nfunction mbase() {\n\t\n\tif (mstate == 0) {\n\t\t$(\"#bmapHL\").hide();\n\t\t$(\"#lostres\").hide();\n\t\t$(\"#bmaps\").hide();\n\t\tdocument.getElementById(\"bmaps\").style.width = \"0\";\n\t\tmstate = 1;\n\t}else{\n\t\t\n\t\t\n\t\tdocument.getElementById(\"bmaps\").style.width = \"200px\";\n\t\t$(\"#bmaps\").show();\n\t\t$(\"#bmapHL\").show();\n\t\t$(\"#lostres\").show();\n\t\tmstate = 0;\n\t}\t\n}\n</script>\n\n\t\n\t\t\n\n<div style=\"display: none;\">\t\t\t\t\n\t\t\t\t<div class=\"izq_sidebar\" id=\"izs\" style=\"height: calc(80vh - 180px);\">\n\n                   <div id=\"bmaps\">\n\t\t\t\t   <div id=\"bmapHL\">Capas Base</div><br>\n                   <div class=\"tresLinks\" id=\"lostres\" style=\"\">\n\t\t\t\t\t\t\t<input class=\"op-base\" id=\"opBase-0\" type=\"radio\" value=\"0\" name=\"opBase\">&nbsp;&nbsp;&nbsp;Open Street Map<br><input class=\"op-base\" id=\"opBase-1\" type=\"radio\" value=\"1\" name=\"opBase\">&nbsp;&nbsp;&nbsp;Bing Maps - Road<br><input class=\"op-base\" id=\"opBase-2\" type=\"radio\" value=\"2\" name=\"opBase\">&nbsp;&nbsp;&nbsp;Bing Maps - Aerial with labels<br><input class=\"op-base\" id=\"opBase-3\" type=\"radio\" value=\"3\" name=\"opBase\">&nbsp;&nbsp;&nbsp;Bing Maps - Aerial<br>                     </div>\n                     </div>\n\n\n        <!-- FIN LINKS EXTERNOS -->\n\t\t\t\n\t\t\t\t<div class=\"sidebar_content_i\">\n\t\t\t\t\n\n\t\t\t\t\t<div id=\"tabs\">\n\t\t\t\t\t\t<ul>\n\t\t\t\t\t</ul>\n\t\t\t\t\t\t<div id=\"tabs-1\" class=\"tab-desc tab-selected\">\n\t\t\t\t\t\t\t<ol id=\"auto-checkboxes\" style=\"max-height: calc(64vh - 180px) !important; overflow-y: auto;\">\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t<li data-tipo=\"propia\" data-wms=\"0\" data-wmts=\"0\" data-panel=\"0\" data-infodetail=\"\" data-padre=\"0\" data-disabled=\"disabled\" data-categoria=\"\" data-value=\"0\" title=\"Capas\" class=\"expanded\">Capas <ol><li data-tipo=\"propia\" data-wms=\"0\" data-wmts=\"0\" data-panel=\"0\" data-geoname=\"Reporte diario floraciones algales\" data-infodetail=\"\" data-padre=\"2218\" data-disabled=\"disabled\" data-categoria=\"\" data-value=\"945\" title=\"Reportes diarios de floraciones algales\" data-stylevariable=\"op_c945\" data-name=\"c945\" data-checked=\"true\" data-default=\"true\">Reportes diarios de florac...     </li></ol>    </li>\t\t\t\t\t\t\t</ol>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<div id=\"tabs-2\" class=\"tab-desc\">\n\t\t\t\t\t\t\t<input class=\"op-base\" id=\"opBase-0\" type=\"radio\" value=\"0\" name=\"opBase\">&nbsp;&nbsp;&nbsp;Open Street Map<br><input class=\"op-base\" id=\"opBase-1\" type=\"radio\" value=\"1\" name=\"opBase\">&nbsp;&nbsp;&nbsp;Bing Maps - Road<br><input class=\"op-base\" id=\"opBase-2\" type=\"radio\" value=\"2\" name=\"opBase\">&nbsp;&nbsp;&nbsp;Bing Maps - Aerial with labels<br><input class=\"op-base\" id=\"opBase-3\" type=\"radio\" value=\"3\" name=\"opBase\">&nbsp;&nbsp;&nbsp;Bing Maps - Aerial<br>\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<div id=\"tabs-5\" class=\"tab-desc\">\n\t\t\t\t\t\t\t<div id=\"leyenda\"></div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div></div></div></div></body></html>"
-    },
-    {
-      "id": "banderas",
-      "url": "https://www.ambiente.gub.uy/red-monitoreo/",
-      "error": null,
-      "pedidos": [
+          "cuerpo": null
+        },
         {
-          "tipo": "document",
+          "tipo": "script",
           "metodo": "GET",
-          "url": "https://www.ambiente.gub.uy/red-monitoreo/",
-          "status": 403,
-          "ct": "text/html; charset=iso-8859-1",
-          "cuerpo": null,
-          "muestra": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n</body></html>\n"
+          "url": "https://www.ambiente.gub.uy/visualizador/js/HC/highstock.js",
+          "cuerpo": null
+        },
+        {
+          "tipo": "script",
+          "metodo": "GET",
+          "url": "https://www.ambiente.gub.uy/visualizador/js/HC/modules/data.js",
+          "cuerpo": null
+        },
+        {
+          "tipo": "script",
+          "metodo": "GET",
+          "url": "https://www.ambiente.gub.uy/visualizador/js/HC/modules/exporting.js",
+          "cuerpo": null
+        },
+        {
+          "tipo": "script",
+          "metodo": "GET",
+          "url": "https://www.ambiente.gub.uy/visualizador/js/HC/modules/offline-exporting.js",
+          "cuerpo": null
+        },
+        {
+          "tipo": "script",
+          "metodo": "GET",
+          "url": "https://www.ambiente.gub.uy/visualizador/js/HC/modules/export-data.js",
+          "cuerpo": null
+        },
+        {
+          "tipo": "script",
+          "metodo": "GET",
+          "url": "https://www.ambiente.gub.uy/visualizador/js/HC/indicators/indicators.js",
+          "cuerpo": null
+        },
+        {
+          "tipo": "script",
+          "metodo": "GET",
+          "url": "https://www.ambiente.gub.uy/visualizador/js/HC/highcharts-more.js",
+          "cuerpo": null
+        },
+        {
+          "tipo": "script",
+          "metodo": "GET",
+          "url": "https://www.ambiente.gub.uy/visualizador/js/HC/indicators/stochastic.js",
+          "cuerpo": null
+        },
+        {
+          "tipo": "script",
+          "metodo": "GET",
+          "url": "https://www.ambiente.gub.uy/visualizador/js/HC/modules/stock-tools.js",
+          "cuerpo": null
+        },
+        {
+          "tipo": "script",
+          "metodo": "GET",
+          "url": "https://www.ambiente.gub.uy/visualizador/js/utm_decimal_utm.js",
+          "cuerpo": null
+        },
+        {
+          "tipo": "script",
+          "metodo": "GET",
+          "url": "https://www.ambiente.gub.uy/visualizador/js/html2canvas.js",
+          "cuerpo": null
+        },
+        {
+          "tipo": "script",
+          "metodo": "GET",
+          "url": "https://www.ambiente.gub.uy/visualizador/js/minicolors2023/jquery.minicolors.js",
+          "cuerpo": null
+        },
+        {
+          "tipo": "script",
+          "metodo": "GET",
+          "url": "https://www.ambiente.gub.uy/visualizador/js/Blob.js",
+          "cuerpo": null
+        },
+        {
+          "tipo": "script",
+          "metodo": "GET",
+          "url": "https://www.ambiente.gub.uy/visualizador/js/canvas-toBlob.js",
+          "cuerpo": null
+        },
+        {
+          "tipo": "script",
+          "metodo": "GET",
+          "url": "https://www.ambiente.gub.uy/visualizador/js/FileSaver.js",
+          "cuerpo": null
+        },
+        {
+          "tipo": "script",
+          "metodo": "GET",
+          "url": "https://www.ambiente.gub.uy/visualizador/js/mousestop.js",
+          "cuerpo": null
         }
       ],
-      "texto": "Forbidden\n\nYou don't have permission to access this resource.",
-      "html": "<!DOCTYPE html PUBLIC \"-//IETF//DTD HTML 2.0//EN\"><html><head>\n<title>403 Forbidden</title>\n</head><body>\n<h1>Forbidden</h1>\n<p>You don't have permission to access this resource.</p>\n\n</body></html>"
-    }
-  ]
+      "respuestas": []
+    },
+    "globales": {},
+    "codigo": {
+      "status": 200,
+      "largo": 654655,
+      "urls": [
+        "https://openlayers.org/en/",
+        "http://www.movable-type.co.uk/scripts/latlong.html",
+        "http://www.opengis.net/gml/srs/epsg.xml#3857",
+        "http://www.opengis.net/gml/srs/epsg.xml#4326",
+        "http://paulbourke.net/geometry/pointlineplane/",
+        "http://www.w3.org/2001/XMLSchema-instance",
+        "https://dev.virtualearth.net/REST/v1/Imagery/Metadata/",
+        "https://www.microsoft.com/maps/product/terms.html",
+        "\"MapServer/export\"",
+        "\"geoserver\"",
+        "\"mapserver\"",
+        "\"WMS\"",
+        "https://www.openstreetmap.org/copyright",
+        "https://{a-c}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        "https://stamen.com/",
+        "https://creativecommons.org/licenses/by/3.0/",
+        "https://stamen-tiles-{a-d}.a.ssl.fastly.net/",
+        "http://www.opengis.net/gml",
+        "http://schemas.opengis.net/gml/3.1.1/profiles/gmlsfProfile/1.0.0/gmlsf.xsd",
+        "http://schemas.opengis.net/gml/2.1.2/feature.xsd",
+        "http://schemas.opengis.net/gml/3.2.1/gml.xsd",
+        "http://www.opengis.net/gml/3.2",
+        "http://www.topografix.com/GPX/1/0",
+        "http://www.topografix.com/GPX/1/1",
+        "http://www.w3.org/2000/xmlns/",
+        "http://www.topografix.com/GPX/1/1/gpx.xsd",
+        "http://www.google.com/kml/ext/2.2",
+        "http://earth.google.com/kml/2.0",
+        "http://earth.google.com/kml/2.1",
+        "http://earth.google.com/kml/2.2",
+        "http://www.opengis.net/kml/2.2",
+        "https://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png",
+        "https://developers.google.com/kml/schema/kml22gx.xsd",
+        "\"http://www.opengis.net/wfs\"",
+        "http://www.opengis.net/ogc",
+        "http://www.opengis.net/fes",
+        "http://www.opengis.net/wfs",
+        "http://schemas.opengis.net/wfs/1.1.0/wfs.xsd",
+        "http://schemas.opengis.net/wfs/1.0.0/wfs.xsd",
+        "\"WFS\"",
+        "http://www.w3.org/1999/xlink",
+        "\"http://www.opengis.net/wms\"",
+        "\"http://mapserver.gis.umn.edu/mapserver\"",
+        "\"http://www.opengis.net/ows/1.1\"",
+        "http://www.opengis.net/wmts/1.0"
+      ],
+      "contexto": [
+        "e.prototype.setVisible=function(t){this.set(eo.VISIBLE,t)},e.prototype.setZIndex=function(t){this.set(eo.Z_INDEX,t)},e}(D),ro={UNDEFINED:\"undefined\",LOADING:\"loading\",READY:\"ready\",ERROR:\"error\"},no={LAYERS:\"layers\"},oo=function(t){function e(e){var i=e||{},r=u({},i);delete r.layers;var n=i.layers;t.call(this,r),this.layersListenerKeys_=[],this.listenerKeys_={},v(this,G(no.LAYERS),this.handleLayersChanged_,this),n?Array.isArray(n)?n=new U(n.slice(),{unique:!0}):Y(\"function\"==typeof n.getArray,43",
+        "keyboardEventTarget&&(e=\"string\"==typeof t.keyboardEventTarget?document.getElementById(t.keyboardEventTarget):t.keyboardEventTarget);var i,r,n,o={},s=t.layers&&\"function\"==typeof t.layers.getLayers?t.layers:new oo({layers:t.layers});o[Ln.LAYERGROUP]=s,o[Ln.TARGET]=t.target,o[Ln.VIEW]=void 0!==t.view?t.view:new qn,void 0!==t.controls&&(Array.isArray(t.controls)?i=new U(t.controls.slice()):(Y(\"function\"==typeof t.controls.getArray,47),i=t.controls));void 0!==t.interactions&&(Array.isArray(t.intera",
+        "rget&&(e=\"string\"==typeof t.keyboardEventTarget?document.getElementById(t.keyboardEventTarget):t.keyboardEventTarget);var i,r,n,o={},s=t.layers&&\"function\"==typeof t.layers.getLayers?t.layers:new oo({layers:t.layers});o[Ln.LAYERGROUP]=s,o[Ln.TARGET]=t.target,o[Ln.VIEW]=void 0!==t.view?t.view:new qn,void 0!==t.controls&&(Array.isArray(t.controls)?i=new U(t.controls.slice()):(Y(\"function\"==typeof t.controls.getArray,47),i=t.controls));void 0!==t.interactions&&(Array.isArray(t.interactions)?r=new U",
+        "_},e.prototype.getRequestUrl_=function(t,e,i,r,n){var o=r.getCode().split(\":\").pop();n.SIZE=e[0]+\",\"+e[1],n.BBOX=t.join(\",\"),n.BBOXSR=o,n.IMAGESR=o,n.DPI=Math.round(90*i);var s=this.url_,a=s.replace(/MapServer\\/?$/,\"MapServer/export\").replace(/ImageServer\\/?$/,\"ImageServer/exportImage\");return a==s&&Y(!1,50),_p(a,n)},e.prototype.getUrl=function(){return this.url_},e.prototype.setImageLoadFunction=function(t){this.image_=null,this.imageLoadFunction_=t,this.changed()},e.prototype.setUrl=function(t",
+        "etRequestUrl_=function(t,e,i,r,n){var o=r.getCode().split(\":\").pop();n.SIZE=e[0]+\",\"+e[1],n.BBOX=t.join(\",\"),n.BBOXSR=o,n.IMAGESR=o,n.DPI=Math.round(90*i);var s=this.url_,a=s.replace(/MapServer\\/?$/,\"MapServer/export\").replace(/ImageServer\\/?$/,\"ImageServer/exportImage\");return a==s&&Y(!1,50),_p(a,n)},e.prototype.getUrl=function(){return this.url_},e.prototype.setImageLoadFunction=function(t){this.image_=null,this.imageLoadFunction_=t,this.changed()},e.prototype.setUrl=function(t){t!=this.url_&&",
+        "l(Ot(n)/s);if(a!=i){var h=Jn(a,r),l=h.canvas;h.drawImage(o,0,0,i,r,0,0,l.width,l.height),this.image_.setImage(l)}}t.prototype.handleImageChange.call(this,e)},e}(dp),xp=\"1.3.0\",Ep=\"carmentaserver\",Sp=\"geoserver\",Tp=\"mapserver\",Cp=\"qgis\",Rp=[101,101],wp=function(t){function e(e){var i=e||{};t.call(this,{attributions:i.attributions,projection:i.projection,resolutions:i.resolutions}),this.crossOrigin_=void 0!==i.crossOrigin?i.crossOrigin:null,this.url_=i.url,this.imageLoadFunction_=void 0!==i.imageL",
+        "!=i){var h=Jn(a,r),l=h.canvas;h.drawImage(o,0,0,i,r,0,0,l.width,l.height),this.image_.setImage(l)}}t.prototype.handleImageChange.call(this,e)},e}(dp),xp=\"1.3.0\",Ep=\"carmentaserver\",Sp=\"geoserver\",Tp=\"mapserver\",Cp=\"qgis\",Rp=[101,101],wp=function(t){function e(e){var i=e||{};t.call(this,{attributions:i.attributions,projection:i.projection,resolutions:i.resolutions}),this.crossOrigin_=void 0!==i.crossOrigin?i.crossOrigin:null,this.url_=i.url,this.imageLoadFunction_=void 0!==i.imageLoadFunction?i.i",
+        "ll,this.imageSize_=[0,0],this.renderedRevision_=0,this.ratio_=void 0!==i.ratio?i.ratio:1.5}return t&&(e.__proto__=t),e.prototype=Object.create(t&&t.prototype),e.prototype.constructor=e,e.prototype.getGetFeatureInfoUrl=function(t,e,i,r){if(void 0!==this.url_){var n=Ee(i),o=this.getProjection();o&&o!==n&&(e=Bu(o,n,t,e),t=Pe(t,n,o));var s=Ct(t,e,0,Rp),a={SERVICE:\"WMS\",VERSION:xp,REQUEST:\"GetFeatureInfo\",FORMAT:\"image/png\",TRANSPARENT:!0,QUERY_LAYERS:this.params_.LAYERS};u(a,this.params_,r);var h=Ma",
+        "ototype.constructor=e,e.prototype.getGetFeatureInfoUrl=function(t,e,i,r){if(void 0!==this.url_){var n=Ee(i),o=this.getProjection();o&&o!==n&&(e=Bu(o,n,t,e),t=Pe(t,n,o));var s=Ct(t,e,0,Rp),a={SERVICE:\"WMS\",VERSION:xp,REQUEST:\"GetFeatureInfo\",FORMAT:\"image/png\",TRANSPARENT:!0,QUERY_LAYERS:this.params_.LAYERS};u(a,this.params_,r);var h=Math.floor((t[0]-s[0])/e),l=Math.floor((s[3]-t[1])/e);return a[this.v13_?\"I\":\"X\"]=h,a[this.v13_?\"J\":\"Y\"]=l,this.getRequestUrl_(s,Rp,1,o||n,a)}},e.prototype.getParams",
+        "rototype.getGetFeatureInfoUrl=function(t,e,i,r){if(void 0!==this.url_){var n=Ee(i),o=this.getProjection();o&&o!==n&&(e=Bu(o,n,t,e),t=Pe(t,n,o));var s=Ct(t,e,0,Rp),a={SERVICE:\"WMS\",VERSION:xp,REQUEST:\"GetFeatureInfo\",FORMAT:\"image/png\",TRANSPARENT:!0,QUERY_LAYERS:this.params_.LAYERS};u(a,this.params_,r);var h=Math.floor((t[0]-s[0])/e),l=Math.floor((s[3]-t[1])/e);return a[this.v13_?\"I\":\"X\"]=h,a[this.v13_?\"J\":\"Y\"]=l,this.getRequestUrl_(s,Rp,1,o||n,a)}},e.prototype.getParams=function(){return this.p",
+        "0!==this.url_){var n=Ee(i),o=this.getProjection();o&&o!==n&&(e=Bu(o,n,t,e),t=Pe(t,n,o));var s=Ct(t,e,0,Rp),a={SERVICE:\"WMS\",VERSION:xp,REQUEST:\"GetFeatureInfo\",FORMAT:\"image/png\",TRANSPARENT:!0,QUERY_LAYERS:this.params_.LAYERS};u(a,this.params_,r);var h=Math.floor((t[0]-s[0])/e),l=Math.floor((s[3]-t[1])/e);return a[this.v13_?\"I\":\"X\"]=h,a[this.v13_?\"J\":\"Y\"]=l,this.getRequestUrl_(s,Rp,1,o||n,a)}},e.prototype.getParams=function(){return this.params_},e.prototype.getImageInternal=function(t,e,i,r){i",
+        "tio_*Ot(t)/n),Math.ceil(this.ratio_*Rt(t)/n)]),h=this.image_;if(h&&this.renderedRevision_==this.getRevision()&&h.getResolution()==e&&h.getPixelRatio()==i&&ot(h.getExtent(),s))return h;var l={SERVICE:\"WMS\",VERSION:xp,REQUEST:\"GetMap\",FORMAT:\"image/png\",TRANSPARENT:!0};u(l,this.params_),this.imageSize_[0]=Math.round(Ot(a)/n),this.imageSize_[1]=Math.round(Rt(a)/n);var p=this.getRequestUrl_(a,this.imageSize_,i,r,l);return this.image_=new fp(a,e,i,p,this.crossOrigin_,this.imageLoadFunction_),this.ren",
+        ".getCode().split(\":\").pop();if(o.SIZE=e[0]+\",\"+e[1],o.BBOX=i.join(\",\"),o.BBOXSR=h,o.IMAGESR=h,o.DPI=Math.round(o.DPI?o.DPI*r:90*r),1==s.length)a=s[0];else a=s[Xt(Cl(t),s.length)];return _p(a.replace(/MapServer\\/?$/,\"MapServer/export\").replace(/ImageServer\\/?$/,\"ImageServer/exportImage\"),o)}},e.prototype.getTilePixelRatio=function(t){return t},e.prototype.updateParams=function(t){u(this.params_,t),this.setKey(this.getKeyForParams_())},e}($u),qp=function(t){function e(e,i,r){t.call(this,e,On.LOADE",
+        "(\":\").pop();if(o.SIZE=e[0]+\",\"+e[1],o.BBOX=i.join(\",\"),o.BBOXSR=h,o.IMAGESR=h,o.DPI=Math.round(o.DPI?o.DPI*r:90*r),1==s.length)a=s[0];else a=s[Xt(Cl(t),s.length)];return _p(a.replace(/MapServer\\/?$/,\"MapServer/export\").replace(/ImageServer\\/?$/,\"ImageServer/exportImage\"),o)}},e.prototype.getTilePixelRatio=function(t){return t},e.prototype.updateParams=function(t){u(this.params_,t),this.setKey(this.getKeyForParams_())},e}($u),qp=function(t){function e(e,i,r){t.call(this,e,On.LOADED),this.tileSize",
+        "tion(t[0]),o=r.getTileCoordExtent(t,this.tmpExtent_),s=ho(r.getTileSize(t[0]),this.tmpSize),a=this.gutter_;0!==a&&(s=so(s,a,this.tmpSize),o=et(o,n*a,o)),1!=e&&(s=ao(s,e,this.tmpSize));var h={SERVICE:\"WMS\",VERSION:xp,REQUEST:\"GetMap\",FORMAT:\"image/png\",TRANSPARENT:!0};return u(h,this.params_),this.getRequestUrl_(t,s,o,e,i,h)}}var tc=function(t){function e(e){var i=e||{},r=i.params||{},n=!(\"TRANSPARENT\"in r)||r.TRANSPARENT;t.call(this,{attributions:i.attributions,cacheSize:i.cacheSize,crossOrigin:",
+        "this.tmpExtent_=[1/0,1/0,-1/0,-1/0],this.updateV13_(),this.setKey(this.getKeyForParams_())}return t&&(e.__proto__=t),e.prototype=Object.create(t&&t.prototype),e.prototype.constructor=e,e.prototype.getGetFeatureInfoUrl=function(t,e,i,r){var n=Ee(i),o=this.getProjection(),s=this.getTileGrid();s||(s=this.getTileGridForProjection(n));var a=s.getTileCoordForCoordAndResolution(t,e);if(!(s.getResolutions().length<=a[0])){var h=s.getResolution(a[0]),l=s.getTileCoordExtent(a,this.tmpExtent_),p=ho(s.getTi",
+        "ileCoordExtent(a,this.tmpExtent_),p=ho(s.getTileSize(a[0]),this.tmpSize),c=this.gutter_;0!==c&&(p=so(p,c,this.tmpSize),l=et(l,h*c,l)),o&&o!==n&&(h=Bu(o,n,t,h),l=be(l,n,o),t=Pe(t,n,o));var d={SERVICE:\"WMS\",VERSION:xp,REQUEST:\"GetFeatureInfo\",FORMAT:\"image/png\",TRANSPARENT:!0,QUERY_LAYERS:this.params_.LAYERS};u(d,this.params_,r);var f=Math.floor((t[0]-l[0])/h),_=Math.floor((l[3]-t[1])/h);return d[this.v13_?\"I\":\"X\"]=f,d[this.v13_?\"J\":\"Y\"]=_,this.getRequestUrl_(a,p,l,1,o||n,d)}},e.prototype.getGutte",
+        "Extent_),p=ho(s.getTileSize(a[0]),this.tmpSize),c=this.gutter_;0!==c&&(p=so(p,c,this.tmpSize),l=et(l,h*c,l)),o&&o!==n&&(h=Bu(o,n,t,h),l=be(l,n,o),t=Pe(t,n,o));var d={SERVICE:\"WMS\",VERSION:xp,REQUEST:\"GetFeatureInfo\",FORMAT:\"image/png\",TRANSPARENT:!0,QUERY_LAYERS:this.params_.LAYERS};u(d,this.params_,r);var f=Math.floor((t[0]-l[0])/h),_=Math.floor((l[3]-t[1])/h);return d[this.v13_?\"I\":\"X\"]=f,d[this.v13_?\"J\":\"Y\"]=_,this.getRequestUrl_(a,p,l,1,o||n,d)}},e.prototype.getGutter=function(){return this.",
+        "utter_;0!==c&&(p=so(p,c,this.tmpSize),l=et(l,h*c,l)),o&&o!==n&&(h=Bu(o,n,t,h),l=be(l,n,o),t=Pe(t,n,o));var d={SERVICE:\"WMS\",VERSION:xp,REQUEST:\"GetFeatureInfo\",FORMAT:\"image/png\",TRANSPARENT:!0,QUERY_LAYERS:this.params_.LAYERS};u(d,this.params_,r);var f=Math.floor((t[0]-l[0])/h),_=Math.floor((l[3]-t[1])/h);return d[this.v13_?\"I\":\"X\"]=f,d[this.v13_?\"J\":\"Y\"]=_,this.getRequestUrl_(a,p,l,1,o||n,d)}},e.prototype.getGutter=function(){return this.gutter_},e.prototype.getParams=function(){return this.pa",
+        "on=new ee({code:\"\",units:$t.TILE_PIXELS}),this.featureClass_=i.featureClass?i.featureClass:Kg,this.geometryName_=i.geometryName,this.layerName_=i.layerName?i.layerName:\"layer\",this.layers_=i.layers?i.layers:null,this.extent_=null}return t&&(e.__proto__=t),e.prototype=Object.create(t&&t.prototype),e.prototype.constructor=e,e.prototype.readRawGeometry_=function(t,e,i,r){t.pos=e.geometry;for(var n=t.readVarint()+t.pos,o=1,s=0,a=0,h=0,l=0,u=0;t.pos<n;){if(!s){var p=t.readVarint();o=7&p,s=p>>3}s--,1=",
+        "=a[1],a[0]=r,a[1]=n,vy(a,e,i)}}function vy(t,e,i){t[0]=t[0]*e[0]+i[0],t[1]=t[1]*e[1]+i[1]}var my=function(t){function e(e){t.call(this);var i=e||{};this.layerName_=i.layerName,this.layers_=i.layers?i.layers:null,this.dataProjection=Ee(i.dataProjection?i.dataProjection:\"EPSG:4326\")}return t&&(e.__proto__=t),e.prototype=Object.create(t&&t.prototype),e.prototype.constructor=e,e.prototype.readFeaturesFromObject=function(t,e){if(\"Topology\"==t.type){var i,r=t,n=null,o=null;r.transform&&(n=(i=r.transfo",
+        "unction.prototype.bind.apply(Ty,e))}function Xy(t,e,i){return new Cy(t,e,i)}var zy={\"http://www.opengis.net/gml\":{boundedBy:hu(Id.prototype.readGeometryElement,\"bounds\")}},Wy={\"http://www.opengis.net/wfs\":{totalInserted:hu(Fd),totalUpdated:hu(Fd),totalDeleted:hu(Fd)}},Ky={\"http://www.opengis.net/wfs\":{TransactionSummary:hu(function(t,e){return gu({},Wy,t,e)},\"transactionSummary\"),InsertResults:hu(function(t,e){return gu([],ov,t,e)},\"insertIds\")}},Hy={\"http://www.opengis.net/wfs\":{PropertyName:lu",
+        "pengis.net/gml\":{boundedBy:hu(Id.prototype.readGeometryElement,\"bounds\")}},Wy={\"http://www.opengis.net/wfs\":{totalInserted:hu(Fd),totalUpdated:hu(Fd),totalDeleted:hu(Fd)}},Ky={\"http://www.opengis.net/wfs\":{TransactionSummary:hu(function(t,e){return gu({},Wy,t,e)},\"transactionSummary\"),InsertResults:hu(function(t,e){return gu([],ov,t,e)},\"insertIds\")}},Hy={\"http://www.opengis.net/wfs\":{PropertyName:lu(jd)}},Zy={\"http://www.opengis.net/wfs\":{Insert:lu(function(t,e,i){var r=i[i.length-1],n=r.featur",
+        "//www.opengis.net/wfs\":{TransactionSummary:hu(function(t,e){return gu({},Wy,t,e)},\"transactionSummary\"),InsertResults:hu(function(t,e){return gu([],ov,t,e)},\"insertIds\")}},Hy={\"http://www.opengis.net/wfs\":{PropertyName:lu(jd)}},Zy={\"http://www.opengis.net/wfs\":{Insert:lu(function(t,e,i){var r=i[i.length-1],n=r.featureType,o=r.featureNS,s=r.gmlVersion,a=tu(o,n);t.appendChild(a),2===s?Zd.prototype.writeFeatureElement(a,e,i):Vd.prototype.writeFeatureElement(a,e,i)}),Update:lu(function(t,e,i){var r=",
+        ",e){return gu({},Wy,t,e)},\"transactionSummary\"),InsertResults:hu(function(t,e){return gu([],ov,t,e)},\"insertIds\")}},Hy={\"http://www.opengis.net/wfs\":{PropertyName:lu(jd)}},Zy={\"http://www.opengis.net/wfs\":{Insert:lu(function(t,e,i){var r=i[i.length-1],n=r.featureType,o=r.featureNS,s=r.gmlVersion,a=tu(o,n);t.appendChild(a),2===s?Zd.prototype.writeFeatureElement(a,e,i):Vd.prototype.writeFeatureElement(a,e,i)}),Update:lu(function(t,e,i){var r=i[i.length-1];Y(void 0!==e.getId(),27);var n=r.featureTy",
+        "writeFeatureElement(a,e,i)}),Update:lu(function(t,e,i){var r=i[i.length-1];Y(void 0!==e.getId(),27);var n=r.featureType,o=r.featurePrefix,s=r.featureNS,a=av(o,n),h=e.getGeometryName();t.setAttribute(\"typeName\",a),t.setAttributeNS(Jy,\"xmlns:\"+o,s);var l=e.getId();if(void 0!==l){for(var u=e.getKeys(),p=[],c=0,d=u.length;c<d;c++){var f=e.get(u[c]);if(void 0!==f){var _=u[c];f&&\"function\"==typeof f.getSimplifiedGeometry&&(_=h),p.push({name:_,value:f})}}vu({gmlVersion:r.gmlVersion,node:t,hasZ:r.hasZ,s",
+        "ame:r.srsName},Zy,pu(\"Property\"),p,i),sv(t,l,i)}}),Delete:lu(function(t,e,i){var r=i[i.length-1];Y(void 0!==e.getId(),26);var n=r.featureType,o=r.featurePrefix,s=r.featureNS,a=av(o,n);t.setAttribute(\"typeName\",a),t.setAttributeNS(Jy,\"xmlns:\"+o,s);var h=e.getId();void 0!==h&&sv(t,h,i)}),Property:lu(function(t,e,i){var r=tu($y,\"Name\"),n=i[i.length-1].gmlVersion;if(t.appendChild(r),jd(r,e.name),void 0!==e.value&&null!==e.value){var o=tu($y,\"Value\");t.appendChild(o),e.value&&\"function\"==typeof e.val",
+        "e&&t.setAttribute(\"safeToIgnore\",String(e.safeToIgnore));void 0!==e.value&&jd(t,e.value)})}},qy=\"feature\",Jy=\"http://www.w3.org/2000/xmlns/\",Qy=\"http://www.opengis.net/ogc\",$y=\"http://www.opengis.net/wfs\",tv=\"http://www.opengis.net/fes\",ev={\"1.1.0\":\"http://www.opengis.net/wfs http://schemas.opengis.net/wfs/1.1.0/wfs.xsd\",\"1.0.0\":\"http://www.opengis.net/wfs http://schemas.opengis.net/wfs/1.0.0/wfs.xsd\"},iv=\"1.1.0\",rv=function(t){function e(e){t.call(this);var i=e||{};this.featureType_=i.featureTy",
+        "&&jd(t,e.value)})}},qy=\"feature\",Jy=\"http://www.w3.org/2000/xmlns/\",Qy=\"http://www.opengis.net/ogc\",$y=\"http://www.opengis.net/wfs\",tv=\"http://www.opengis.net/fes\",ev={\"1.1.0\":\"http://www.opengis.net/wfs http://schemas.opengis.net/wfs/1.1.0/wfs.xsd\",\"1.0.0\":\"http://www.opengis.net/wfs http://schemas.opengis.net/wfs/1.0.0/wfs.xsd\"},iv=\"1.1.0\",rv=function(t){function e(e){t.call(this);var i=e||{};this.featureType_=i.featureType,this.featureNS_=i.featureNS,this.gmlFormat_=i.gmlFormat?i.gmlFormat:ne",
+        "\",Jy=\"http://www.w3.org/2000/xmlns/\",Qy=\"http://www.opengis.net/ogc\",$y=\"http://www.opengis.net/wfs\",tv=\"http://www.opengis.net/fes\",ev={\"1.1.0\":\"http://www.opengis.net/wfs http://schemas.opengis.net/wfs/1.1.0/wfs.xsd\",\"1.0.0\":\"http://www.opengis.net/wfs http://schemas.opengis.net/wfs/1.0.0/wfs.xsd\"},iv=\"1.1.0\",rv=function(t){function e(e){t.call(this);var i=e||{};this.featureType_=i.featureType,this.featureNS_=i.featureNS,this.gmlFormat_=i.gmlFormat?i.gmlFormat:new Vd,this.schemaLocation_=i.sch",
+        "://www.w3.org/2000/xmlns/\",Qy=\"http://www.opengis.net/ogc\",$y=\"http://www.opengis.net/wfs\",tv=\"http://www.opengis.net/fes\",ev={\"1.1.0\":\"http://www.opengis.net/wfs http://schemas.opengis.net/wfs/1.1.0/wfs.xsd\",\"1.0.0\":\"http://www.opengis.net/wfs http://schemas.opengis.net/wfs/1.0.0/wfs.xsd\"},iv=\"1.1.0\",rv=function(t){function e(e){t.call(this);var i=e||{};this.featureType_=i.featureType,this.featureNS_=i.featureNS,this.gmlFormat_=i.gmlFormat?i.gmlFormat:new Vd,this.schemaLocation_=i.schemaLocatio",
+        ".opengis.net/ogc\",$y=\"http://www.opengis.net/wfs\",tv=\"http://www.opengis.net/fes\",ev={\"1.1.0\":\"http://www.opengis.net/wfs http://schemas.opengis.net/wfs/1.1.0/wfs.xsd\",\"1.0.0\":\"http://www.opengis.net/wfs http://schemas.opengis.net/wfs/1.0.0/wfs.xsd\"},iv=\"1.1.0\",rv=function(t){function e(e){t.call(this);var i=e||{};this.featureType_=i.featureType,this.featureNS_=i.featureNS,this.gmlFormat_=i.gmlFormat?i.gmlFormat:new Vd,this.schemaLocation_=i.schemaLocation?i.schemaLocation:ev[iv]}return t&&(e.__",
+        "w.opengis.net/wfs\",tv=\"http://www.opengis.net/fes\",ev={\"1.1.0\":\"http://www.opengis.net/wfs http://schemas.opengis.net/wfs/1.1.0/wfs.xsd\",\"1.0.0\":\"http://www.opengis.net/wfs http://schemas.opengis.net/wfs/1.0.0/wfs.xsd\"},iv=\"1.1.0\",rv=function(t){function e(e){t.call(this);var i=e||{};this.featureType_=i.featureType,this.featureNS_=i.featureNS,this.gmlFormat_=i.gmlFormat?i.gmlFormat:new Vd,this.schemaLocation_=i.schemaLocation?i.schemaLocation:ev[iv]}return t&&(e.__proto__=t),e.prototype=Object.c",
+        "net/wfs\",tv=\"http://www.opengis.net/fes\",ev={\"1.1.0\":\"http://www.opengis.net/wfs http://schemas.opengis.net/wfs/1.1.0/wfs.xsd\",\"1.0.0\":\"http://www.opengis.net/wfs http://schemas.opengis.net/wfs/1.0.0/wfs.xsd\"},iv=\"1.1.0\",rv=function(t){function e(e){t.call(this);var i=e||{};this.featureType_=i.featureType,this.featureNS_=i.featureNS,this.gmlFormat_=i.gmlFormat?i.gmlFormat:new Vd,this.schemaLocation_=i.schemaLocation?i.schemaLocation:ev[iv]}return t&&(e.__proto__=t),e.prototype=Object.create(t&&t",
+        "ionResponseFromNode(e)},e.prototype.readTransactionResponseFromNode=function(t){return gu({},Ky,t,[])},e.prototype.writeGetFeature=function(t){var e,i=tu($y,\"GetFeature\");if(i.setAttribute(\"service\",\"WFS\"),i.setAttribute(\"version\",\"1.1.0\"),t&&(t.handle&&i.setAttribute(\"handle\",t.handle),t.outputFormat&&i.setAttribute(\"outputFormat\",t.outputFormat),void 0!==t.maxFeatures&&i.setAttribute(\"maxFeatures\",String(t.maxFeatures)),t.resultType&&i.setAttribute(\"resultType\",t.resultType),void 0!==t.startIn",
+        "n,hv,pu(\"Query\"),e,i)}(i,t.featureTypes,[n]),i},e.prototype.writeTransaction=function(t,e,i,r){var n,o,s=[],a=tu($y,\"Transaction\"),h=r.version?r.version:iv,l=\"1.0.0\"===h?2:3;a.setAttribute(\"service\",\"WFS\"),a.setAttribute(\"version\",h),r&&(n=r.gmlOptions?r.gmlOptions:{},r.handle&&a.setAttribute(\"handle\",r.handle));var p=ev[h];a.setAttributeNS($l,\"xsi:schemaLocation\",p);var c=r.featurePrefix?r.featurePrefix:qy;return t&&(o=u({node:a},{featureNS:r.featureNS,featureType:r.featureType,featurePrefix:c,",
+        "mat_.readGeometryElement(e,i),Ee(i.pop().srsName)}return null},e}(Td);var nv={\"http://www.opengis.net/ogc\":{FeatureId:ou(function(t,e){return t.getAttribute(\"fid\")})}};var ov={\"http://www.opengis.net/wfs\":{Feature:function(t,e){_u(nv,t,e)}}};function sv(t,e,i){var r=tu(Qy,\"Filter\"),n=tu(Qy,\"FeatureId\");r.appendChild(n),n.setAttribute(\"fid\",e),t.appendChild(r)}function av(t,e){var i=(t=t||qy)+\":\";return 0===e.indexOf(i)?e:i+e}var hv={\"http://www.opengis.net/wfs\":{Query:lu(function(t,e,i){var r,n=",
+        "var r=tu(Qy,\"Filter\"),n=tu(Qy,\"FeatureId\");r.appendChild(n),n.setAttribute(\"fid\",e),t.appendChild(r)}function av(t,e){var i=(t=t||qy)+\":\";return 0===e.indexOf(i)?e:i+e}var hv={\"http://www.opengis.net/wfs\":{Query:lu(function(t,e,i){var r,n=i[i.length-1],o=n.featurePrefix,s=n.featureNS,a=n.propertyNames,h=n.srsName;r=o?av(o,e):e;t.setAttribute(\"typeName\",r),h&&t.setAttribute(\"srsName\",h);s&&t.setAttributeNS(Jy,\"xmlns:\"+o,s);var l=u({},n);l.node=t,vu(l,Hy,pu(\"PropertyName\"),a,i);var p=n.filter;if(p",
+        "0===e.indexOf(i)?e:i+e}var hv={\"http://www.opengis.net/wfs\":{Query:lu(function(t,e,i){var r,n=i[i.length-1],o=n.featurePrefix,s=n.featureNS,a=n.propertyNames,h=n.srsName;r=o?av(o,e):e;t.setAttribute(\"typeName\",r),h&&t.setAttribute(\"srsName\",h);s&&t.setAttributeNS(Jy,\"xmlns:\"+o,s);var l=u({},n);l.node=t,vu(l,Hy,pu(\"PropertyName\"),a,i);var p=n.filter;if(p){var c=tu(Qy,\"Filter\");t.appendChild(c),lv(c,p,i)}})},\"http://www.opengis.net/ogc\":{During:lu(function(t,e,i){var r=tu(tv,\"ValueReference\");jd(r",
+        "}return iu(t)?this.readFromDocument(t):this.readFromNode(t)}return null},jv.prototype.readFromDocument=function(t){},jv.prototype.readFromNode=function(t){};var Uv=jv,Yv=[null,\"http://www.opengis.net/wms\"],Bv=fu(Yv,{Service:hu(function(t,e){return gu({},zv,t,e)}),Capability:hu(function(t,e){return gu({},Vv,t,e)})}),Vv=fu(Yv,{Request:hu(function(t,e){return gu({},$v,t,e)}),Exception:hu(function(t,e){return gu([],Zv,t,e)}),Layer:hu(function(t,e){return gu({},qv,t,e)})}),Xv=function(t){function e()",
+        "lineResource:hu(kv),LogoURL:hu(hm)}),Qv=fu(Yv,{westBoundLongitude:hu(bd),eastBoundLongitude:hu(bd),southBoundLatitude:hu(bd),northBoundLatitude:hu(bd)}),$v=fu(Yv,{GetCapabilities:hu(am),GetMap:hu(am),GetFeatureInfo:hu(am)}),tm=fu(Yv,{Format:au(Nd),DCPType:au(function(t,e){return gu({},em,t,e)})}),em=fu(Yv,{HTTP:hu(function(t,e){return gu({},im,t,e)})}),im=fu(Yv,{Get:hu(sm),Post:hu(sm)}),rm=fu(Yv,{Name:hu(Nd),Title:hu(Nd),Abstract:hu(Nd),LegendURL:au(hm),StyleSheetURL:hu(sm),StyleURL:hu(sm)}),nm=",
+        "t.getAttribute(\"width\")),Ad(t.getAttribute(\"height\"))];return i.size=r,i}}function lm(t,e){return gu([],om,t,e)}var um=Xv,pm=function(t){function e(e){t.call(this);var i=e||{};this.featureNS_=\"http://mapserver.gis.umn.edu/mapserver\",this.gmlFormat_=new Zd,this.layers_=i.layers?i.layers:null}return t&&(e.__proto__=t),e.prototype=Object.create(t&&t.prototype),e.prototype.constructor=e,e.prototype.getLayers=function(){return this.layers_},e.prototype.setLayers=function(t){this.layers_=t},e.prototyp",
+        ")),Ad(t.getAttribute(\"height\"))];return i.size=r,i}}function lm(t,e){return gu([],om,t,e)}var um=Xv,pm=function(t){function e(e){t.call(this);var i=e||{};this.featureNS_=\"http://mapserver.gis.umn.edu/mapserver\",this.gmlFormat_=new Zd,this.layers_=i.layers?i.layers:null}return t&&(e.__proto__=t),e.prototype=Object.create(t&&t.prototype),e.prototype.constructor=e,e.prototype.getLayers=function(){return this.layers_},e.prototype.setLayers=function(t){this.layers_=t},e.prototype.readFeatures_=functi",
+        "on lm(t,e){return gu([],om,t,e)}var um=Xv,pm=function(t){function e(e){t.call(this);var i=e||{};this.featureNS_=\"http://mapserver.gis.umn.edu/mapserver\",this.gmlFormat_=new Zd,this.layers_=i.layers?i.layers:null}return t&&(e.__proto__=t),e.prototype=Object.create(t&&t.prototype),e.prototype.constructor=e,e.prototype.getLayers=function(){return this.layers_},e.prototype.setLayers=function(t){this.layers_=t},e.prototype.readFeatures_=function(t,e){t.setAttribute(\"namespaceURI\",this.featureNS_);var",
+        "ML=oy,ux.format.Polyline=cy,ux.format.Polyline.decodeDeltas=hy,ux.format.Polyline.decodeFloats=uy,ux.format.Polyline.encodeDeltas=ay,ux.format.Polyline.encodeFloats=ly,ux.format.TopoJSON=my,ux.format.WFS=gv,ux.format.WFS.writeFilter=function(t){var e=tu(Qy,\"Filter\");return lv(e,t,[]),e},ux.format.WKT=Gv,ux.format.WMSCapabilities=um,ux.format.WMSGetFeatureInfo=pm,ux.format.WMTSCapabilities=Xm,ux.format.filter.Bbox=Cy,ux.format.filter.Contains=wy,ux.format.filter.During=Ly,ux.format.filter.EqualTo",
+        "olyline=cy,ux.format.Polyline.decodeDeltas=hy,ux.format.Polyline.decodeFloats=uy,ux.format.Polyline.encodeDeltas=ay,ux.format.Polyline.encodeFloats=ly,ux.format.TopoJSON=my,ux.format.WFS=gv,ux.format.WFS.writeFilter=function(t){var e=tu(Qy,\"Filter\");return lv(e,t,[]),e},ux.format.WKT=Gv,ux.format.WMSCapabilities=um,ux.format.WMSGetFeatureInfo=pm,ux.format.WMTSCapabilities=Xm,ux.format.filter.Bbox=Cy,ux.format.filter.Contains=wy,ux.format.filter.During=Ly,ux.format.filter.EqualTo=Py,ux.format.fil",
+        "e.encodeDeltas=ay,ux.format.Polyline.encodeFloats=ly,ux.format.TopoJSON=my,ux.format.WFS=gv,ux.format.WFS.writeFilter=function(t){var e=tu(Qy,\"Filter\");return lv(e,t,[]),e},ux.format.WKT=Gv,ux.format.WMSCapabilities=um,ux.format.WMSGetFeatureInfo=pm,ux.format.WMTSCapabilities=Xm,ux.format.filter.Bbox=Cy,ux.format.filter.Contains=wy,ux.format.filter.During=Ly,ux.format.filter.EqualTo=Py,ux.format.filter.GreaterThan=by,ux.format.filter.GreaterThanOrEqualTo=My,ux.format.filter.Intersects=Fy,ux.form",
+        "olyline.encodeFloats=ly,ux.format.TopoJSON=my,ux.format.WFS=gv,ux.format.WFS.writeFilter=function(t){var e=tu(Qy,\"Filter\");return lv(e,t,[]),e},ux.format.WKT=Gv,ux.format.WMSCapabilities=um,ux.format.WMSGetFeatureInfo=pm,ux.format.WMTSCapabilities=Xm,ux.format.filter.Bbox=Cy,ux.format.filter.Contains=wy,ux.format.filter.During=Ly,ux.format.filter.EqualTo=Py,ux.format.filter.GreaterThan=by,ux.format.filter.GreaterThanOrEqualTo=My,ux.format.filter.Intersects=Fy,ux.format.filter.IsBetween=Ay,ux.for",
+        "line.encodeFloats=ly,ux.format.TopoJSON=my,ux.format.WFS=gv,ux.format.WFS.writeFilter=function(t){var e=tu(Qy,\"Filter\");return lv(e,t,[]),e},ux.format.WKT=Gv,ux.format.WMSCapabilities=um,ux.format.WMSGetFeatureInfo=pm,ux.format.WMTSCapabilities=Xm,ux.format.filter.Bbox=Cy,ux.format.filter.Contains=wy,ux.format.filter.During=Ly,ux.format.filter.EqualTo=Py,ux.format.filter.GreaterThan=by,ux.format.filter.GreaterThanOrEqualTo=My,ux.format.filter.Intersects=Fy,ux.format.filter.IsBetween=Ay,ux.format",
+        "ource.BingMaps=tp,ux.source.CartoDB=ip,ux.source.Cluster=sp,ux.source.Image=dp,ux.source.ImageArcGISRest=gp,ux.source.ImageCanvas=yp,ux.source.ImageMapGuide=vp,ux.source.ImageStatic=mp,ux.source.ImageWMS=wp,ux.source.OSM=Lp,ux.source.OSM.ATTRIBUTION=Ip,ux.source.Raster=Vp,ux.source.Source=Il,ux.source.Stamen=Kp,ux.source.Tile=jl,ux.source.TileArcGISRest=Zp,ux.source.TileDebug=Jp,ux.source.TileImage=$u,ux.source.TileJSON=Qp,ux.source.TileWMS=tc,ux.source.UTFGrid=ic,ux.source.Vector=op,ux.source.V",
+        "RIBUTION=Ip,ux.source.Raster=Vp,ux.source.Source=Il,ux.source.Stamen=Kp,ux.source.Tile=jl,ux.source.TileArcGISRest=Zp,ux.source.TileDebug=Jp,ux.source.TileImage=$u,ux.source.TileJSON=Qp,ux.source.TileWMS=tc,ux.source.UTFGrid=ic,ux.source.Vector=op,ux.source.VectorTile=ac,ux.source.WMTS=lc,ux.source.WMTS.optionsFromCapabilities=function(t,e){var i=H(t.Contents.Layer,function(t,i,r){return t.Identifier==e.layer});if(null===i)return null;var r,n=t.Contents.TileMatrixSet;(r=i.TileMatrixSetLink.lengt"
+      ]
+    },
+    "servicios": [
+      {
+        "base": "http://www.opengis.net/wfs",
+        "status": 200,
+        "ct": "application/xml",
+        "cantidadCapas": 0,
+        "capasFloraciones": [],
+        "inicio": "<?xml version=\"1.0\"?>\n<xsd:schema \n   targetNamespace=\"http://www.opengis.net/wfs\"\n   xmlns:wfs=\"http://www.opengis.net/wfs\"\n   xmlns:ogc=\"http://www.opengis.net/ogc\"\n   xmlns:ows=\"http://www.opengis.net/ows\"\n   xmlns:gml=\"http://www.opengis.net/gml\"\n   xmlns:xlink=\"http://www.w3.org/1999/xlink\"\n   xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n   elementFormDefault=\"qualified\" version=\"1.1.2.0\">\n\n   <!--\n      WFS is an OGC Standard.\n      Copyright (c) 2002,2010 Open Geospatial Consortium.\n      To obtain additional rights of use, visit http://www.opengeospatial.org/legal/ .\n   -->\n\n   <!-- =="
+      },
+      {
+        "base": "http://schemas.opengis.net/wfs/1.1.0/wfs.xsd",
+        "status": 200,
+        "ct": "application/xml",
+        "cantidadCapas": 0,
+        "capasFloraciones": [],
+        "inicio": "<?xml version=\"1.0\"?>\n<xsd:schema \n   targetNamespace=\"http://www.opengis.net/wfs\"\n   xmlns:wfs=\"http://www.opengis.net/wfs\"\n   xmlns:ogc=\"http://www.opengis.net/ogc\"\n   xmlns:ows=\"http://www.opengis.net/ows\"\n   xmlns:gml=\"http://www.opengis.net/gml\"\n   xmlns:xlink=\"http://www.w3.org/1999/xlink\"\n   xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n   elementFormDefault=\"qualified\" version=\"1.1.2.0\">\n\n   <!--\n      WFS is an OGC Standard.\n      Copyright (c) 2002,2010 Open Geospatial Consortium.\n      To obtain additional rights of use, visit http://www.opengeospatial.org/legal/ .\n   -->\n\n   <!-- =="
+      },
+      {
+        "base": "http://schemas.opengis.net/wfs/1.0.0/wfs.xsd",
+        "status": 200,
+        "ct": "application/xml",
+        "cantidadCapas": 0,
+        "capasFloraciones": [],
+        "inicio": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xsd:schema\n   targetNamespace=\"http://www.opengis.net/wfs\"\n   xmlns:wfs=\"http://www.opengis.net/wfs\"\n   xmlns:gml=\"http://www.opengis.net/gml\"\n   xmlns:ogc=\"http://www.opengis.net/ogc\"\n   xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\"\n   elementFormDefault=\"unqualified\"\n   version=\"1.0.0.3\">\n   \n   <xsd:annotation>\n      <xsd:documentation>All-components schema for the Web Feature Service namespace.\n         \n         WFS is an OGC Standard.\n         Copyright (c) 2002,2010 Open Geospatial Consortium.\n         To obtain additional rights of use, visit http"
+      },
+      {
+        "base": "http://www.opengis.net/wms",
+        "status": 200,
+        "ct": "application/xml",
+        "cantidadCapas": 0,
+        "capasFloraciones": [],
+        "inicio": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<schema targetNamespace=\"http://www.opengis.net/wms\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" xmlns:wms=\"http://www.opengis.net/wms\" xmlns=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" version=\"1.3.0.2\">\n\t\n\t<!--\n\t\tWMS is an OGC Standard.\n\t\tCopyright (c) 2004,2010 Open Geospatial Consortium.\n\t\tTo obtain additional rights of use, visit http://www.opengeospatial.org/legal/ .\n\t-->\n\n\t<import namespace=\"http://www.w3.org/1999/xlink\" schemaLocation=\"http://www.w3.org/1999/xlink.xsd\"/>\n\t<!-- **************************************************"
+      },
+      {
+        "base": "http://mapserver.gis.umn.edu/mapserver",
+        "status": 404,
+        "ct": "text/html",
+        "cantidadCapas": 0,
+        "capasFloraciones": [],
+        "inicio": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx/1.18.0 (Ubuntu)</center>\r\n</body>\r\n</html>\r\n"
+      },
+      {
+        "base": "http://www.opengis.net/ows/1.1",
+        "status": 200,
+        "ct": "application/xml",
+        "cantidadCapas": 0,
+        "capasFloraciones": [],
+        "inicio": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<schema targetNamespace=\"http://www.opengis.net/ows/1.1\" \nxmlns:ows=\"http://www.opengis.net/ows/1.1\" \nxmlns=\"http://www.w3.org/2001/XMLSchema\" \nelementFormDefault=\"qualified\" version=\"1.1.0.3\" xml:lang=\"en\">\n\t<annotation>\n\t\t<appinfo>owsAll.xsd</appinfo>\n\t\t<documentation>This XML Schema Document includes and imports, directly and indirectly, all the XML Schemas defined by the OWS Common Implemetation Specification.\n\t\t\n\t\tOWS is an OGC Standard.\n\t\tCopyright (c) 2006,2010 Open Geospatial Consortium.\n\t\tTo obtain additional rights of use, visit http://www.openg"
+      }
+    ]
+  },
+  "capas": {
+    "status": 200,
+    "trozos": [
+      "-3435\"><a title=\"Visualizador Cambio Climático\" href=\"https://www.ambiente.gub.uy/visualizador/index.php?vis=cambio-climatico\">Visualizador Cambio Climático</a></li> <li id=\"menu-item-2035\" class=\"menu-item menu-item-type-custom menu-item-object-custom menu-item-2035\"><a title=\"Identificación de Floraciones Algales\" target=\"_blank\" href=\"https://www.ambiente.gub.uy/oan/geoportal/identificacion-de-floraciones-algales-2/\">Identificación de Floraciones Algales</a></li> <li id=\"menu-item-3111\" class=\"menu-item menu-item-type-custom menu-item-object-custom menu-item-3111\"><a title=\"Análisis satelital calidad agua\" href=\"https://www.ambiente.gub.uy/oan/geoportal/analisis-satelital-de-la-calid",
+      "hp?vis=cambio-climatico\">Visualizador Cambio Climático</a></li> <li id=\"menu-item-2035\" class=\"menu-item menu-item-type-custom menu-item-object-custom menu-item-2035\"><a title=\"Identificación de Floraciones Algales\" target=\"_blank\" href=\"https://www.ambiente.gub.uy/oan/geoportal/identificacion-de-floraciones-algales-2/\">Identificación de Floraciones Algales</a></li> <li id=\"menu-item-3111\" class=\"menu-item menu-item-type-custom menu-item-object-custom menu-item-3111\"><a title=\"Análisis satelital calidad agua\" href=\"https://www.ambiente.gub.uy/oan/geoportal/analisis-satelital-de-la-calidad-de-agua/\">Análisis satelital calidad agua</a></li> </ul> </li> <li id=\"menu-item-3501\" class=\"mega-m",
+      "io Climático</a></li> <li id=\"menu-item-2035\" class=\"menu-item menu-item-type-custom menu-item-object-custom menu-item-2035\"><a title=\"Identificación de Floraciones Algales\" target=\"_blank\" href=\"https://www.ambiente.gub.uy/oan/geoportal/identificacion-de-floraciones-algales-2/\">Identificación de Floraciones Algales</a></li> <li id=\"menu-item-3111\" class=\"menu-item menu-item-type-custom menu-item-object-custom menu-item-3111\"><a title=\"Análisis satelital calidad agua\" href=\"https://www.ambiente.gub.uy/oan/geoportal/analisis-satelital-de-la-calidad-de-agua/\">Análisis satelital calidad agua</a></li> </ul> </li> <li id=\"menu-item-3501\" class=\"mega-menu oan-sin-ver-todo menu-item menu-item-t",
+      "is=costero-marino\">Visualizador costero-marino</a></li> <li><a class=\"\" href=\"https://www.ambiente.gub.uy/visualizador/index.php?vis=cambio-climatico\">Visualizador Cambio Climático</a></li> <li><a class=\"\" href=\"https://www.ambiente.gub.uy/oan/geoportal/identificacion-de-floraciones-algales-2/\" target=\"_blank\" rel=\"noopener\">Identificación de Floraciones Algales <i class=\"fa fa-external-link\" aria-hidden=\"true\"></i><span class=\"sr-only\"> (se abre en otra pestaña)</span></a></li> <li><a class=\"\" href=\"https://www.ambiente.gub.uy/oan/geoportal/analisis-satelital-de-la-calidad-de-agua/\">Análisis satelital calidad agua</a></li> </ul> ",
+      "><a class=\"\" href=\"https://www.ambiente.gub.uy/visualizador/index.php?vis=cambio-climatico\">Visualizador Cambio Climático</a></li> <li><a class=\"\" href=\"https://www.ambiente.gub.uy/oan/geoportal/identificacion-de-floraciones-algales-2/\" target=\"_blank\" rel=\"noopener\">Identificación de Floraciones Algales <i class=\"fa fa-external-link\" aria-hidden=\"true\"></i><span class=\"sr-only\"> (se abre en otra pestaña)</span></a></li> <li><a class=\"\" href=\"https://www.ambiente.gub.uy/oan/geoportal/analisis-satelital-de-la-calidad-de-agua/\">Análisis satelital calidad agua</a></li> </ul> </div> <div class=\"oan-mapa__grupo\"> <h3><a clas"
+    ]
+  }
 }
