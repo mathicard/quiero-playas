@@ -2,13 +2,18 @@
 // Para corregir la orientación o el reparo de una playa para todos, cambiá los valores acá.
 (function () {
   const TZ = "America/Montevideo";
-  const LAT = -34.66, LON = -54.16;     // pronóstico del tiempo: La Paloma
-  const MLAT = -34.72, MLON = -54.15;   // pronóstico de olas: mar adentro, frente al cabo
+  // Puntos de pronóstico: tiempo en tierra y olas mar adentro
+  const POINTS = {
+    paloma:  { lat: -34.66, lon: -54.16, mlat: -34.72, mlon: -54.15 },
+    pedrera: { lat: -34.59, lon: -54.12, mlat: -34.63, mlon: -54.07 }
+  };
 
   // face: rumbo hacia el mar en grados (90 = este, 180 = sur, 270 = oeste)
   // shelter: 1 = playa abierta, 0,5 = muy protegida (baja el efecto del viento y las olas)
   const BEACHES = [
-    { id: "el-desplayado", name: "El Desplayado", face: 135, shelter: 1, zone: "La Pedrera" },
+    { id: "punta-rubia", name: "Punta Rubia", face: 130, shelter: 1, zone: "La Pedrera", point: "pedrera" },
+    { id: "el-desplayado", name: "El Desplayado", face: 125, shelter: 0.8, zone: "La Pedrera", point: "pedrera" },
+    { id: "playa-del-barco", name: "Playa del Barco", face: 150, shelter: 1, zone: "La Pedrera", point: "pedrera" },
     { id: "costa-azul", name: "Costa Azul", face: 140, shelter: 1, zone: "Este" },
     { id: "la-aguada", name: "La Aguada", face: 150, shelter: 1, zone: "Este" },
     { id: "bahia-grande", name: "Bahía Grande", face: 110, shelter: 0.7, zone: "Bahía" },
@@ -33,7 +38,11 @@
   const m1 = x => x.toFixed(1).replace(".", ",");
   const label = s => s >= 80 ? "Ideal" : s >= 60 ? "Buena" : s >= 40 ? "Regular" : "Mejor otro día";
 
-  function scoreBeach(b, h) {
+  // Datos del punto de pronóstico de cada playa (La Paloma si no se indica otro)
+  const weatherFor = (b, h) => (h.pts && h.pts[b.point || "paloma"]) || h;
+
+  function scoreBeach(b, hour) {
+    const h = weatherFor(b, hour);
     // Viento: 0° = viene del mar de frente, 180° = viene de tierra
     const wind = Math.max(h.ws, 0.6 * h.wg);
     const theta = angDiff(h.wd, b.face);
@@ -60,30 +69,45 @@
 
   async function getJSON(u) { const r = await fetch(u); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }
 
-  // Devuelve las horas de 8 a 20 de hoy y los dos días siguientes, con viento, tiempo y olas
-  async function fetchForecast() {
+  // Devuelve las horas de 8 a 20 de hoy y los dos días siguientes, con viento, tiempo y olas.
+  // Los campos de primer nivel son de La Paloma; h.pts tiene los datos de cada punto.
+  async function fetchPoint(pt) {
     const tz = "&timezone=" + encodeURIComponent(TZ) + "&forecast_days=3";
-    const wUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + LAT + "&longitude=" + LON +
+    const wUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + pt.lat + "&longitude=" + pt.lon +
       "&hourly=temperature_2m,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation_probability,uv_index&wind_speed_unit=kmh" + tz;
-    const mUrl = "https://marine-api.open-meteo.com/v1/marine?latitude=" + MLAT + "&longitude=" + MLON + "&hourly=wave_height,wave_direction,wave_period" + tz;
+    const mUrl = "https://marine-api.open-meteo.com/v1/marine?latitude=" + pt.mlat + "&longitude=" + pt.mlon + "&hourly=wave_height,wave_direction,wave_period" + tz;
     const [w, m] = await Promise.allSettled([getJSON(wUrl), getJSON(mUrl)]);
     if (w.status !== "fulfilled") throw w.reason;
-    const x = w.value.hourly, mar = {};
+    const x = w.value.hourly, mar = {}, out = {};
     if (m.status === "fulfilled" && m.value.hourly) {
       const y = m.value.hourly;
       y.time.forEach((t, i) => { if (y.wave_height[i] != null && y.wave_direction[i] != null) mar[t] = { wh: y.wave_height[i], wvd: y.wave_direction[i] }; });
     }
-    return x.time.map((t, i) => ({
-      time: t, day: t.slice(0, 10), hour: +t.slice(11, 13),
-      t: x.temperature_2m[i], cc: x.cloud_cover[i], ws: x.wind_speed_10m[i], wd: x.wind_direction_10m[i],
-      wg: x.wind_gusts_10m[i] ?? x.wind_speed_10m[i], pp: x.precipitation_probability[i] ?? 0, uv: x.uv_index[i] ?? 0,
-      wh: mar[t]?.wh ?? null, wvd: mar[t]?.wvd ?? null
-    })).filter(h => h.hour >= 8 && h.hour <= 20);
+    x.time.forEach((t, i) => {
+      out[t] = {
+        t: x.temperature_2m[i], cc: x.cloud_cover[i], ws: x.wind_speed_10m[i], wd: x.wind_direction_10m[i],
+        wg: x.wind_gusts_10m[i] ?? x.wind_speed_10m[i], pp: x.precipitation_probability[i] ?? 0, uv: x.uv_index[i] ?? 0,
+        wh: mar[t]?.wh ?? null, wvd: mar[t]?.wvd ?? null
+      };
+    });
+    return { times: x.time, byTime: out };
+  }
+
+  async function fetchForecast() {
+    const names = Object.keys(POINTS);
+    const res = await Promise.allSettled(names.map(n => fetchPoint(POINTS[n])));
+    if (res[0].status !== "fulfilled") throw res[0].reason;   // sin La Paloma no hay página
+    const base = res[0].value;
+    return base.times.map(t => {
+      const pts = {};
+      names.forEach((n, i) => { if (res[i].status === "fulfilled" && res[i].value.byTime[t]) pts[n] = res[i].value.byTime[t]; });
+      return { time: t, day: t.slice(0, 10), hour: +t.slice(11, 13), ...base.byTime[t], pts };
+    }).filter(h => h.hour >= 8 && h.hour <= 20);
   }
 
   function nowLocal() {
     return new Intl.DateTimeFormat("sv-SE", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date()).replace(" ", "T");
   }
 
-  globalThis.PLAYAS = { TZ, BEACHES, scoreBeach, rankAt, fetchForecast, nowLocal, dirName, label, m1, angDiff };
+  globalThis.PLAYAS = { TZ, BEACHES, POINTS, weatherFor, scoreBeach, rankAt, fetchForecast, nowLocal, dirName, label, m1, angDiff };
 })();

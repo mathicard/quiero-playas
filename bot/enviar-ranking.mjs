@@ -60,8 +60,8 @@ export async function armarMensaje() {
     `🥈 Le sigue ${segunda.b.name} con ${segunda.avg}`,
     "",
     `🕗 La mejor playa hora por hora`,
-    ...porHora.map(({ h, s }) =>
-      `${hh(h.hour)} h ${puntoColor(s.total)} ${s.b.name} ${s.total} · 💨 ${Math.round(h.ws)} ${P.dirName(h.wd)}` +
+    ...porHora.map(({ h: hora, s }) => ({ h: P.weatherFor(s.b, hora), hour: hora.hour, s })).map(({ h, hour, s }) =>
+      `${hh(hour)} h ${puntoColor(s.total)} ${s.b.name} ${s.total} · 💨 ${Math.round(h.ws)} ${P.dirName(h.wd)}` +
       (h.wh != null ? ` · 🌊 ${P.m1(h.wh)} m` : "") +
       ` · ${cielo(h.cc, h.pp)} ${Math.round(h.t)}°`)
   ];

@@ -274,8 +274,8 @@ function render(){
   if(!idxs.includes(selIdx)) selIdx=idxs[0];
   $("hours").innerHTML=idxs.map(i=>{const best=rankAt(H[i])[0];return `<button type="button" data-i="${i}" aria-pressed="${i===selIdx}" style="--c:${color(best.total)}"><b>${H[i].hour}h</b><span>${best.total}</span></button>`}).join("");
 
-  const h=H[selIdx], r=rankAt(h), top=r[0];
-  $("when").textContent=dayLabel(h.day,days.indexOf(h.day))+" a las "+h.hour+":00 · la mejor opción";
+  const hh=H[selIdx], r=rankAt(hh), top=r[0], h=P.weatherFor(top.b,hh);
+  $("when").textContent=dayLabel(hh.day,days.indexOf(hh.day))+" a las "+hh.hour+":00 · la mejor opción"+(top.b.point==="pedrera"?" · datos de La Pedrera":"");
   $("best").textContent=top.b.name;
   $("bestScore").style.background=color(top.total);
   $("bestScore").innerHTML=`${top.total} <small>${esc(label(top.total))}</small>`;
@@ -301,7 +301,7 @@ function render(){
   $("dayTitle").textContent=`Mejor hora del día: ${H[bestH.i].hour}:00 en ${bestH.s.b.name} (${bestH.s.total})`;
   $("cols").innerHTML=tops.map(t=>`<button type="button" data-i="${t.i}" aria-label="${H[t.i].hour} horas: ${esc(t.s.b.name)}, ${t.s.total}"><i style="height:${Math.max(4,t.s.total)}%;background:${color(t.s.total)};opacity:${t.i===selIdx?1:.55}"></i><span>${H[t.i].hour}</span></button>`).join("");
 
-  drawRose(h,r);
+  drawRose(hh,r);
   renderCfg();
 }
 
