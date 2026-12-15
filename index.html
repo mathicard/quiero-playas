@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;125,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f7f3ea,#061a2b);--card:light-dark(#ffffff,#0b2a44);--soft-bg:light-dark(#efe6d3,#0e3352);
@@ -27,11 +27,11 @@
 --land:light-dark(#efe2c4,#123a5a);--land-line:light-dark(#d8c49a,#2a5b82);--sea:light-dark(#d6ecf3,#082640);--sea2:light-dark(#bfe0ec,#0a3150);
 --ocean:#0a3d62;--sea-acc:#1aa6a6;--sun:#ffb703;--coral:#ef5b4b;
 --shadow:0 1px 2px rgba(11,34,54,.06),0 6px 20px rgba(11,34,54,.06);
---disp:"Archivo",system-ui,sans-serif}
+--disp:"Plus Jakarta Sans",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Figtree",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:var(--disp);font-stretch:112%;line-height:1.08;margin:0;font-weight:800}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--disp);line-height:1.08;margin:0;font-weight:800}
 button{font:inherit;cursor:pointer;color:inherit}
 a{color:inherit}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
@@ -51,7 +51,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
 .brand svg{flex:none}
-.brand b{font-family:var(--disp);font-stretch:125%;font-weight:800;font-size:22px;letter-spacing:-.01em;display:block;line-height:1}
+.brand b{font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:-.01em;display:block;line-height:1}
 .brand small{display:block;color:#a9c9df;font-size:13px;margin-top:3px}
 .brand b{white-space:nowrap}
 @media(max-width:520px){.brand small{display:none}.share span{display:none}.share{padding:9px 12px}}
@@ -90,7 +90,7 @@ main{padding-block:22px 8px}
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
 .pick{padding:22px 24px}
-.pick h1{font-size:clamp(38px,7vw,60px);font-stretch:125%;margin:8px 0 14px;color:var(--ocean)}
+.pick h1{font-size:clamp(38px,7vw,60px);letter-spacing:-.02em;margin:8px 0 14px;color:var(--ocean)}
 :root[data-theme=dark] .pick h1{color:#fff}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pick h1{color:#fff}}
 .badge{display:inline-flex;align-items:baseline;gap:8px;font-family:var(--disp);font-weight:800;font-size:24px;padding:5px 16px;border-radius:999px;color:#fff}
@@ -130,9 +130,9 @@ main{padding-block:22px 8px}
 .mapwrap{overflow-x:auto;border-radius:14px;background:var(--sea);scrollbar-width:thin}
 .map{display:block;width:100%;height:auto}
 @media(max-width:720px){.map{width:auto;height:330px}}
-.map text{font-family:"Figtree",system-ui,sans-serif}
+.map text{font-family:"Inter",system-ui,sans-serif}
 .map .nm{font-size:15px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--sea);stroke-width:5px;stroke-linejoin:round}
-.map .town{font-family:var(--disp);font-stretch:125%;font-weight:800;font-size:18px;fill:var(--land-line);letter-spacing:.02em}
+.map .town{font-family:var(--disp);font-weight:800;font-size:18px;fill:var(--land-line);letter-spacing:.02em}
 .map .sm{font-size:12px;fill:var(--soft)}
 .maphint{display:none}
 @media(max-width:720px){.maphint{display:block;margin-top:8px}}
@@ -144,7 +144,7 @@ main{padding-block:22px 8px}
     </div>
     <div class="mapwrap" id="mapwrap"><svg class="map" id="map" role="img" aria-label="Mapa esquemático de la costa con cada playa, hacia dónde mira, su puntaje y la dirección del viento y de las olas"></svg></div>
     <p class="note maphint">Deslizá el mapa hacia los costados para ver todas las playas.</p>
-    <p class="note" style="margin-top:8px">Esquema, no a escala. Cada playa se dibuja con su orientación hacia el mar; las flechas amarillas muestran hacia dónde sopla el viento y las turquesas hacia dónde avanzan las olas.</p>
+    <p class="note" style="margin-top:8px">Esquema, no a escala. Cada playa se dibuja con su orientación hacia el mar; las flechas amarillas muestran hacia dónde sopla el viento. Las olas se indican en la leyenda.</p>
   </section>
 
 <style>
@@ -482,23 +482,22 @@ function drawMap(hh,r){
   const field=(dir,col,mk,len,dx,dy)=>{
     if(dir==null) return "";
     const t=rad(dir+180), ux=Math.sin(t), uy=-Math.cos(t); let o="";
-    for(let x=60+dx;x<1060;x+=120) for(let y=60+dy;y<460;y+=70){
+    for(let x=90+dx;x<1060;x+=210) for(let y=70+dy;y<460;y+=120){
       if(y<coastY(x)+28) continue;
       if(labels.some(([lx,ly])=>x>lx-30&&x<lx+150&&Math.abs(y-ly)<34)) continue;
-      o+=`<line x1="${(x-ux*len).toFixed(1)}" y1="${(y-uy*len).toFixed(1)}" x2="${(x+ux*len).toFixed(1)}" y2="${(y+uy*len).toFixed(1)}" stroke="${col}" stroke-width="3.2" stroke-linecap="round" marker-end="url(#${mk})" opacity=".85"/>`;
+      o+=`<line x1="${(x-ux*len).toFixed(1)}" y1="${(y-uy*len).toFixed(1)}" x2="${(x+ux*len).toFixed(1)}" y2="${(y+uy*len).toFixed(1)}" stroke="${col}" stroke-width="3.4" stroke-linecap="round" marker-end="url(#${mk})" opacity=".9"/>`;
     }
     return o;
   };
-  s+=field(hh.wvd,"#1aa6a6","aS",11,60,35);
   s+=field(hh.wd,"#f2a900","aW",15,0,0);
   // playas: tramo de costa con el color del puntaje y una flecha hacia donde mira
   P.BEACHES.forEach(b0=>{
     const p=MAP[b0.id]; if(!p||!vis.has(b0.id)) return;
     const sc=byId[b0.id], b=sc.b, f=rad(b.face), nx=Math.sin(f), ny=-Math.cos(f), tx=Math.cos(f), ty=Math.sin(f);
     const [x,y,lx,ly]=p, L=22, col=color(sc.total);
-    s+=`<line x1="${x}" y1="${y}" x2="${lx}" y2="${ly}" stroke="var(--soft)" stroke-width="1" opacity=".6"/>`;
+    s+=`<line x1="${x}" y1="${y}" x2="${lx}" y2="${ly}" stroke="var(--soft)" stroke-width="1.2" stroke-dasharray="1 5" stroke-linecap="round" opacity=".7"/>`;
     s+=`<line x1="${(x-tx*L).toFixed(1)}" y1="${(y-ty*L).toFixed(1)}" x2="${(x+tx*L).toFixed(1)}" y2="${(y+ty*L).toFixed(1)}" stroke="${col}" stroke-width="10" stroke-linecap="round"/>`;
-    s+=`<line x1="${x}" y1="${y}" x2="${(x+nx*24).toFixed(1)}" y2="${(y+ny*24).toFixed(1)}" stroke="var(--ink)" stroke-width="2" marker-end="url(#aF)"/>`;
+    s+=`<line x1="${x}" y1="${y}" x2="${(x+nx*20).toFixed(1)}" y2="${(y+ny*20).toFixed(1)}" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#aF)"/>`;
     s+=`<g><circle cx="${lx}" cy="${ly}" r="16" fill="${col}" stroke="var(--card)" stroke-width="2.5"/><text x="${lx}" y="${ly+5}" text-anchor="middle" font-size="14" font-weight="800" style="fill:#fff">${sc.total}</text><text class="nm" x="${lx+21}" y="${ly+5}">${esc(b.name)}</text><title>${esc(b.name)}: ${sc.total}, mira hacia el ${dirName(b.face)}</title></g>`;
   });
   svg.innerHTML=s;
@@ -507,7 +506,7 @@ function drawMap(hh,r){
   $("mapTitle").textContent=city==="todas"?"Mapa de la costa":"Mapa de "+city;
   const w=P.weatherFor(r[0].b,hh);
   $("legend").innerHTML=`<span><svg width="26" height="10" aria-hidden="true"><line x1="2" y1="5" x2="18" y2="5" stroke="#f2a900" stroke-width="3.2" stroke-linecap="round"/><path d="M17 1l7 4-7 4z" fill="#f2a900"/></svg>Viento del ${dirName(w.wd)}, ${Math.round(w.ws)} km/h</span>`+
-    (w.wvd!=null?`<span><svg width="26" height="10" aria-hidden="true"><line x1="2" y1="5" x2="18" y2="5" stroke="#1aa6a6" stroke-width="3.2" stroke-linecap="round"/><path d="M17 1l7 4-7 4z" fill="#1aa6a6"/></svg>Olas del ${dirName(w.wvd)}, ${m1(w.wh)} m</span>`:"")+
+    (w.wvd!=null?`<span><svg width="26" height="10" aria-hidden="true"><path d="M2 6q4-6 8 0t8 0 6 0" fill="none" stroke="#1aa6a6" stroke-width="2.4" stroke-linecap="round"/></svg>Olas del ${dirName(w.wvd)}, ${m1(w.wh)} m</span>`:"")+
     `<span><i style="background:#0e8f8f"></i>80+</span><span><i style="background:#2bb3a3"></i>60+</span><span><i style="background:#e9a100"></i>40+</span><span><i style="background:#ef5b4b"></i>menos</span>`;
 }
 
