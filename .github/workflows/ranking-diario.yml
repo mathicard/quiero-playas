@@ -5,12 +5,13 @@ on:
     # GitHub suele demorar los envíos programados unos minutos, por eso arrancan 10 minutos antes.
     - cron: "50 10 * * *"   # 07:50 en Uruguay: turno mañana (8 a 13 h)
     - cron: "50 17 * * *"   # 14:50 en Uruguay: turno tarde (15 a 19 h)
+    - cron: "50 22 * * *"   # 19:50 en Uruguay: aviso, solo si mañana pinta un día ideal
   workflow_dispatch:        # botón "Run workflow" para probarlo a mano
     inputs:
       turno:
         description: "Qué turno mandar"
         type: choice
-        options: [auto, mañana, tarde]
+        options: [auto, mañana, tarde, aviso]
         default: auto
 
 jobs:

@@ -36,7 +36,10 @@ header h1 em{font-style:normal;color:var(--sun)}
 header p{margin:6px 0 0;color:#bfd8ea}
 .sunball{position:absolute;right:-70px;top:-90px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#ffd166 0 45%,rgba(255,183,3,.25) 46% 60%,transparent 61%);pointer-events:none;opacity:.55}
 .share{position:relative;background:var(--sun);color:#0b2236;border:0;border-radius:999px;padding:10px 20px;min-height:44px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
-.days{display:flex;gap:4px;margin-top:18px;position:relative}
+.cities{display:inline-flex;gap:4px;margin-top:14px;background:rgba(255,255,255,.1);border-radius:999px;padding:4px;position:relative;flex-wrap:wrap}
+.cities button{border:0;background:transparent;color:#d6e7f3;border-radius:999px;padding:8px 16px;min-height:40px;font-weight:700}
+.cities button[aria-pressed=true]{background:#fff;color:#0b2236}
+.days{display:flex;gap:4px;margin-top:10px;position:relative}
 .days button{background:transparent;color:#bfd8ea;border:0;border-bottom:3px solid transparent;padding:10px 12px;min-height:44px;font-weight:700}
 .days button[aria-pressed=true]{color:#fff;border-bottom-color:var(--sun)}
 .hours{display:flex;gap:6px;padding:12px 0 8px;overflow-x:auto;scroll-snap-type:x mandatory;position:relative}
@@ -56,6 +59,7 @@ header p{margin:6px 0 0;color:#bfd8ea}
       </div>
       <button class="share" id="share" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span id="shareTxt">Compartir</span></button>
     </div>
+    <div class="cities" id="cities" role="group" aria-label="Ciudad"></div>
     <div class="days" id="days" role="group" aria-label="Día"></div>
     <div class="hours" id="hours" role="group" aria-label="Hora"></div>
   </div>
@@ -165,6 +169,7 @@ footer p{margin:4px 0}
 <footer>
   <div class="wrap">
     <p>Datos del tiempo y del oleaje: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). Se actualiza cada vez que abrís la página.</p>
+    <p>La marea es aproximada: el modelo tiene poca precisión junto a la costa.</p>
     <p>El puntaje es una guía. Respetá siempre las banderas y las indicaciones de los guardavidas.</p>
     <p id="updated"></p>
   </div>
@@ -195,7 +200,14 @@ function load(){
 function save(){
   try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(beaches.map(b=>[b.id,{face:b.face,shelter:b.shelter}]))))}catch(e){}
 }
-const rankAt=h=>P.rankAt(beaches,h);
+const CITY_KEY="playas-lp-city";
+const slug=c=>c.toLowerCase().replace(/\s+/g,"-");
+let city=(()=>{const hsh=location.hash.slice(1);const fromHash=P.CITIES.find(c=>slug(c)===hsh);if(fromHash)return fromHash;try{const v=localStorage.getItem(CITY_KEY);if(v==="todas"||P.CITIES.includes(v))return v}catch(e){}return "todas"})();
+const visible=()=>city==="todas"?beaches:beaches.filter(b=>b.city===city);
+const rankAt=h=>P.rankAt(visible(),h);
+function renderCities(){
+  $("cities").innerHTML=[["todas","Todas"],...P.CITIES.map(c=>[c,c])].map(([v,t])=>`<button type="button" data-c="${esc(v)}" aria-pressed="${v===city}">${esc(t)}</button>`).join("");
+}
 
 // Me gusta: un contador compartido por playa y por día, guardado en Firebase
 const today=()=>P.nowLocal().slice(0,10);
@@ -256,6 +268,9 @@ const ICON={
   wind:'<path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3"/>',
   wave:'<path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 20c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M6 10c1-4 6-6 9-3"/>',
   rain:'<path d="M7 14h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 14zM8 18l-1 3M12 18l-1 3M16 18l-1 3"/>',
+  water:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+  sunset:'<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 4v5M5 9l1.5 1.5M19 9l-1.5 1.5M9 7l3 2 3-2"/>',
+  tide:'<path d="M2 12c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M12 3v5M9.5 5.5 12 8l2.5-2.5M2 18c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/>',
   uv:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>'
 };
 const ico=k=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
@@ -274,7 +289,7 @@ function render(){
   if(!idxs.includes(selIdx)) selIdx=idxs[0];
   $("hours").innerHTML=idxs.map(i=>{const best=rankAt(H[i])[0];return `<button type="button" data-i="${i}" aria-pressed="${i===selIdx}" style="--c:${color(best.total)}"><b>${H[i].hour}h</b><span>${best.total}</span></button>`}).join("");
 
-  const hh=H[selIdx], r=rankAt(hh), top=r[0], h=P.weatherFor(top.b,hh);
+  const hh=H[selIdx], r=rankAt(hh), top=r[0], h=P.weatherFor(top.b,hh), tide=P.tideText(h);
   $("when").textContent=dayLabel(hh.day,days.indexOf(hh.day))+" a las "+hh.hour+":00 · la mejor opción"+(top.b.point==="pedrera"?" · datos de La Pedrera":"");
   $("best").textContent=top.b.name;
   $("bestScore").style.background=color(top.total);
@@ -282,6 +297,7 @@ function render(){
   let why=`Viento del ${dirName(h.wd)} a ${Math.round(h.ws)} km/h (ráfagas ${Math.round(h.wg)}): en ${top.b.name} sopla ${top.kind}`+(top.kind==="de frente"?" desde el mar.":".");
   if(top.effH!=null) why+=` Olas de ${m1(h.wh)} m mar adentro; en la orilla, alrededor de ${m1(top.effH)} m.`;
   if(h.pp>40) why+=` Ojo: ${h.pp}% de probabilidad de lluvia.`;
+  if(top.b.lowTide&&tide&&tide.isLow) why+=` Marea baja: ${top.b.lowTide}.`;
   $("why").textContent=why;
   $("stats").innerHTML=[
     ["temp","Temperatura",Math.round(h.t)+"°C"],
@@ -289,11 +305,14 @@ function render(){
     ["wind","Viento",Math.round(h.ws)+" km/h "+dirName(h.wd)],
     ["wave","Olas",h.wh!=null?m1(h.wh)+" m "+dirName(h.wvd):"sin datos"],
     ["rain","Lluvia",h.pp+"%"],
-    ["uv","Índice UV",String(Math.round(h.uv))]
+    ["uv","Índice UV",String(Math.round(h.uv))],
+    ["water","Agua",h.sst!=null?Math.round(h.sst)+"°C":"sin datos"],
+    ["sunset","Puesta de sol",h.sunset||"sin datos"],
+    ["tide","Marea",tide?`${tide.dir} · baja ${tide.lowText}`:"sin datos"]
   ].map(([k,t,v])=>`<div class="stat">${ico(k)}<span>${t}</span><b>${esc(v)}</b></div>`).join("");
 
   $("likeNote").hidden=!FB;
-  $("rank").innerHTML=r.map(s=>`<div class="row${FB?" has-like":""}"><div class="v" style="background:${color(s.total)}">${s.total}</div><div class="n"><b>${esc(s.b.name)}</b><a href="${esc(maps(s.b))}" target="_blank" rel="noopener">Cómo llegar</a><small>${esc(s.b.zone)} · viento ${esc(s.kind)}${s.effH!=null?" · olas ~"+m1(s.effH)+" m":""}</small></div><div class="bar"><i style="width:${s.total}%;background:${color(s.total)}"></i></div>${likeBtn(s.b)}</div>`).join("");
+  $("rank").innerHTML=r.map(s=>`<div class="row${FB?" has-like":""}"><div class="v" style="background:${color(s.total)}">${s.total}</div><div class="n"><b>${esc(s.b.name)}</b><a href="${esc(maps(s.b))}" target="_blank" rel="noopener">Cómo llegar</a><small>${esc(s.b.zone)} · viento ${esc(s.kind)}${s.effH!=null?" · olas ~"+m1(s.effH)+" m":""}${s.b.lowTide&&P.tideText(P.weatherFor(s.b,hh))?.isLow?" · "+esc(s.b.lowTide):""}</small></div><div class="bar"><i style="width:${s.total}%;background:${color(s.total)}"></i></div>${likeBtn(s.b)}</div>`).join("");
 
   const dayIdx=H.map((x,i)=>i).filter(i=>H[i].day===selDay);
   const tops=dayIdx.map(i=>({i,s:rankAt(H[i])[0]}));
@@ -301,7 +320,7 @@ function render(){
   $("dayTitle").textContent=`Mejor hora del día: ${H[bestH.i].hour}:00 en ${bestH.s.b.name} (${bestH.s.total})`;
   $("cols").innerHTML=tops.map(t=>`<button type="button" data-i="${t.i}" aria-label="${H[t.i].hour} horas: ${esc(t.s.b.name)}, ${t.s.total}"><i style="height:${Math.max(4,t.s.total)}%;background:${color(t.s.total)};opacity:${t.i===selIdx?1:.55}"></i><span>${H[t.i].hour}</span></button>`).join("");
 
-  drawRose(hh,r);
+  drawRose(h,r);
   renderCfg();
 }
 
@@ -311,7 +330,7 @@ function drawRose(h,r){
   let s=`<defs><marker id="ahW" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb703"/></marker><marker id="ahS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1aa6a6"/></marker></defs>`;
   s+=`<circle cx="${c}" cy="${c}" r="${R}" fill="var(--sand)"/>`;
   [["N",0],["E",90],["S",180],["O",270]].forEach(([n,d])=>{const [x,y]=pt(d,R-15);s+=`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" opacity=".55">${n}</text>`});
-  s+=`<circle cx="${c}" cy="${c}" r="30" fill="#0a3d62"/><text x="${c}" y="${c+4}" text-anchor="middle" font-size="11" font-weight="700" style="fill:#fff">La Paloma</text>`;
+  s+=`<circle cx="${c}" cy="${c}" r="30" fill="#0a3d62"/><text x="${c}" y="${c+4}" text-anchor="middle" font-size="11" font-weight="700" style="fill:#fff">${city==="La Pedrera"?"La Pedrera":"La Paloma"}</text>`;
   const arrow=(deg,col,mk)=>{const [a,b]=pt(deg,R-24),[x2,y2]=pt(deg,40);return `<line x1="${a}" y1="${b}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="7" stroke-linecap="round" marker-end="url(#${mk})"/>`};
   if(h.wvd!=null) s+=arrow(h.wvd,"#1aa6a6","ahS");
   s+=arrow(h.wd,"#ffb703","ahW");
@@ -337,6 +356,7 @@ function renderCfg(){
   $("cfgBody").innerHTML=beaches.map(b=>`<tr><td>${esc(b.name)}</td><td><input type="number" inputmode="numeric" min="0" max="359" step="5" data-id="${esc(b.id)}" data-k="face" value="${b.face}" aria-label="Orientación de ${esc(b.name)}"></td><td><select data-id="${esc(b.id)}" data-k="shelter" aria-label="Reparo de ${esc(b.name)}">${[1,0.9,0.8,0.7,0.6,0.5].map(v=>`<option value="${v}"${v===b.shelter?" selected":""}>${String(v).replace(".",",")}</option>`).join("")}</select></td></tr>`).join("");
 }
 
+$("cities").addEventListener("click",e=>{const c=e.target.closest("button")?.dataset.c;if(!c)return;city=c;try{localStorage.setItem(CITY_KEY,c)}catch(err){}history.replaceState(null,"",c==="todas"?location.pathname+location.search:"#"+slug(c));renderCities();if(H.length)render()});
 $("days").addEventListener("click",e=>{const d=e.target.closest("button")?.dataset.d;if(!d)return;selDay=d;const now=P.nowLocal().slice(0,13);const i=H.findIndex(h=>h.day===d&&h.hour===12&&h.time.slice(0,13)>=now);selIdx=i>=0?i:H.findIndex(h=>h.day===d);render()});
 const pickHour=e=>{const i=e.target.closest("button")?.dataset.i;if(i==null)return;selIdx=+i;render()};
 $("hours").addEventListener("click",pickHour);
@@ -356,6 +376,7 @@ $("share").addEventListener("click",async()=>{
   setTimeout(()=>$("shareTxt").textContent="Compartir",2500);
 });
 
+renderCities();
 renderCfg();
 init();
 loadLikes();

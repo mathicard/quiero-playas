@@ -1,16 +1,21 @@
-// Manda por Telegram la mejor playa hora por hora. Lo corre GitHub Actions dos veces por día.
+// Manda por Telegram la mejor playa hora por hora. Lo corre GitHub Actions tres veces por día.
 // Variables de entorno:
 //   TELEGRAM_TOKEN    token del bot (de @BotFather)
 //   TELEGRAM_CHAT_ID  id del grupo o chat donde publicar
 //   SITE_URL          link de la página (opcional)
 //   FIREBASE_URL      base de los me gusta (opcional)
-//   TURNO             "mañana" (8 a 13 h), "tarde" (15 a 19 h) o "auto" (según la hora)
+//   TURNO             "mañana" (8 a 13 h), "tarde" (15 a 19 h), "aviso" (solo si mañana es ideal) o "auto"
 //   DRY_RUN=1         muestra el mensaje en pantalla y no lo envía
 import "../playas.js";
 
 const P = globalThis.PLAYAS;
 const { TELEGRAM_TOKEN, TELEGRAM_CHAT_ID, SITE_URL, FIREBASE_URL, DRY_RUN } = process.env;
-const TURNOS = { "mañana": { desde: 8, hasta: 13, titulo: "Mañana" }, "tarde": { desde: 15, hasta: 19, titulo: "Tarde" } };
+const TURNOS = {
+  "mañana": { desde: 8, hasta: 13, titulo: "Mañana" },
+  "tarde": { desde: 15, hasta: 19, titulo: "Tarde" },
+  "aviso": { desde: 8, hasta: 19, titulo: "Aviso" }
+};
+const IDEAL = 80; // promedio mínimo de mañana para mandar el aviso de la noche
 
 const puntoColor = s => s >= 80 ? "🌟" : s >= 60 ? "🟢" : s >= 40 ? "🟡" : "🔴";
 const cielo = (cc, pp) => pp > 40 ? "🌧️" : cc < 30 ? "☀️" : cc < 70 ? "⛅" : "☁️";
@@ -19,7 +24,8 @@ const hh = n => String(n).padStart(2, "0");
 function elegirTurno(now) {
   const t = (process.env.TURNO || "auto").toLowerCase();
   if (TURNOS[t]) return t;
-  return +now.slice(11, 13) < 12 ? "mañana" : "tarde";
+  const hora = +now.slice(11, 13);
+  return hora < 12 ? "mañana" : hora < 18 ? "tarde" : "aviso";
 }
 
 function fecha(day) {
@@ -27,6 +33,7 @@ function fecha(day) {
   const s = new Date(Date.UTC(y, m - 1, d, 12)).toLocaleDateString("es-UY", { weekday: "long", day: "numeric", month: "numeric", timeZone: "UTC" });
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
+const sumarDias = (day, n) => { const [y, m, d] = day.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10); };
 
 async function masVotada(day) {
   if (!FIREBASE_URL) return null;
@@ -40,17 +47,32 @@ async function masVotada(day) {
   } catch { return null; }
 }
 
-export async function armarMensaje() {
-  const now = P.nowLocal(), today = now.slice(0, 10);
-  const turno = elegirTurno(now), T = TURNOS[turno];
-  const H = (await P.fetchForecast()).filter(h => h.day === today && h.hour >= T.desde && h.hour <= T.hasta);
+// Puntaje promedio de cada playa en un grupo de horas, de mayor a menor
+const promedios = H => P.BEACHES.map(b => ({ b, avg: Math.round(H.reduce((t, h) => t + P.scoreBeach(b, h).total, 0) / H.length) }))
+  .sort((a, b) => b.avg - a.avg);
+
+// Dirección promedio del viento (promedio de vectores) y velocidad promedio
+function vientoMedio(H) {
+  let x = 0, y = 0, v = 0;
+  for (const h of H) { x += Math.sin(h.wd * Math.PI / 180); y += Math.cos(h.wd * Math.PI / 180); v += h.ws; }
+  return { dir: (Math.atan2(x, y) * 180 / Math.PI + 360) % 360, vel: v / H.length };
+}
+
+function lineaDatosDelDia(h) {
+  const partes = [];
+  if (h.sst != null) partes.push(`🌡️ Agua ${Math.round(h.sst)}°`);
+  if (h.sunset) partes.push(`🌅 Puesta de sol ${h.sunset}`);
+  if (h.tideLows && h.tideLows.length) partes.push(`↕️ Marea baja cerca de las ${h.tideLows.join(" y ")} h (aprox.)`);
+  return partes.join(" · ");
+}
+
+async function mensajeTurno(todas, today, turno) {
+  const T = TURNOS[turno];
+  const H = todas.filter(h => h.day === today && h.hour >= T.desde && h.hour <= T.hasta);
   if (!H.length) throw new Error("No hay pronóstico para este turno");
 
   const porHora = H.map(h => ({ h, s: P.rankAt(P.BEACHES, h)[0] }));
-  // Mejor opción: la playa con el puntaje promedio más alto en todas las horas del turno
-  const promedios = P.BEACHES.map(b => ({ b, avg: Math.round(H.reduce((t, h) => t + P.scoreBeach(b, h).total, 0) / H.length) }))
-    .sort((a, b) => b.avg - a.avg);
-  const mejor = promedios[0], segunda = promedios[1];
+  const prom = promedios(H), mejor = prom[0], segunda = prom[1];
 
   const lineas = [
     `🏖️ Mejores playas · ${fecha(today)} · ${T.titulo}`,
@@ -60,30 +82,71 @@ export async function armarMensaje() {
     `🥈 Le sigue ${segunda.b.name} con ${segunda.avg}`,
     "",
     `🕗 La mejor playa hora por hora`,
-    ...porHora.map(({ h: hora, s }) => ({ h: P.weatherFor(s.b, hora), hour: hora.hour, s })).map(({ h, hour, s }) =>
-      `${hh(hour)} h ${puntoColor(s.total)} ${s.b.name} ${s.total} · 💨 ${Math.round(h.ws)} ${P.dirName(h.wd)}` +
-      (h.wh != null ? ` · 🌊 ${P.m1(h.wh)} m` : "") +
-      ` · ${cielo(h.cc, h.pp)} ${Math.round(h.t)}°`)
+    ...porHora.map(({ h: hora, s }) => {
+      const h = P.weatherFor(s.b, hora);
+      return `${hh(hora.hour)} h ${puntoColor(s.total)} ${s.b.name} ${s.total} · 💨 ${Math.round(h.ws)} ${P.dirName(h.wd)}` +
+        (h.wh != null ? ` · 🌊 ${P.m1(h.wh)} m` : "") + ` · ${cielo(h.cc, h.pp)} ${Math.round(h.t)}°`;
+    })
   ];
+
+  // Cambio de viento entre la mañana y la tarde
+  if (turno === "mañana") {
+    const tarde = todas.filter(h => h.day === today && h.hour >= 15 && h.hour <= 19);
+    if (tarde.length) {
+      const vm = vientoMedio(H), vt = vientoMedio(tarde);
+      const mejorTarde = promedios(tarde)[0];
+      if (P.angDiff(vm.dir, vt.dir) >= 60 && vt.vel >= 12 && mejorTarde.b.id !== mejor.b.id)
+        lineas.push("", `🔄 A la tarde el viento rota al ${P.dirName(vt.dir)}: después de las 15 h conviene ${mejorTarde.b.name} (${mejorTarde.avg})`);
+    }
+  }
 
   const lluvia = Math.max(...H.map(h => h.pp));
   if (lluvia > 40) lineas.push("", `🌧️ Ojo: hasta ${lluvia}% de probabilidad de lluvia en este horario`);
-
   const uv = Math.max(...H.map(h => h.uv));
   if (uv >= 8) lineas.push("", `🧴 Índice UV ${Math.round(uv)}: protector y sombrilla`);
 
-  if (turno === "mañana") {
-    const [y, m, d] = today.split("-").map(Number);
-    const ayer = await masVotada(new Date(Date.UTC(y, m - 1, d - 1)).toISOString().slice(0, 10));
-    if (ayer) lineas.push("", `❤️ La más votada ayer: ${ayer}`);
-  } else {
-    const hoy = await masVotada(today);
-    if (hoy) lineas.push("", `❤️ La más votada hoy: ${hoy}`);
-  }
+  const datos = lineaDatosDelDia(H[0]);
+  if (datos) lineas.push("", datos);
+
+  const votada = turno === "mañana" ? await masVotada(sumarDias(today, -1)) : await masVotada(today);
+  if (votada) lineas.push("", `❤️ La más votada ${turno === "mañana" ? "ayer" : "hoy"}: ${votada}`);
 
   lineas.push("", "🌟 80+ ideal · 🟢 60+ buena · 🟡 40+ regular · 🔴 mejor otro día");
   if (SITE_URL) lineas.push("", `👉 Más detalle: ${SITE_URL}`);
   return lineas.join("\n");
+}
+
+// Aviso de la noche: solo si mañana pinta un día ideal
+async function mensajeAviso(todas, today) {
+  const manana = sumarDias(today, 1);
+  const H = todas.filter(h => h.day === manana && h.hour >= 8 && h.hour <= 19);
+  if (H.length < 3) return null;
+  const prom = promedios(H), mejor = prom[0];
+  if (mejor.avg < IDEAL) return null;
+  // Mejor tramo de 3 horas seguidas para esa playa
+  let i0 = 0, best = -1;
+  for (let i = 0; i + 2 < H.length; i++) {
+    const v = H.slice(i, i + 3).reduce((t, h) => t + P.scoreBeach(mejor.b, h).total, 0);
+    if (v > best) { best = v; i0 = i; }
+  }
+  const h = P.weatherFor(mejor.b, H[i0 + 1]);
+  const lineas = [
+    `✨ Mañana pinta un día ideal de playa`,
+    "",
+    `🏆 ${mejor.b.name}: ${mejor.avg} puntos de promedio entre las 8 y las 19 h`,
+    `⏰ Lo mejor, entre las ${H[i0].hour} y las ${H[i0 + 2].hour + 1} h`,
+    `💨 ${Math.round(h.ws)} km/h ${P.dirName(h.wd)}` + (h.wh != null ? ` · 🌊 ${P.m1(h.wh)} m` : "") + ` · ${cielo(h.cc, h.pp)} ${Math.round(h.t)}°`,
+    `🥈 También ${prom[1].b.name} (${prom[1].avg}) y ${prom[2].b.name} (${prom[2].avg})`
+  ];
+  if (SITE_URL) lineas.push("", `👉 Más detalle: ${SITE_URL}`);
+  return lineas.join("\n");
+}
+
+export async function armarMensaje() {
+  const now = P.nowLocal(), today = now.slice(0, 10);
+  const turno = elegirTurno(now);
+  const todas = await P.fetchForecast();
+  return turno === "aviso" ? mensajeAviso(todas, today) : mensajeTurno(todas, today, turno);
 }
 
 async function enviar(texto) {
@@ -97,6 +160,7 @@ async function enviar(texto) {
 }
 
 const texto = await armarMensaje();
+if (!texto) { console.log("Mañana no pinta un día ideal: no se manda aviso."); process.exit(0); }
 console.log(texto);
 if (DRY_RUN === "1") process.exit(0);
 if (!TELEGRAM_TOKEN || !TELEGRAM_CHAT_ID) { console.error("Faltan TELEGRAM_TOKEN o TELEGRAM_CHAT_ID"); process.exit(1); }

@@ -10,7 +10,7 @@ Página que recomienda la mejor playa de La Paloma, el faro y La Pedrera según 
 | `playas.js` | Lista de playas (orientación y reparo) y cálculo del puntaje. Lo usan la página y el bot |
 | `config.js` | Dirección de la base de Firebase para los "me gusta" |
 | `bot/enviar-ranking.mjs` | Arma el ranking del día y lo manda por Telegram |
-| `.github/workflows/ranking-diario.yml` | Corre el bot todos los días cerca de las 8 y de las 15 de Uruguay |
+| `.github/workflows/ranking-diario.yml` | Corre el bot cerca de las 8 y las 15, y a las 19:50 manda un aviso solo si al día siguiente pinta un día ideal |
 | `firebase-reglas.json` | Reglas de seguridad para la base de "me gusta" |
 
 ## 1. Publicar en GitHub Pages
