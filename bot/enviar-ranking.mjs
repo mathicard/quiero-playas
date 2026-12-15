@@ -47,13 +47,17 @@ export async function armarMensaje() {
   if (!H.length) throw new Error("No hay pronóstico para este turno");
 
   const porHora = H.map(h => ({ h, s: P.rankAt(P.BEACHES, h)[0] }));
-  const mejor = porHora.reduce((a, b) => b.s.total > a.s.total ? b : a);
+  // Mejor opción: la playa con el puntaje promedio más alto en todas las horas del turno
+  const promedios = P.BEACHES.map(b => ({ b, avg: Math.round(H.reduce((t, h) => t + P.scoreBeach(b, h).total, 0) / H.length) }))
+    .sort((a, b) => b.avg - a.avg);
+  const mejor = promedios[0], segunda = promedios[1];
 
   const lineas = [
-    `🏖️ Quiero Playas · ${fecha(today)} · ${T.titulo}`,
+    `🏖️ Mejores playas · ${fecha(today)} · ${T.titulo}`,
     "",
-    `🏆 Mejor opción: ${mejor.s.b.name} a las ${mejor.h.hour} h`,
-    `${puntoColor(mejor.s.total)} ${mejor.s.total} puntos, ${P.label(mejor.s.total).toLowerCase()}`,
+    `🏆 Mejor opción: ${mejor.b.name}`,
+    `${puntoColor(mejor.avg)} ${mejor.avg} puntos de promedio entre las ${T.desde} y las ${T.hasta} h, ${P.label(mejor.avg).toLowerCase()}`,
+    `🥈 Le sigue ${segunda.b.name} con ${segunda.avg}`,
     "",
     `🕗 La mejor playa hora por hora`,
     ...porHora.map(({ h, s }) =>
