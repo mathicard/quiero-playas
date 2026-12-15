@@ -240,8 +240,38 @@ footer p{margin:4px 0}
   </div>
 </footer>
 
-<script src="config.js?v=5"></script>
-<script src="playas.js?v=5"></script>
+<style>
+/* Estilo "Arena y vidrio": vidrio esmerilado sobre un fondo de arena con luces suaves.
+   En modo oscuro, el mismo vidrio ahumado sobre una noche de playa. */
+:root{--gl:light-dark(rgba(255,255,255,.62),rgba(255,255,255,.07));--gl-line:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.16));
+--gl-hi:light-dark(#fff,rgba(255,255,255,.28));--gl-sh:light-dark(rgba(11,34,54,.10),rgba(0,0,0,.45));--hdr:light-dark(rgba(10,61,98,.78),rgba(4,18,31,.6));
+--bg:light-dark(#f6f1e7,#04121f);--card:light-dark(rgba(255,255,255,.75),rgba(10,34,56,.8))}
+body{background:radial-gradient(50vw 40vw at 100% 0%,rgba(26,166,166,.28),transparent 65%),radial-gradient(45vw 40vw at 0% 20%,rgba(255,183,3,.22),transparent 65%),radial-gradient(60vw 50vw at 50% 100%,rgba(10,61,98,.12),transparent 65%),#f6f1e7}
+.stat{border-color:light-dark(rgba(11,34,54,.07),rgba(255,255,255,.1))!important}
+.item{border-top-color:light-dark(#eadfca,rgba(255,255,255,.1))!important}
+:root[data-theme=dark] body{background:radial-gradient(55vw 45vw at 90% 0%,rgba(255,138,61,.4),transparent 60%),radial-gradient(60vw 50vw at 0% 30%,rgba(26,166,166,.35),transparent 60%),radial-gradient(70vw 60vw at 60% 100%,rgba(60,90,220,.3),transparent 60%),#04121f}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) body{background:radial-gradient(55vw 45vw at 90% 0%,rgba(255,138,61,.4),transparent 60%),radial-gradient(60vw 50vw at 0% 30%,rgba(26,166,166,.35),transparent 60%),radial-gradient(70vw 60vw at 60% 100%,rgba(60,90,220,.3),transparent 60%),#04121f}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.stats{background:var(--card)!important}}
+/* Base común: vidrio esmerilado */
+body{background-attachment:fixed}
+.top{position:sticky;top:0;z-index:20;background:var(--hdr)!important;backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border-bottom:1px solid var(--gl-line);box-shadow:0 8px 30px rgba(0,30,60,.12)}
+.card,.stats{background:var(--gl)!important;backdrop-filter:blur(26px) saturate(190%);-webkit-backdrop-filter:blur(26px) saturate(190%);border:1px solid var(--gl-line)!important;box-shadow:inset 0 1px 0 var(--gl-hi),inset 0 -1px 0 rgba(255,255,255,.08),0 12px 40px var(--gl-sh)!important;border-radius:26px!important}
+.stats{gap:0!important}
+.stat{background:transparent!important;border-right:1px solid var(--gl-line);border-bottom:1px solid var(--gl-line)}
+.mapwrap{border-radius:20px;box-shadow:inset 0 0 0 1px var(--gl-line)}
+.seg{background:rgba(255,255,255,.14)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35);backdrop-filter:blur(10px)}
+.seg button[aria-pressed=true],.hours button[aria-pressed=true]{background:rgba(255,255,255,.92)!important;box-shadow:0 4px 14px rgba(0,0,0,.15),inset 0 1px 0 #fff}
+.hours button{background:rgba(255,255,255,.12)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -3px 0 var(--c,transparent)!important;border-radius:16px!important}
+.share{box-shadow:0 6px 20px rgba(255,183,3,.35),inset 0 1px 0 rgba(255,255,255,.7)}
+.item{border-top-color:var(--gl-line)!important}
+.links a{background:rgba(255,255,255,.08);border-color:var(--gl-line)!important;border-radius:18px!important}
+.ofi>div{background:rgba(255,255,255,.12)!important;border:1px solid var(--gl-line)}
+.badge{box-shadow:0 6px 18px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.45)}
+footer{background:transparent!important;color:var(--soft)!important;border-top:1px solid var(--gl-line)}footer a{color:var(--ink)!important}
+.links a,.like,.ofi>div{border-color:light-dark(rgba(11,34,54,.1),rgba(255,255,255,.16))!important}
+</style>
+<script src="config.js?v=6"></script>
+<script src="playas.js?v=6"></script>
 <script>
 {
 const P=globalThis.PLAYAS, CFG=globalThis.PLAYAS_CONFIG||{};
