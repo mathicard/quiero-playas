@@ -106,6 +106,7 @@ main{padding-block:22px 8px}
 .stat b{font-family:var(--disp);font-size:19px;line-height:1.15}
 </style>
 <main class="wrap">
+  <div id="avisos"></div>
   <div id="msg" class="msg">Cargando pronóstico…</div>
   <div id="content" hidden>
   <section class="hero">
@@ -168,6 +169,21 @@ main{padding-block:22px 8px}
 .cols button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;background:none;border:0;padding:0;color:var(--soft)}
 .cols i{display:block;width:100%;border-radius:7px 7px 3px 3px}
 .cols span{font-size:12px}
+.avisos{display:grid;gap:8px;margin-bottom:16px}
+.aviso{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:14px;background:light-dark(#fff4dc,#3a2a06);border:1px solid light-dark(#f3d38a,#6b4e0f);font-size:15px}
+.aviso.ciano{background:light-dark(#e3f6ef,#0b3a2c);border-color:light-dark(#9fd9c2,#1d6b50)}
+.aviso b{display:block}
+.aviso a{font-weight:700;color:inherit}
+.fuentes{margin-top:18px}
+.ofi{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
+.ofi>div{background:var(--soft-bg);border-radius:14px;padding:12px 14px;font-size:15px}
+.ofi h3{font-size:16px;margin-bottom:6px}
+.ofi p{margin:4px 0}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin-top:14px}
+.links a{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;text-decoration:none;min-height:44px}
+.links a b{font-size:15px}
+.links a span{font-size:13px;color:var(--soft)}
+.links a:hover{border-color:var(--sea-acc)}
 .cfg{margin-top:18px}
 .cfg details{padding:14px 18px}
 .cfg summary{font-weight:700;cursor:pointer;min-height:32px}
@@ -189,6 +205,13 @@ main{padding-block:22px 8px}
       <div class="cols" id="cols"></div>
     </section>
   </div>
+
+  <section class="card panel fuentes">
+    <h2>Pronóstico oficial y otras fuentes</h2>
+    <p class="note" id="ofiNote">Pronóstico de INUMET para la zona Este del país, y links a los reportes oficiales del estado de las playas.</p>
+    <div class="ofi" id="inumet"></div>
+    <div class="links" id="links"></div>
+  </section>
 
   <section class="cfg">
     <details class="card">
@@ -217,8 +240,8 @@ footer p{margin:4px 0}
   </div>
 </footer>
 
-<script src="config.js?v=4"></script>
-<script src="playas.js?v=4"></script>
+<script src="config.js?v=5"></script>
+<script src="playas.js?v=5"></script>
 <script>
 {
 const P=globalThis.PLAYAS, CFG=globalThis.PLAYAS_CONFIG||{};
@@ -274,7 +297,33 @@ async function toggleLike(id){
   loadLikes();
 }
 
-let H=[], days=[], selDay=null, selIdx=null, hasWaves=false;
+let H=[], days=[], selDay=null, selIdx=null, hasWaves=false, oficial=null;
+
+// Fuentes oficiales: las guarda cada 3 horas un proceso automático en data/oficial.json
+const LINKS=[
+  ["https://www.inumet.gub.uy/","INUMET","Pronóstico y advertencias oficiales"],
+  ["https://www.ambiente.gub.uy/visualizador/reporte.php?vis=reportes","Floraciones de cianobacterias","Reporte diario del Ministerio de Ambiente"],
+  ["https://www.ambiente.gub.uy/red-monitoreo/","Banderas sanitarias","Reporte diario de la Red de Monitoreo de Playas"],
+  ["https://www.gub.uy/ministerio-ambiente/cianobacterias","Cómo reconocer cianobacterias","Qué hacer si ves verdín en el agua"],
+  ["https://tidecheck.com/tides/la-paloma","Mareas en La Paloma","Horarios de pleamar y bajamar (TideCheck)"],
+  ["https://es.windfinder.com/webcams/la-paloma_rocha","Webcams","Cámaras de viento y tiempo en La Paloma (Windfinder)"],
+  ["https://windy.app/es/forecast2/spot/222290/La+Paloma","Viento y olas en detalle","Pronóstico de Windy.app para La Paloma"]
+];
+async function loadOficial(){
+  try{const r=await fetch("data/oficial.json?t="+Date.now(),{cache:"no-store"});if(r.ok){oficial=await r.json();renderOficial()}}catch(e){}
+}
+function renderOficial(){
+  const o=oficial||{}, adv=o.inumet?.advertencias||[], cia=o.cianobacterias||[];
+  const items=[
+    ...adv.map(a=>`<div class="aviso"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c77700" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 21h20L12 3zM12 10v5M12 18v.5"/></svg><div><b>Advertencia de INUMET para Rocha${a.nivel?" · "+esc(a.nivel):""}</b>${esc(a.fenomeno?a.fenomeno.replace(/\.?$/,"."):"Hay una advertencia meteorológica vigente para la zona.")}${a.desde?" Desde "+esc(a.desde)+".":""} <a href="${esc(a.url)}" target="_blank" rel="noopener">Ver en INUMET</a></div></div>`),
+    ...cia.map(c=>`<div class="aviso ciano"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d8a64" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 14h5"/></svg><div><b>Cianobacterias: comunicado del Ministerio de Ambiente (${esc(c.fecha)})</b>${esc(c.titulo)}. <a href="${esc(c.url)}" target="_blank" rel="noopener">Leer comunicado</a></div></div>`)
+  ];
+  $("avisos").className=items.length?"avisos":""; $("avisos").innerHTML=items.join("");
+  const pr=o.inumet?.pronostico||[];
+  $("inumet").innerHTML=pr.length?pr.map(d=>`<div><h3>INUMET · ${d.dia==="hoy"?"Hoy":"Mañana"}${d.grupo?" ("+esc(d.grupo)+")":""}</h3>${d.min!=null||d.max!=null?`<p><b>${d.min!=null?"Mín "+esc(d.min)+"°":""}${d.min!=null&&d.max!=null?" · ":""}${d.max!=null?"Máx "+esc(d.max)+"°":""}</b></p>`:""}${d.partes.map(x=>`<p><b>${esc(x.momento)}:</b> ${esc([x.cielo,x.evolucion,x.extra].filter(Boolean).join(". "))}.${x.viento?" Viento: "+esc(x.viento)+".":""}</p>`).join("")}</div>`).join(""):"";
+  $("ofiNote").textContent=pr.length?"Pronóstico de INUMET para la zona Este del país"+(o.actualizado?", consultado el "+new Date(o.actualizado).toLocaleString("es-UY",{timeZone:"America/Montevideo",day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"}):"")+", y links a los reportes oficiales del estado de las playas.":"Links a los reportes oficiales del estado de las playas.";
+  $("links").innerHTML=LINKS.map(([u,t,d])=>`<a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join("");
+}
 
 function dayLabel(d,i){
   if(i===0) return "Hoy";
@@ -458,8 +507,10 @@ $("share").addEventListener("click",async()=>{
 });
 
 renderCfg();
+renderOficial();
 init();
 loadLikes();
+loadOficial();
 setInterval(loadLikes,60000);
 }
 </script>

@@ -12,6 +12,8 @@ Página que recomienda la mejor playa de La Paloma, el faro y La Pedrera según 
 | `bot/enviar-ranking.mjs` | Arma el ranking del día y lo manda por Telegram |
 | `.github/workflows/ranking-diario.yml` | Corre el bot cerca de las 8 y las 15, y a las 19:50 manda un aviso solo si al día siguiente pinta un día ideal |
 | `firebase-reglas.json` | Reglas de seguridad para la base de "me gusta" |
+| `bot/fuentes.mjs` | Lee el pronóstico y las advertencias de INUMET y los comunicados de cianobacterias del Ministerio de Ambiente |
+| `.github/workflows/fuentes-oficiales.yml` | Cada 3 horas guarda esas fuentes en `data/oficial.json`, que usa la página |
 
 ## 1. Publicar en GitHub Pages
 
@@ -48,3 +50,9 @@ GitHub puede atrasar unos minutos los envíos programados. Si el repositorio pas
 ## 4. Ajustar las playas
 
 Las orientaciones iniciales son estimadas. Para corregirlas para todos, editá `face` (grados hacia el mar) y `shelter` (reparo) en `playas.js`. Desde la página también se pueden probar valores en "Ajustar playas", pero eso solo cambia en tu teléfono.
+
+## 5. Fuentes oficiales
+
+Cada 3 horas, el workflow "Fuentes oficiales" lee el pronóstico de INUMET para la zona Este, las advertencias de INUMET que mencionen Rocha, La Paloma o La Pedrera, y los comunicados del Ministerio de Ambiente sobre cianobacterias en la zona de las últimas 3 semanas. Lo guarda en `data/oficial.json`, y la página y el bot lo muestran.
+
+Ninguna de estas fuentes tiene una API oficial documentada: se leen del propio sitio de cada organismo. Si un sitio cambia, esa parte deja de aparecer, pero el resto sigue funcionando. En `data/oficial.json`, el campo `errores` muestra qué fuente falló.

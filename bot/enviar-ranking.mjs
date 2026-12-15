@@ -7,6 +7,7 @@
 //   TURNO             "mañana" (8 a 13 h), "tarde" (15 a 19 h), "aviso" (solo si mañana es ideal) o "auto"
 //   DRY_RUN=1         muestra el mensaje en pantalla y no lo envía
 import "../playas.js";
+import { obtenerFuentes } from "./fuentes.mjs";
 
 const P = globalThis.PLAYAS;
 const { TELEGRAM_TOKEN, TELEGRAM_CHAT_ID, SITE_URL, FIREBASE_URL, DRY_RUN } = process.env;
@@ -66,7 +67,26 @@ function lineaDatosDelDia(h) {
   return partes.join(" · ");
 }
 
-async function mensajeTurno(todas, today, turno) {
+// Avisos oficiales (INUMET y Ministerio de Ambiente) para poner al principio del mensaje
+function lineasAvisos(f) {
+  if (!f) return [];
+  const l = [];
+  for (const a of f.inumet?.advertencias || [])
+    l.push(`⚠️ Advertencia de INUMET para Rocha${a.nivel ? " (" + a.nivel + ")" : ""}: ${a.fenomeno || "hay una advertencia vigente"}`);
+  for (const c of f.cianobacterias || [])
+    l.push(`🦠 Cianobacterias (${c.fecha}): ${c.titulo}`);
+  return l.length ? [...l, ""] : [];
+}
+// Texto del pronóstico oficial de INUMET para un día y una parte del día (0 = mañana, 1 = tarde y noche)
+function lineaInumet(f, dia, parte) {
+  const d = (f?.inumet?.pronostico || []).find(x => x.dia === dia);
+  const x = d?.partes?.[parte] || d?.partes?.[0];
+  if (!x) return null;
+  const t = [x.cielo, x.evolucion].filter(Boolean).join(". ");
+  return `🏛️ INUMET, zona Este: ${t}.${x.viento ? " Viento: " + x.viento + "." : ""}`;
+}
+
+async function mensajeTurno(todas, today, turno, f) {
   const T = TURNOS[turno];
   const H = todas.filter(h => h.day === today && h.hour >= T.desde && h.hour <= T.hasta);
   if (!H.length) throw new Error("No hay pronóstico para este turno");
@@ -77,6 +97,7 @@ async function mensajeTurno(todas, today, turno) {
   const lineas = [
     `🏖️ Mejores playas · ${fecha(today)} · ${T.titulo}`,
     "",
+    ...lineasAvisos(f),
     `🏆 Mejor opción: ${mejor.b.name}`,
     `${puntoColor(mejor.avg)} ${mejor.avg} puntos de promedio entre las ${T.desde} y las ${T.hasta} h, ${P.label(mejor.avg).toLowerCase()}`,
     `🥈 Le sigue ${segunda.b.name} con ${segunda.avg}`,
@@ -107,6 +128,8 @@ async function mensajeTurno(todas, today, turno) {
 
   const datos = lineaDatosDelDia(H[0]);
   if (datos) lineas.push("", datos);
+  const ofi = lineaInumet(f, "hoy", turno === "mañana" ? 0 : 1);
+  if (ofi) lineas.push("", ofi);
 
   const votada = turno === "mañana" ? await masVotada(sumarDias(today, -1)) : await masVotada(today);
   if (votada) lineas.push("", `❤️ La más votada ${turno === "mañana" ? "ayer" : "hoy"}: ${votada}`);
@@ -117,7 +140,7 @@ async function mensajeTurno(todas, today, turno) {
 }
 
 // Aviso de la noche: solo si mañana pinta un día ideal
-async function mensajeAviso(todas, today) {
+async function mensajeAviso(todas, today, f) {
   const manana = sumarDias(today, 1);
   const H = todas.filter(h => h.day === manana && h.hour >= 8 && h.hour <= 19);
   if (H.length < 3) return null;
@@ -138,6 +161,10 @@ async function mensajeAviso(todas, today) {
     `💨 ${Math.round(h.ws)} km/h ${P.dirName(h.wd)}` + (h.wh != null ? ` · 🌊 ${P.m1(h.wh)} m` : "") + ` · ${cielo(h.cc, h.pp)} ${Math.round(h.t)}°`,
     `🥈 También ${prom[1].b.name} (${prom[1].avg}) y ${prom[2].b.name} (${prom[2].avg})`
   ];
+  const ofi = lineaInumet(f, "mañana", 0);
+  if (ofi) lineas.push("", ofi);
+  const av = lineasAvisos(f);
+  if (av.length) lineas.push("", ...av.slice(0, -1));
   if (SITE_URL) lineas.push("", `👉 Más detalle: ${SITE_URL}`);
   return lineas.join("\n");
 }
@@ -145,8 +172,8 @@ async function mensajeAviso(todas, today) {
 export async function armarMensaje() {
   const now = P.nowLocal(), today = now.slice(0, 10);
   const turno = elegirTurno(now);
-  const todas = await P.fetchForecast();
-  return turno === "aviso" ? mensajeAviso(todas, today) : mensajeTurno(todas, today, turno);
+  const [todas, f] = await Promise.all([P.fetchForecast(), obtenerFuentes().catch(() => null)]);
+  return turno === "aviso" ? mensajeAviso(todas, today, f) : mensajeTurno(todas, today, turno, f);
 }
 
 async function enviar(texto) {
