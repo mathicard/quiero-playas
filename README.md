@@ -10,7 +10,7 @@ Página que recomienda la mejor playa de La Paloma, el faro y La Pedrera según 
 | `playas.js` | Lista de playas (orientación y reparo) y cálculo del puntaje. Lo usan la página y el bot |
 | `config.js` | Dirección de la base de Firebase para los "me gusta" |
 | `bot/enviar-ranking.mjs` | Arma el ranking del día y lo manda por Telegram |
-| `.github/workflows/ranking-diario.yml` | Corre el bot todos los días a las 8:17 de Uruguay |
+| `.github/workflows/ranking-diario.yml` | Corre el bot todos los días cerca de las 8 y de las 15 de Uruguay |
 | `firebase-reglas.json` | Reglas de seguridad para la base de "me gusta" |
 
 ## 1. Publicar en GitHub Pages
@@ -41,7 +41,7 @@ Cada teléfono puede dar un "me gusta" por playa por día. No hay usuarios ni co
 4. En GitHub, **Settings → Secrets and variables → Actions**:
    - Pestaña **Secrets**, botón **New repository secret**: `TELEGRAM_TOKEN` con el token y `TELEGRAM_CHAT_ID` con el número del grupo.
    - Pestaña **Variables** (opcional): `FIREBASE_URL` con la dirección de Firebase, para que el mensaje diga cuál fue la playa más votada ayer. El link de la página ya va incluido; si algún día cambia, cargalo en `SITE_URL`.
-5. Pestaña **Actions → Ranking diario por Telegram → Run workflow** para probarlo. Si llega el mensaje, desde mañana sale solo cada día cerca de las 8:20.
+5. Pestaña **Actions → Ranking diario por Telegram → Run workflow** para probarlo. Podés elegir el turno (mañana o tarde) o dejarlo en auto. Si llega el mensaje, desde mañana sale solo dos veces por día: cerca de las 8, con la mejor playa hora por hora de 8 a 13, y cerca de las 15, con la de 15 a 19.
 
 GitHub puede atrasar unos minutos los envíos programados. Si el repositorio pasa 60 días sin cambios, GitHub pausa el envío diario y te avisa por mail: se vuelve a activar con un clic en la pestaña Actions.
 

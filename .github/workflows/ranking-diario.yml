@@ -2,9 +2,16 @@ name: Ranking diario por Telegram
 
 on:
   schedule:
-    # 11:17 UTC = 08:17 en Uruguay. GitHub puede demorarlo unos minutos.
-    - cron: "17 11 * * *"
-  workflow_dispatch: {}   # botón "Run workflow" para probarlo a mano
+    # GitHub suele demorar los envíos programados unos minutos, por eso arrancan 10 minutos antes.
+    - cron: "50 10 * * *"   # 07:50 en Uruguay: turno mañana (8 a 13 h)
+    - cron: "50 17 * * *"   # 14:50 en Uruguay: turno tarde (15 a 19 h)
+  workflow_dispatch:        # botón "Run workflow" para probarlo a mano
+    inputs:
+      turno:
+        description: "Qué turno mandar"
+        type: choice
+        options: [auto, mañana, tarde]
+        default: auto
 
 jobs:
   enviar:
@@ -21,3 +28,4 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           SITE_URL: ${{ vars.SITE_URL || 'https://mathicard.github.io/quiero-playas/' }}
           FIREBASE_URL: ${{ vars.FIREBASE_URL }}
+          TURNO: ${{ inputs.turno || 'auto' }}
