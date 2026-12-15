@@ -40,7 +40,7 @@ Cada teléfono puede dar un "me gusta" por playa por día. No hay usuarios ni co
 3. En el navegador abrí `https://api.telegram.org/botTU_TOKEN/getUpdates`. Buscá `"chat":{"id":` y copiá el número (en grupos empieza con `-`).
 4. En GitHub, **Settings → Secrets and variables → Actions**:
    - Pestaña **Secrets**, botón **New repository secret**: `TELEGRAM_TOKEN` con el token y `TELEGRAM_CHAT_ID` con el número del grupo.
-   - Pestaña **Variables** (opcional): `SITE_URL` con el link de la página y `FIREBASE_URL` con la dirección de Firebase, para que el mensaje diga cuál fue la playa más votada ayer.
+   - Pestaña **Variables** (opcional): `FIREBASE_URL` con la dirección de Firebase, para que el mensaje diga cuál fue la playa más votada ayer. El link de la página ya va incluido; si algún día cambia, cargalo en `SITE_URL`.
 5. Pestaña **Actions → Ranking diario por Telegram → Run workflow** para probarlo. Si llega el mensaje, desde mañana sale solo cada día cerca de las 8:20.
 
 GitHub puede atrasar unos minutos los envíos programados. Si el repositorio pasa 60 días sin cambios, GitHub pausa el envío diario y te avisa por mail: se vuelve a activar con un clic en la pestaña Actions.
