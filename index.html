@@ -3,191 +3,234 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Playas de La Paloma hoy</title>
-<meta name="description" content="Qué playa de La Paloma y alrededores conviene hoy según el viento, las olas, la temperatura y la nubosidad.">
+<title>Quiero Playas · La Paloma y La Pedrera</title>
+<meta name="description" content="Qué playa de La Paloma y La Pedrera conviene hoy, hora por hora, según el viento, las olas, el sol y la temperatura.">
 <meta name="theme-color" content="#0a3d62">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Playas LP">
+<meta name="apple-mobile-web-app-title" content="Quiero Playas">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quiero Playas · La Paloma y La Pedrera">
+<meta property="og:description" content="Qué playa conviene hoy, hora por hora, según el viento, las olas y el sol.">
+<meta property="og:image" content="https://mathicard.github.io/quiero-playas/og-image.png">
+<meta property="og:url" content="https://mathicard.github.io/quiero-playas/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;125,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbf6ec,#061f33);--card:light-dark(#ffffff,#0c2c47);--sand:light-dark(#f3e6cc,#0f3554);--ink:light-dark(#0b2236,#eaf3f9);--soft:light-dark(#5d6b78,#9cb3c6);--line:light-dark(#e8dcc3,#1b4466);--ocean:#0a3d62;--sea:#1aa6a6;--sun:#ffb703;--coral:#ef5b4b;--disp:"Archivo",system-ui,sans-serif}
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f3ea,#061a2b);--card:light-dark(#ffffff,#0b2a44);--soft-bg:light-dark(#efe6d3,#0e3352);
+--ink:light-dark(#0b2236,#eaf3f9);--soft:light-dark(#5b6876,#9fb6c9);--line:light-dark(#e6dcc6,#1a4264);
+--land:light-dark(#efe2c4,#123a5a);--land-line:light-dark(#d8c49a,#2a5b82);--sea:light-dark(#d6ecf3,#082640);--sea2:light-dark(#bfe0ec,#0a3150);
+--ocean:#0a3d62;--sea-acc:#1aa6a6;--sun:#ffb703;--coral:#ef5b4b;
+--shadow:0 1px 2px rgba(11,34,54,.06),0 6px 20px rgba(11,34,54,.06);
+--disp:"Archivo",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Figtree",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:var(--disp);font-stretch:112%;line-height:1.05;margin:0;font-weight:800}
-button{font:inherit;cursor:pointer}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Figtree",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--disp);font-stretch:112%;line-height:1.08;margin:0;font-weight:800}
+button{font:inherit;cursor:pointer;color:inherit}
 a{color:inherit}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.wrap{max-width:1120px;margin:0 auto;padding-inline:16px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:20px}
+@media(max-width:600px){.wrap{padding-inline:14px}}
 .scroll{overflow-x:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.eyebrow{font-size:13px;font-weight:700;color:var(--soft)}
+.note{font-size:13px;color:var(--soft);margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-header{background:var(--ocean);color:#fff;position:relative;padding-top:20px;overflow:hidden}
-header .wrap{position:relative}
-header .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
-header h1{font-size:clamp(32px,7vw,54px);font-stretch:125%;letter-spacing:-.01em}
-header h1 em{font-style:normal;color:var(--sun)}
-header p{margin:6px 0 0;color:#bfd8ea}
-.sunball{position:absolute;right:-70px;top:-90px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#ffd166 0 45%,rgba(255,183,3,.25) 46% 60%,transparent 61%);pointer-events:none;opacity:.55}
-.share{position:relative;background:var(--sun);color:#0b2236;border:0;border-radius:999px;padding:10px 20px;min-height:44px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
-.cities{display:inline-flex;gap:4px;margin-top:14px;background:rgba(255,255,255,.1);border-radius:999px;padding:4px;position:relative;flex-wrap:wrap}
-.cities button{border:0;background:transparent;color:#d6e7f3;border-radius:999px;padding:8px 16px;min-height:40px;font-weight:700}
-.cities button[aria-pressed=true]{background:#fff;color:#0b2236}
-.days{display:flex;gap:4px;margin-top:10px;position:relative}
-.days button{background:transparent;color:#bfd8ea;border:0;border-bottom:3px solid transparent;padding:10px 12px;min-height:44px;font-weight:700}
-.days button[aria-pressed=true]{color:#fff;border-bottom-color:var(--sun)}
-.hours{display:flex;gap:6px;padding:12px 0 8px;overflow-x:auto;scroll-snap-type:x mandatory;position:relative}
-.hours button{flex:none;scroll-snap-align:start;background:rgba(255,255,255,.09);color:#fff;border:0;border-radius:12px;padding:6px 10px 8px;min-width:58px;min-height:52px;text-align:center;border-bottom:4px solid var(--c,transparent)}
-.hours button b{display:block;font-size:15px}
+.top{background:var(--ocean);color:#fff}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{flex:none}
+.brand b{font-family:var(--disp);font-stretch:125%;font-weight:800;font-size:22px;letter-spacing:-.01em;display:block;line-height:1}
+.brand small{display:block;color:#a9c9df;font-size:13px;margin-top:3px}
+.brand b{white-space:nowrap}
+@media(max-width:520px){.brand small{display:none}.share span{display:none}.share{padding:9px 12px}}
+.share{background:var(--sun);color:#0b2236;border:0;border-radius:999px;padding:9px 18px;min-height:42px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.controls{padding-block:6px 16px;display:grid;gap:12px}
+.seg{display:inline-flex;gap:2px;background:rgba(255,255,255,.1);border-radius:999px;padding:4px;width:max-content;max-width:100%}
+.seg button{border:0;background:transparent;color:#d6e7f3;border-radius:999px;padding:7px 16px;min-height:38px;font-weight:700;font-size:15px}
+.seg button[aria-pressed=true]{background:#fff;color:#0b2236}
+.row2{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.hours{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:2px;scrollbar-width:thin}
+.hours button{flex:none;scroll-snap-align:start;background:rgba(255,255,255,.08);color:#fff;border:0;border-radius:12px;padding:6px 8px 7px;min-width:54px;min-height:50px;text-align:center;box-shadow:inset 0 -3px 0 var(--c,transparent)}
+.hours button b{display:block;font-size:14px}
 .hours button span{display:block;font-size:12px;opacity:.8}
 .hours button[aria-pressed=true]{background:#fff;color:#0b2236}
-.wave{display:block;width:100%;height:36px;margin-top:8px}
 </style>
-<header>
-  <div class="sunball" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="top">
-      <div>
-        <h1>¿A qué playa <em>vamos?</em></h1>
-        <p>La Paloma, el faro y La Pedrera · viento, olas, sol y temperatura</p>
-      </div>
-      <button class="share" id="share" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span id="shareTxt">Compartir</span></button>
+<header class="top">
+  <div class="wrap topbar">
+    <a class="brand" href="./" aria-label="Quiero Playas, inicio">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#ffb703"/><circle cx="32" cy="27" r="11" fill="#fff4d6"/><path d="M6 42c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 10 4 5-4 10-4 5 4 8 4v16H6z" fill="#0a3d62"/><path d="M6 50c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 10 4 5-4 10-4 5 4 8 4" fill="none" stroke="#1aa6a6" stroke-width="3"/></svg>
+      <span><b>Quiero Playas</b><small>La Paloma y La Pedrera, hora por hora</small></span>
+    </a>
+    <button class="share" id="share" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span id="shareTxt">Compartir</span></button>
+  </div>
+  <div class="wrap controls">
+    <div class="row2">
+      <div class="seg" id="cities" role="group" aria-label="Ciudad"></div>
+      <div class="seg" id="days" role="group" aria-label="Día"></div>
     </div>
-    <div class="cities" id="cities" role="group" aria-label="Ciudad"></div>
-    <div class="days" id="days" role="group" aria-label="Día"></div>
     <div class="hours" id="hours" role="group" aria-label="Hora"></div>
   </div>
-  <svg class="wave" viewBox="0 0 1200 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 C150 36 300 0 450 18 S750 36 900 18 S1100 0 1200 14 V36 H0Z" fill="var(--bg)"/></svg>
 </header>
 
 <style>
+main{padding-block:22px 8px}
 .msg{padding:28px 0;color:var(--soft)}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:12px 0 28px;align-items:center}
-@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
-.pick small{color:var(--soft);font-weight:700;font-size:14px}
-.pick h2{font-size:clamp(40px,9vw,64px);font-stretch:125%;margin:6px 0 10px;color:var(--ocean)}
-:root[data-theme=dark] .pick h2{color:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pick h2{color:#fff}}
-.badge{display:inline-flex;align-items:baseline;gap:8px;font-family:var(--disp);font-weight:800;font-size:26px;padding:6px 16px;border-radius:999px;color:#fff}
-.badge small{font-size:16px;font-weight:700;color:inherit}
-.why{margin:14px 0 0;font-size:17px;max-width:36em}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:20px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:24px minmax(0,1fr);gap:2px 8px;align-items:center}
-.stat svg{grid-row:span 2;color:var(--sea)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.pick{padding:22px 24px}
+.pick h1{font-size:clamp(38px,7vw,60px);font-stretch:125%;margin:8px 0 14px;color:var(--ocean)}
+:root[data-theme=dark] .pick h1{color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pick h1{color:#fff}}
+.badge{display:inline-flex;align-items:baseline;gap:8px;font-family:var(--disp);font-weight:800;font-size:24px;padding:5px 16px;border-radius:999px;color:#fff}
+.badge small{font-size:15px;font-weight:700}
+.why{margin:14px 0 0;font-size:17px;max-width:38em}
+.alt{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+.alt b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+@media(max-width:520px){.stat{padding:12px 10px 10px}.stat b{font-size:16px}.stat span{font-size:12px}}
+.stat{background:var(--card);padding:14px 14px 12px;display:grid;gap:2px;align-content:start}
+.stat svg{color:var(--sea-acc);margin-bottom:4px}
 .stat span{font-size:13px;color:var(--soft)}
 .stat b{font-family:var(--disp);font-size:19px;line-height:1.15}
-.fig{margin:0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px}
-.rose{display:block;width:100%;aspect-ratio:560/330}
-.rose text{font-family:"Figtree",system-ui,sans-serif;fill:var(--ink)}
-.fig figcaption{font-size:13px;color:var(--soft);text-align:center;padding:0 8px 4px}
 </style>
 <main class="wrap">
   <div id="msg" class="msg">Cargando pronóstico…</div>
-  <section class="hero" id="hero" hidden>
-    <div class="pick">
-      <small id="when"></small>
-      <h2 id="best"></h2>
+  <div id="content" hidden>
+  <section class="hero">
+    <div class="card pick">
+      <span class="eyebrow" id="when"></span>
+      <h1 id="best"></h1>
       <div class="badge" id="bestScore"></div>
       <p class="why" id="why"></p>
-      <div class="stats" id="stats"></div>
+      <p class="alt" id="alt"></p>
     </div>
-    <figure class="fig">
-      <svg class="rose" id="rose" viewBox="-80 35 560 330" role="img" aria-label="Rosa de playas: cada punto es una playa ubicada hacia donde mira; la flecha amarilla muestra de dónde viene el viento y la turquesa de dónde vienen las olas"></svg>
-      <figcaption>Cada punto es una playa, ubicada hacia donde mira. Flecha amarilla: de dónde viene el viento. Turquesa: de dónde vienen las olas.</figcaption>
-    </figure>
+    <div class="stats" id="stats"></div>
   </section>
-</main>
 
 <style>
-.band{background:var(--sand);padding:28px 0}
-.band h3,.daybar h3,.cfg h3{font-size:clamp(22px,4vw,28px);margin-bottom:14px}
-.list{display:grid;gap:8px}
-.row{display:grid;grid-template-columns:2.6em minmax(0,1fr) minmax(0,1.1fr);gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:10px 14px}
-@media(max-width:600px){.row{grid-template-columns:2.6em minmax(0,1fr)}.row .bar{grid-column:1/-1}}
-.row .v{font-family:var(--disp);font-weight:800;font-size:22px;color:#fff;border-radius:10px;text-align:center;padding:4px 0}
-.row .n b{font-size:17px}
-.row .n small{display:block;font-size:13px;color:var(--soft)}
-.row .n a{font-size:13px;color:var(--sea);font-weight:700;text-decoration:none;margin-inline-start:6px;white-space:nowrap}
-.bar{height:12px;background:var(--sand);border-radius:6px;overflow:hidden}
-.row.has-like{grid-template-columns:2.6em minmax(0,1fr) minmax(0,1.1fr) auto}
-@media(max-width:600px){.row.has-like{grid-template-columns:2.6em minmax(0,1fr) auto}.row.has-like .bar{grid-column:1/-1;grid-row:2}}
-.like{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:56px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--soft);font-weight:700}
+.mapsec{margin-top:18px;padding:18px 18px 14px}
+.mhead{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 18px;flex-wrap:wrap;margin-bottom:12px}
+.mhead h2{font-size:clamp(20px,3.4vw,26px)}
+.legend{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:13px;color:var(--soft);align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.mapwrap{overflow-x:auto;border-radius:14px;background:var(--sea);scrollbar-width:thin}
+.map{display:block;width:100%;height:auto}
+@media(max-width:720px){.map{width:auto;height:330px}}
+.map text{font-family:"Figtree",system-ui,sans-serif}
+.map .nm{font-size:15px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--sea);stroke-width:5px;stroke-linejoin:round}
+.map .town{font-family:var(--disp);font-stretch:125%;font-weight:800;font-size:18px;fill:var(--land-line);letter-spacing:.02em}
+.map .sm{font-size:12px;fill:var(--soft)}
+.maphint{display:none}
+@media(max-width:720px){.maphint{display:block;margin-top:8px}}
+</style>
+  <section class="card mapsec">
+    <div class="mhead">
+      <div><span class="eyebrow">Cómo pega el viento en cada playa</span><h2 id="mapTitle">Mapa de la costa</h2></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="mapwrap" id="mapwrap"><svg class="map" id="map" role="img" aria-label="Mapa esquemático de la costa con cada playa, hacia dónde mira, su puntaje y la dirección del viento y de las olas"></svg></div>
+    <p class="note maphint">Deslizá el mapa hacia los costados para ver todas las playas.</p>
+    <p class="note" style="margin-top:8px">Esquema, no a escala. Cada playa se dibuja con su orientación hacia el mar; las flechas amarillas muestran hacia dónde sopla el viento y las turquesas hacia dónde avanzan las olas.</p>
+  </section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{padding:18px}
+.panel h2{font-size:clamp(20px,3.4vw,26px);margin-bottom:4px}
+.list{display:grid;margin-top:12px}
+.item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 2px;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item .v{font-family:var(--disp);font-weight:800;font-size:19px;color:#fff;border-radius:12px;text-align:center;padding:7px 0}
+.item .n b{font-size:16px}
+.item .n small{display:block;font-size:13px;color:var(--soft)}
+.item .n a{font-size:13px;color:var(--sea-acc);font-weight:700;text-decoration:none;margin-inline-start:8px;white-space:nowrap}
+.item .bar{grid-column:2/-1;height:6px;background:var(--soft-bg);border-radius:3px;overflow:hidden}
+.item .bar i{display:block;height:100%;border-radius:3px}
+.like{display:inline-flex;align-items:center;gap:6px;min-height:40px;min-width:56px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--soft);font-weight:700}
 .like svg{fill:none}
 .like[aria-pressed=true]{border-color:var(--coral);color:var(--coral)}
 .like[aria-pressed=true] svg{fill:var(--coral)}
-.bar i{display:block;height:100%;border-radius:6px}
-.daybar{padding-block:28px}
-.cols{display:flex;align-items:flex-end;gap:4px;height:150px}
+.cols{display:flex;align-items:flex-end;gap:4px;height:160px;margin-top:14px}
 .cols button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;background:none;border:0;padding:0;color:var(--soft)}
-.cols i{display:block;width:100%;border-radius:8px 8px 3px 3px}
+.cols i{display:block;width:100%;border-radius:7px 7px 3px 3px}
 .cols span{font-size:12px}
-.note{font-size:13px;color:var(--soft)}
-</style>
-<section class="band">
-  <div class="wrap">
-    <h3>Todas las playas</h3>
-    <p class="note" id="likeNote" hidden>Tocá el corazón si fuiste a una playa hoy y te gustó. Los votos se reinician cada día.</p>
-    <div class="list" id="rank"></div>
-  </div>
-</section>
-<section class="wrap daybar">
-  <h3 id="dayTitle">Mejor hora del día</h3>
-  <div class="cols" id="cols"></div>
-  <p class="note">Puntaje de la mejor playa en cada hora. Tocá una barra para ver esa hora.</p>
-</section>
-
-<style>
-.cfg{padding-bottom:28px}
-.cfg details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.cfg{margin-top:18px}
+.cfg details{padding:14px 18px}
 .cfg summary{font-weight:700;cursor:pointer;min-height:32px}
 .cfg table{width:100%;border-collapse:collapse;margin-top:12px}
 .cfg th,.cfg td{text-align:start;padding:6px 4px;border-bottom:1px solid var(--line);font-size:14px}
 .cfg input,.cfg select{font:inherit;font-size:16px;width:6em;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .cfg .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.cfg .btns button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px}
-footer{background:var(--ocean);color:#bfd8ea;padding:24px 0 32px;font-size:14px}
+.cfg .btns button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 16px;min-height:44px}
+</style>
+  <div class="two">
+    <section class="card panel">
+      <h2>Todas las playas</h2>
+      <p class="note" id="likeNote" hidden>Tocá el corazón si fuiste a una playa hoy y te gustó. Los votos se reinician cada día.</p>
+      <div class="list" id="rank"></div>
+    </section>
+    <section class="card panel">
+      <h2 id="dayTitle">Mejor hora del día</h2>
+      <p class="note" id="daySub">Puntaje de la mejor playa en cada hora. Tocá una barra para ver esa hora.</p>
+      <div class="cols" id="cols"></div>
+    </section>
+  </div>
+
+  <section class="cfg">
+    <details class="card">
+      <summary>Ajustar playas (orientación y reparo)</summary>
+      <p class="note" style="margin-top:8px">"Mira hacia" es el rumbo hacia el mar en grados: 90 = este, 180 = sur, 270 = oeste. "Reparo" baja el efecto del viento y las olas en bahías y puntas protegidas (1 = abierta, 0,5 = muy protegida). Lo que cambies acá queda solo en este teléfono.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Playa</th><th>Mira hacia (°)</th><th>Reparo</th></tr></thead>
+        <tbody id="cfgBody"></tbody>
+      </table></div>
+      <div class="btns"><button type="button" id="reset">Volver a valores iniciales</button></div>
+    </details>
+  </section>
+  </div>
+</main>
+
+<style>
+footer{margin-top:28px;background:var(--ocean);color:#a9c9df;padding:22px 0 30px;font-size:14px}
 footer a{color:#fff}
 footer p{margin:4px 0}
 </style>
-<section class="wrap cfg">
-  <details>
-    <summary>Ajustar playas (orientación y reparo)</summary>
-    <p class="note">"Mira hacia" es el rumbo hacia el mar en grados: 90 = este, 180 = sur, 270 = oeste. "Reparo" baja el efecto del viento y las olas en bahías y puntas protegidas (1 = abierta, 0,5 = muy protegida). Los valores iniciales son aproximados: ajustalos con lo que ves en la playa. Se guardan en este teléfono.</p>
-    <div class="scroll"><table>
-      <thead><tr><th>Playa</th><th>Mira hacia (°)</th><th>Reparo</th></tr></thead>
-      <tbody id="cfgBody"></tbody>
-    </table></div>
-    <div class="btns"><button type="button" id="reset">Volver a valores iniciales</button></div>
-  </details>
-</section>
 <footer>
   <div class="wrap">
-    <p>Datos del tiempo y del oleaje: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). Se actualiza cada vez que abrís la página.</p>
-    <p>La marea es aproximada: el modelo tiene poca precisión junto a la costa.</p>
+    <p>Datos del tiempo y del oleaje: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). Se actualiza cada vez que abrís la página. La marea es aproximada: el modelo tiene poca precisión junto a la costa.</p>
     <p>El puntaje es una guía. Respetá siempre las banderas y las indicaciones de los guardavidas.</p>
     <p id="updated"></p>
   </div>
 </footer>
 
-<script src="config.js"></script>
-<script src="playas.js"></script>
+<script src="config.js?v=4"></script>
+<script src="playas.js?v=4"></script>
 <script>
 {
 const P=globalThis.PLAYAS, CFG=globalThis.PLAYAS_CONFIG||{};
 const FB=(CFG.FIREBASE_URL||"").replace(/\/+$/,"");
-const KEY="playas-lp-v1", LIKED_KEY="playas-lp-likes";
+const KEY="playas-lp-v1", LIKED_KEY="playas-lp-likes", CITY_KEY="playas-lp-city";
 const {dirName,label,m1}=P;
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const color=s=>s>=80?"#0e8f8f":s>=60?"#2bb3a3":s>=40?"#e9a100":"#ef5b4b";
-const maps=b=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("Playa "+b.name.replace(/^Playa /,"")+", "+(b.zone==="La Pedrera"?"La Pedrera":"La Paloma")+", Rocha, Uruguay");
+const rad=d=>d*Math.PI/180;
+const maps=b=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("Playa "+b.name.replace(/^Playa /,"")+", "+b.city+", Rocha, Uruguay");
 
 let beaches=load();
 function load(){
@@ -200,14 +243,11 @@ function load(){
 function save(){
   try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(beaches.map(b=>[b.id,{face:b.face,shelter:b.shelter}]))))}catch(e){}
 }
-const CITY_KEY="playas-lp-city";
+
 const slug=c=>c.toLowerCase().replace(/\s+/g,"-");
-let city=(()=>{const hsh=location.hash.slice(1);const fromHash=P.CITIES.find(c=>slug(c)===hsh);if(fromHash)return fromHash;try{const v=localStorage.getItem(CITY_KEY);if(v==="todas"||P.CITIES.includes(v))return v}catch(e){}return "todas"})();
+let city=(()=>{const hsh=location.hash.slice(1);const f=P.CITIES.find(c=>slug(c)===hsh);if(f)return f;try{const v=localStorage.getItem(CITY_KEY);if(v==="todas"||P.CITIES.includes(v))return v}catch(e){}return "todas"})();
 const visible=()=>city==="todas"?beaches:beaches.filter(b=>b.city===city);
 const rankAt=h=>P.rankAt(visible(),h);
-function renderCities(){
-  $("cities").innerHTML=[["todas","Todas"],...P.CITIES.map(c=>[c,c])].map(([v,t])=>`<button type="button" data-c="${esc(v)}" aria-pressed="${v===city}">${esc(t)}</button>`).join("");
-}
 
 // Me gusta: un contador compartido por playa y por día, guardado en Firebase
 const today=()=>P.nowLocal().slice(0,10);
@@ -216,7 +256,7 @@ function loadLiked(){try{const o=JSON.parse(localStorage.getItem(LIKED_KEY)||"{}
 function saveLiked(){try{localStorage.setItem(LIKED_KEY,JSON.stringify(liked))}catch(e){}}
 async function loadLikes(){
   if(!FB) return;
-  try{const r=await fetch(FB+"/likes/"+today()+".json");if(r.ok){likes=(await r.json())||{};if(H.length)render()}}catch(e){}
+  try{const r=await fetch(FB+"/likes/"+today()+".json",{cache:"no-store"});if(r.ok){likes=(await r.json())||{};if(H.length)render()}}catch(e){}
 }
 async function toggleLike(id){
   if(!FB) return;
@@ -257,7 +297,7 @@ async function init(){
   if(first<0) first=0;
   if(H[first].day!==days[0]){const t=H.findIndex(h=>h.day===H[first].day&&h.hour===11);if(t>=0)first=t}
   selDay=H[first].day; selIdx=first;
-  $("msg").hidden=true; $("hero").hidden=false;
+  $("msg").hidden=true; $("content").hidden=false;
   $("updated").textContent="Pronóstico consultado: "+now.replace("T"," ")+" (hora de Uruguay)."+(hasWaves?"":" Sin datos de olas por ahora: el puntaje usa solo el viento.");
   render();
 }
@@ -274,7 +314,7 @@ const ICON={
   uv:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>'
 };
 const ico=k=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
-const HEART='<svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 4.5 6.6 4.5c2.1 0 3.5 1.2 4.4 2.6.9-1.4 2.3-2.6 4.4-2.6 3.6 0 5.4 3.8 3.8 6.9C19 15.6 12 20 12 20z"/></svg>';
+const HEART='<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 4.5 6.6 4.5c2.1 0 3.5 1.2 4.4 2.6.9-1.4 2.3-2.6 4.4-2.6 3.6 0 5.4 3.8 3.8 6.9C19 15.6 12 20 12 20z"/></svg>';
 
 function likeBtn(b){
   if(!FB) return "";
@@ -283,14 +323,15 @@ function likeBtn(b){
 }
 
 function render(){
+  $("cities").innerHTML=[["todas","Todas"],...P.CITIES.map(c=>[c,c])].map(([v,t])=>`<button type="button" data-c="${esc(v)}" aria-pressed="${v===city}">${esc(t)}</button>`).join("");
   $("days").innerHTML=days.map((d,i)=>`<button type="button" data-d="${esc(d)}" aria-pressed="${d===selDay}">${esc(dayLabel(d,i))}</button>`).join("");
   const now=P.nowLocal().slice(0,13);
   const idxs=H.map((h,i)=>i).filter(i=>H[i].day===selDay&&!(H[i].day===days[0]&&H[i].time.slice(0,13)<now));
   if(!idxs.includes(selIdx)) selIdx=idxs[0];
-  $("hours").innerHTML=idxs.map(i=>{const best=rankAt(H[i])[0];return `<button type="button" data-i="${i}" aria-pressed="${i===selIdx}" style="--c:${color(best.total)}"><b>${H[i].hour}h</b><span>${best.total}</span></button>`}).join("");
+  $("hours").innerHTML=idxs.map(i=>{const best=rankAt(H[i])[0];return `<button type="button" data-i="${i}" aria-pressed="${i===selIdx}" style="--c:${color(best.total)}"><b>${H[i].hour} h</b><span>${best.total}</span></button>`}).join("");
 
   const hh=H[selIdx], r=rankAt(hh), top=r[0], h=P.weatherFor(top.b,hh), tide=P.tideText(h);
-  $("when").textContent=dayLabel(hh.day,days.indexOf(hh.day))+" a las "+hh.hour+":00 · la mejor opción"+(top.b.point==="pedrera"?" · datos de La Pedrera":"");
+  $("when").textContent=dayLabel(hh.day,days.indexOf(hh.day))+" a las "+hh.hour+":00 · la mejor opción"+(city==="todas"?"":" en "+city);
   $("best").textContent=top.b.name;
   $("bestScore").style.background=color(top.total);
   $("bestScore").innerHTML=`${top.total} <small>${esc(label(top.total))}</small>`;
@@ -299,55 +340,95 @@ function render(){
   if(h.pp>40) why+=` Ojo: ${h.pp}% de probabilidad de lluvia.`;
   if(top.b.lowTide&&tide&&tide.isLow) why+=` Marea baja: ${top.b.lowTide}.`;
   $("why").textContent=why;
+  $("alt").innerHTML=r.length>2?`También: <b>${esc(r[1].b.name)}</b> ${r[1].total} · <b>${esc(r[2].b.name)}</b> ${r[2].total}`:"";
   $("stats").innerHTML=[
     ["temp","Temperatura",Math.round(h.t)+"°C"],
     ["cloud","Nubes",h.cc+"%"],
+    ["rain","Lluvia",h.pp+"%"],
     ["wind","Viento",Math.round(h.ws)+" km/h "+dirName(h.wd)],
     ["wave","Olas",h.wh!=null?m1(h.wh)+" m "+dirName(h.wvd):"sin datos"],
-    ["rain","Lluvia",h.pp+"%"],
-    ["uv","Índice UV",String(Math.round(h.uv))],
     ["water","Agua",h.sst!=null?Math.round(h.sst)+"°C":"sin datos"],
+    ["uv","Índice UV",String(Math.round(h.uv))],
     ["sunset","Puesta de sol",h.sunset||"sin datos"],
-    ["tide","Marea",tide?`${tide.dir} · baja ${tide.lowText}`:"sin datos"]
+    ["tide","Marea",tide?`${tide.dir}, baja ${tide.lowText}`:"sin datos"]
   ].map(([k,t,v])=>`<div class="stat">${ico(k)}<span>${t}</span><b>${esc(v)}</b></div>`).join("");
 
   $("likeNote").hidden=!FB;
-  $("rank").innerHTML=r.map(s=>`<div class="row${FB?" has-like":""}"><div class="v" style="background:${color(s.total)}">${s.total}</div><div class="n"><b>${esc(s.b.name)}</b><a href="${esc(maps(s.b))}" target="_blank" rel="noopener">Cómo llegar</a><small>${esc(s.b.zone)} · viento ${esc(s.kind)}${s.effH!=null?" · olas ~"+m1(s.effH)+" m":""}${s.b.lowTide&&P.tideText(P.weatherFor(s.b,hh))?.isLow?" · "+esc(s.b.lowTide):""}</small></div><div class="bar"><i style="width:${s.total}%;background:${color(s.total)}"></i></div>${likeBtn(s.b)}</div>`).join("");
+  $("rank").innerHTML=r.map(s=>{
+    const w=P.weatherFor(s.b,hh), td=P.tideText(w);
+    const extra=s.b.lowTide&&td?.isLow?" · "+esc(s.b.lowTide):"";
+    return `<div class="item"><div class="v" style="background:${color(s.total)}">${s.total}</div><div class="n"><b>${esc(s.b.name)}</b><a href="${esc(maps(s.b))}" target="_blank" rel="noopener">Cómo llegar</a><small>${esc(s.b.city)} · viento ${esc(s.kind)}${s.effH!=null?" · olas ~"+m1(s.effH)+" m":""}${extra}</small></div>${likeBtn(s.b)||"<span></span>"}<div class="bar"><i style="width:${s.total}%;background:${color(s.total)}"></i></div></div>`;
+  }).join("");
 
   const dayIdx=H.map((x,i)=>i).filter(i=>H[i].day===selDay);
   const tops=dayIdx.map(i=>({i,s:rankAt(H[i])[0]}));
   const bestH=tops.reduce((a,b)=>b.s.total>a.s.total?b:a);
-  $("dayTitle").textContent=`Mejor hora del día: ${H[bestH.i].hour}:00 en ${bestH.s.b.name} (${bestH.s.total})`;
-  $("cols").innerHTML=tops.map(t=>`<button type="button" data-i="${t.i}" aria-label="${H[t.i].hour} horas: ${esc(t.s.b.name)}, ${t.s.total}"><i style="height:${Math.max(4,t.s.total)}%;background:${color(t.s.total)};opacity:${t.i===selIdx?1:.55}"></i><span>${H[t.i].hour}</span></button>`).join("");
+  $("dayTitle").textContent=`Mejor hora: ${H[bestH.i].hour}:00 en ${bestH.s.b.name}`;
+  $("cols").innerHTML=tops.map(t=>`<button type="button" data-i="${t.i}" aria-label="${H[t.i].hour} horas: ${esc(t.s.b.name)}, ${t.s.total}"><i style="height:${Math.max(4,t.s.total)}%;background:${color(t.s.total)};opacity:${t.i===selIdx?1:.5}"></i><span>${H[t.i].hour}</span></button>`).join("");
 
-  drawRose(h,r);
+  drawMap(hh,r);
   renderCfg();
 }
 
-function drawRose(h,r){
-  const rad=d=>d*Math.PI/180;
-  const c=200, R=105, pt=(deg,rr)=>[c+rr*Math.sin(rad(deg)),c-rr*Math.cos(rad(deg))];
-  let s=`<defs><marker id="ahW" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb703"/></marker><marker id="ahS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1aa6a6"/></marker></defs>`;
-  s+=`<circle cx="${c}" cy="${c}" r="${R}" fill="var(--sand)"/>`;
-  [["N",0],["E",90],["S",180],["O",270]].forEach(([n,d])=>{const [x,y]=pt(d,R-15);s+=`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" opacity=".55">${n}</text>`});
-  s+=`<circle cx="${c}" cy="${c}" r="30" fill="#0a3d62"/><text x="${c}" y="${c+4}" text-anchor="middle" font-size="11" font-weight="700" style="fill:#fff">${city==="La Pedrera"?"La Pedrera":"La Paloma"}</text>`;
-  const arrow=(deg,col,mk)=>{const [a,b]=pt(deg,R-24),[x2,y2]=pt(deg,40);return `<line x1="${a}" y1="${b}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="7" stroke-linecap="round" marker-end="url(#${mk})"/>`};
-  if(h.wvd!=null) s+=arrow(h.wvd,"#1aa6a6","ahS");
-  s+=arrow(h.wd,"#ffb703","ahW");
-  const pts=r.map(sc=>{const [x,y]=pt(sc.b.face,R);return {sc,x,y,left:x<c-0.5,ly:y}});
-  [true,false].forEach(left=>{
-    const g=pts.filter(o=>o.left===left).sort((a,b)=>a.y-b.y);
-    for(let i=1;i<g.length;i++) if(g[i].ly-g[i-1].ly<21) g[i].ly=g[i-1].ly+21;
-    const over=g.length?g[g.length-1].ly-352:0;
-    if(over>0) g.forEach(o=>o.ly-=over);
+// Mapa esquemático: posición de cada playa en la costa y de su etiqueta (x, y, lx, ly)
+const MAP={
+  "la-serena":[90,262,30,372],"anaconda":[170,280,95,425],"los-botes":[240,296,190,372],"el-cabito":[290,312,245,425],
+  "la-balconada":[345,326,330,372],"playa-del-faro":[412,330,400,425],"bahia-chica":[420,292,470,300],"bahia-grande":[440,262,490,258],
+  "la-aguada":[530,214,630,232],"costa-azul":[600,190,662,186],
+  "playa-del-barco":[790,130,800,198],"el-desplayado":[850,112,850,158],"punta-rubia":[920,92,945,120]
+};
+const COAST=[[0,250],[90,262],[170,280],[240,296],[290,312],[345,326],[395,342],[414,330],[420,292],[440,262],[462,240],[530,214],[600,190],[660,170],[790,130],[815,116],[850,112],[920,92],[1060,62]];
+const VIEW={"todas":[0,20,1060,430],"La Paloma":[0,150,760,300],"La Pedrera":[660,30,400,210]};
+function coastY(x){for(let i=1;i<COAST.length;i++){const [x0,y0]=COAST[i-1],[x1,y1]=COAST[i];if(x<=x1&&x1>x0)return y0+(y1-y0)*(x-x0)/(x1-x0)}return COAST[COAST.length-1][1]}
+
+function drawMap(hh,r){
+  const v=VIEW[city], vis=new Set(r.map(s=>s.b.id)), byId=Object.fromEntries(r.map(s=>[s.b.id,s]));
+  const svg=$("map"); svg.setAttribute("viewBox",v.join(" "));
+  const land="M0,0 L"+COAST.map(p=>p.join(",")).join(" L")+" L1060,0 Z";
+  let s=`<defs>
+    <marker id="aW" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L9 5L0 9z" fill="#f2a900"/></marker>
+    <marker id="aS" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L9 5L0 9z" fill="#1aa6a6"/></marker>
+    <marker id="aF" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 1L9 5L0 9z" fill="var(--ink)"/></marker>
+    <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sea)"/><stop offset="1" stop-color="var(--sea2)"/></linearGradient>
+  </defs>`;
+  s+=`<rect x="0" y="0" width="1060" height="460" fill="url(#seaG)"/>`;
+  s+=`<path d="${land}" fill="var(--land)" stroke="var(--land-line)" stroke-width="2" stroke-linejoin="round"/>`;
+  s+=`<text class="town" x="230" y="225">LA PALOMA</text><text class="town" x="800" y="70">LA PEDRERA</text>`;
+  s+=`<text class="sm" x="690" y="128">~10 km</text><text class="sm" x="455" y="228">Puerto</text>`;
+  // faro
+  s+=`<g transform="translate(392 318)"><path d="M-4 0 L-2.5 -18 L2.5 -18 L4 0Z" fill="#fff" stroke="var(--ink)" stroke-width="1.4"/><rect x="-3.5" y="-23" width="7" height="5" fill="#ffb703" stroke="var(--ink)" stroke-width="1.2"/><path d="M-3 -10h6" stroke="#ef5b4b" stroke-width="3"/></g><text class="sm" x="360" y="300">Faro</text>`;
+  // flechas de viento (hacia dónde sopla) y de olas (hacia dónde avanzan), sobre el mar
+  const labels=Object.entries(MAP).filter(([id])=>vis.has(id)).map(([,p])=>[p[2],p[3]]);
+  const field=(dir,col,mk,len,dx,dy)=>{
+    if(dir==null) return "";
+    const t=rad(dir+180), ux=Math.sin(t), uy=-Math.cos(t); let o="";
+    for(let x=60+dx;x<1060;x+=120) for(let y=60+dy;y<460;y+=70){
+      if(y<coastY(x)+28) continue;
+      if(labels.some(([lx,ly])=>x>lx-30&&x<lx+150&&Math.abs(y-ly)<34)) continue;
+      o+=`<line x1="${(x-ux*len).toFixed(1)}" y1="${(y-uy*len).toFixed(1)}" x2="${(x+ux*len).toFixed(1)}" y2="${(y+uy*len).toFixed(1)}" stroke="${col}" stroke-width="3.2" stroke-linecap="round" marker-end="url(#${mk})" opacity=".85"/>`;
+    }
+    return o;
+  };
+  s+=field(hh.wvd,"#1aa6a6","aS",11,60,35);
+  s+=field(hh.wd,"#f2a900","aW",15,0,0);
+  // playas: tramo de costa con el color del puntaje y una flecha hacia donde mira
+  P.BEACHES.forEach(b0=>{
+    const p=MAP[b0.id]; if(!p||!vis.has(b0.id)) return;
+    const sc=byId[b0.id], b=sc.b, f=rad(b.face), nx=Math.sin(f), ny=-Math.cos(f), tx=Math.cos(f), ty=Math.sin(f);
+    const [x,y,lx,ly]=p, L=22, col=color(sc.total);
+    s+=`<line x1="${x}" y1="${y}" x2="${lx}" y2="${ly}" stroke="var(--soft)" stroke-width="1" opacity=".6"/>`;
+    s+=`<line x1="${(x-tx*L).toFixed(1)}" y1="${(y-ty*L).toFixed(1)}" x2="${(x+tx*L).toFixed(1)}" y2="${(y+ty*L).toFixed(1)}" stroke="${col}" stroke-width="10" stroke-linecap="round"/>`;
+    s+=`<line x1="${x}" y1="${y}" x2="${(x+nx*24).toFixed(1)}" y2="${(y+ny*24).toFixed(1)}" stroke="var(--ink)" stroke-width="2" marker-end="url(#aF)"/>`;
+    s+=`<g><circle cx="${lx}" cy="${ly}" r="16" fill="${col}" stroke="var(--card)" stroke-width="2.5"/><text x="${lx}" y="${ly+5}" text-anchor="middle" font-size="14" font-weight="800" style="fill:#fff">${sc.total}</text><text class="nm" x="${lx+21}" y="${ly+5}">${esc(b.name)}</text><title>${esc(b.name)}: ${sc.total}, mira hacia el ${dirName(b.face)}</title></g>`;
   });
-  pts.forEach(o=>{
-    const lx=o.left?c-R-24:c+R+24;
-    s+=`<polyline points="${o.x},${o.y} ${o.left?lx+5:lx-5},${o.ly}" fill="none" stroke="var(--soft)" stroke-width="1"/>`;
-    s+=`<circle cx="${o.x}" cy="${o.y}" r="9" fill="${color(o.sc.total)}" stroke="var(--card)" stroke-width="2.5"/>`;
-    s+=`<text x="${lx}" y="${o.ly+5}" text-anchor="${o.left?"end":"start"}" font-size="16">${esc(o.sc.b.name)} <tspan font-weight="700">${o.sc.total}</tspan></text>`;
-  });
-  $("rose").innerHTML=s;
+  svg.innerHTML=s;
+  const mw=$("mapwrap");
+  if(mw.scrollWidth>mw.clientWidth+4&&!mw.dataset.centered){mw.dataset.centered="1";const fx=city==="La Pedrera"?0.5:city==="La Paloma"?0.52:0.37;mw.scrollLeft=Math.max(0,mw.scrollWidth*fx-mw.clientWidth/2)}
+  $("mapTitle").textContent=city==="todas"?"Mapa de la costa":"Mapa de "+city;
+  const w=P.weatherFor(r[0].b,hh);
+  $("legend").innerHTML=`<span><svg width="26" height="10" aria-hidden="true"><line x1="2" y1="5" x2="18" y2="5" stroke="#f2a900" stroke-width="3.2" stroke-linecap="round"/><path d="M17 1l7 4-7 4z" fill="#f2a900"/></svg>Viento del ${dirName(w.wd)}, ${Math.round(w.ws)} km/h</span>`+
+    (w.wvd!=null?`<span><svg width="26" height="10" aria-hidden="true"><line x1="2" y1="5" x2="18" y2="5" stroke="#1aa6a6" stroke-width="3.2" stroke-linecap="round"/><path d="M17 1l7 4-7 4z" fill="#1aa6a6"/></svg>Olas del ${dirName(w.wvd)}, ${m1(w.wh)} m</span>`:"")+
+    `<span><i style="background:#0e8f8f"></i>80+</span><span><i style="background:#2bb3a3"></i>60+</span><span><i style="background:#e9a100"></i>40+</span><span><i style="background:#ef5b4b"></i>menos</span>`;
 }
 
 function renderCfg(){
@@ -356,7 +437,7 @@ function renderCfg(){
   $("cfgBody").innerHTML=beaches.map(b=>`<tr><td>${esc(b.name)}</td><td><input type="number" inputmode="numeric" min="0" max="359" step="5" data-id="${esc(b.id)}" data-k="face" value="${b.face}" aria-label="Orientación de ${esc(b.name)}"></td><td><select data-id="${esc(b.id)}" data-k="shelter" aria-label="Reparo de ${esc(b.name)}">${[1,0.9,0.8,0.7,0.6,0.5].map(v=>`<option value="${v}"${v===b.shelter?" selected":""}>${String(v).replace(".",",")}</option>`).join("")}</select></td></tr>`).join("");
 }
 
-$("cities").addEventListener("click",e=>{const c=e.target.closest("button")?.dataset.c;if(!c)return;city=c;try{localStorage.setItem(CITY_KEY,c)}catch(err){}history.replaceState(null,"",c==="todas"?location.pathname+location.search:"#"+slug(c));renderCities();if(H.length)render()});
+$("cities").addEventListener("click",e=>{const c=e.target.closest("button")?.dataset.c;if(!c)return;city=c;delete $("mapwrap").dataset.centered;try{localStorage.setItem(CITY_KEY,c)}catch(err){}history.replaceState(null,"",c==="todas"?location.pathname+location.search:"#"+slug(c));if(H.length)render()});
 $("days").addEventListener("click",e=>{const d=e.target.closest("button")?.dataset.d;if(!d)return;selDay=d;const now=P.nowLocal().slice(0,13);const i=H.findIndex(h=>h.day===d&&h.hour===12&&h.time.slice(0,13)>=now);selIdx=i>=0?i:H.findIndex(h=>h.day===d);render()});
 const pickHour=e=>{const i=e.target.closest("button")?.dataset.i;if(i==null)return;selIdx=+i;render()};
 $("hours").addEventListener("click",pickHour);
@@ -370,13 +451,12 @@ $("cfgBody").addEventListener("change",e=>{
 });
 $("reset").addEventListener("click",()=>{beaches=P.BEACHES.map(b=>({...b}));try{localStorage.removeItem(KEY)}catch(e){}delete $("cfgBody").dataset.done;if(H.length)render();else renderCfg()});
 $("share").addEventListener("click",async()=>{
-  const data={title:"¿A qué playa vamos?",text:"Mirá qué playa de La Paloma conviene hoy según el viento y las olas",url:location.href};
+  const data={title:"Quiero Playas",text:"Mirá qué playa de La Paloma y La Pedrera conviene hoy según el viento y las olas",url:location.href};
   try{if(navigator.share){await navigator.share(data);return}}catch(e){return}
   try{await navigator.clipboard.writeText(location.href);$("shareTxt").textContent="Link copiado"}catch(e){$("shareTxt").textContent=location.href}
   setTimeout(()=>$("shareTxt").textContent="Compartir",2500);
 });
 
-renderCities();
 renderCfg();
 init();
 loadLikes();
