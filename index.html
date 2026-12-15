@@ -194,6 +194,11 @@ main{padding-block:22px 8px}
 .cfg .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .cfg .btns button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 16px;min-height:44px}
 </style>
+  <section class="card panel" id="hrsCard">
+    <h2>Temperatura y nubosidad por hora</h2>
+    <p class="note" id="hrsNote"></p>
+    <div class="hrs" id="hrs" role="group" aria-label="Pronóstico por hora"></div>
+  </section>
   <div class="two">
     <section class="card panel">
       <h2>Todas las playas</h2>
@@ -277,6 +282,18 @@ footer{background:transparent!important;color:var(--soft)!important;border-top:1
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .acts button[aria-pressed=true]{background:#fff;color:#0b2236}}
 .acts button:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
 @media(max-width:520px){.acts button{padding:9px 13px;font-size:14px}}
+#hrsCard{margin-top:20px}
+.hrs{display:flex;gap:4px;overflow-x:auto;margin-top:12px;padding-bottom:6px;scrollbar-width:thin}
+.hrs button{flex:1 0 54px;display:flex;flex-direction:column;align-items:center;gap:6px;background:transparent;border:1px solid transparent;border-radius:14px;padding:8px 2px 9px;color:var(--ink);font:inherit;cursor:pointer}
+.hrs button[aria-pressed=true]{background:var(--gl,var(--card));border-color:var(--gl-line,var(--line));box-shadow:inset 0 1px 0 var(--gl-hi,#fff)}
+.hrs button:focus-visible{outline:3px solid #ffb703;outline-offset:1px}
+.hrs .hh{font-size:12px;color:var(--soft);font-weight:700}
+.hrs .tt{font:800 17px/1 var(--disp)}
+.hrs .tb{width:14px;height:76px;display:flex;align-items:flex-end}
+.hrs .tb i{display:block;width:100%;border-radius:7px;background:linear-gradient(#ff8a3d,#ffb703)}
+.hrs svg{color:var(--sea-acc)}
+.hrs .cc{font-size:12px;color:var(--soft)}
+.hrs .past{opacity:.45}
 </style>
 <script src="config.js?v=7"></script>
 <script src="playas.js?v=7"></script>
@@ -413,6 +430,29 @@ function likeBtn(b){
   return `<button type="button" class="like" data-like="${esc(b.id)}" aria-pressed="${on}" aria-label="${on?"Quitar me gusta de":"Me gusta"} ${esc(b.name)} hoy, ${n} en total">${HEART}<span>${n}</span></button>`;
 }
 
+// Temperatura y nubosidad hora por hora del día elegido (en el punto de la playa destacada)
+const SKY={
+  sun:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>',
+  part:'<circle cx="8.5" cy="8.5" r="3" /><path d="M8.5 2.5v1.2M2.5 8.5h1.2M4.3 4.3l.9.9M12.7 4.3l-.9.9"/><path d="M8 20h9.5a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.3 1.2A3 3 0 0 0 8 20z"/>',
+  cloud:'<path d="M7 19h10.5a4 4 0 0 0 .4-8 6 6 0 0 0-11.4 1.4A3.4 3.4 0 0 0 7 19z"/>'
+};
+const sky=cc=>cc<25?"sun":cc<60?"part":"cloud";
+const skyIco=cc=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SKY[sky(cc)]}</svg>`;
+function renderHours(idx,beach){
+  const rows=idx.map(i=>({i,hr:H[i].hour,w:P.weatherFor(beach,H[i])}));
+  const ts=rows.map(r=>r.w.t), min=Math.min(...ts), max=Math.max(...ts);
+  const cs=rows.map(r=>r.w.cc);
+  const now=P.nowLocal().slice(0,13);
+  $("hrsNote").textContent=`${dayLabel(selDay,days.indexOf(selDay))}: temperatura de ${Math.round(min)}° a ${Math.round(max)}°, nubosidad ${Math.round(Math.min(...cs))===Math.round(Math.max(...cs))?"de "+Math.round(cs[0])+"%":"de "+Math.round(Math.min(...cs))+"% a "+Math.round(Math.max(...cs))+"%"}. Tocá una hora para verla arriba.`;
+  const sl=$("hrs").scrollLeft;
+  $("hrs").innerHTML=rows.map(r=>{
+    const past=H[r.i].time.slice(0,13)<now;
+    const ht=14+(max>min?(r.w.t-min)/(max-min)*62:30);
+    return `<button type="button" data-i="${r.i}" aria-pressed="${r.i===selIdx}" class="${past?"past":""}" aria-label="${r.hr} horas: ${Math.round(r.w.t)} grados, ${Math.round(r.w.cc)} por ciento de nubes"><span class="hh">${r.hr} h</span><span class="tt">${Math.round(r.w.t)}°</span><span class="tb"><i style="height:${ht}px"></i></span>${skyIco(r.w.cc)}<span class="cc">${Math.round(r.w.cc)}%</span></button>`;
+  }).join("");
+  $("hrs").scrollLeft=sl;
+}
+
 function render(){
   $("acts").innerHTML=ACTS.map(a=>`<button type="button" data-a="${esc(a.id)}" aria-pressed="${a.id===act}"><span aria-hidden="true">${ACT_ICON[a.id]}</span>${esc(a.name)}</button>`).join("");
   $("cities").innerHTML=[["todas","Todas"],...P.CITIES.map(c=>[c,c])].map(([v,t])=>`<button type="button" data-c="${esc(v)}" aria-pressed="${v===city}">${esc(t)}</button>`).join("");
@@ -458,6 +498,7 @@ function render(){
   $("dayTitle").textContent=`Mejor hora: ${H[bestH.i].hour}:00 en ${bestH.s.b.name}`;
   $("cols").innerHTML=tops.map(t=>`<button type="button" data-i="${t.i}" aria-label="${H[t.i].hour} horas: ${esc(t.s.b.name)}, ${t.s.total}"><i style="height:${Math.max(4,t.s.total)}%;background:${color(t.s.total)};opacity:${t.i===selIdx?1:.5}"></i><span>${H[t.i].hour}</span></button>`).join("");
 
+  renderHours(dayIdx,top.b);
   drawMap(hh,r);
   renderCfg();
 }
@@ -532,6 +573,7 @@ $("acts").addEventListener("click",e=>{const a=e.target.closest("button")?.datas
 $("cities").addEventListener("click",e=>{const c=e.target.closest("button")?.dataset.c;if(!c)return;city=c;delete $("mapwrap").dataset.centered;try{localStorage.setItem(CITY_KEY,c)}catch(err){}history.replaceState(null,"",c==="todas"?location.pathname+location.search:"#"+slug(c));if(H.length)render()});
 $("days").addEventListener("click",e=>{const d=e.target.closest("button")?.dataset.d;if(!d)return;selDay=d;const now=P.nowLocal().slice(0,13);const i=H.findIndex(h=>h.day===d&&h.hour===12&&h.time.slice(0,13)>=now);selIdx=i>=0?i:H.findIndex(h=>h.day===d);render()});
 const pickHour=e=>{const i=e.target.closest("button")?.dataset.i;if(i==null)return;selIdx=+i;render()};
+$("hrs").addEventListener("click",pickHour);
 $("hours").addEventListener("click",pickHour);
 $("cols").addEventListener("click",pickHour);
 $("rank").addEventListener("click",e=>{const id=e.target.closest("button.like")?.dataset.like;if(id)toggleLike(id)});
