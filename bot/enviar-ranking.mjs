@@ -6,6 +6,7 @@
 //   FIREBASE_URL      base de los me gusta (opcional)
 //   TURNO             "mañana" (8 a 13 h), "tarde" (15 a 19 h), "aviso" (solo si mañana es ideal) o "auto"
 //   DRY_RUN=1         muestra el mensaje en pantalla y no lo envía
+import { readFile } from "node:fs/promises";
 import "../playas.js";
 import { obtenerFuentes } from "./fuentes.mjs";
 
@@ -86,28 +87,43 @@ function lineaInumet(f, dia, parte) {
   return `🏛️ INUMET, zona Este: ${t}.${x.viento ? " Viento: " + x.viento + "." : ""}`;
 }
 
+// Resumen del día: el que escribió la IA para hoy (data/resumen.json) o, si no hay, uno armado con las reglas de siempre
+async function resumenDelDia(H, mejor, today) {
+  try {
+    const r = JSON.parse(await readFile(new URL("../data/resumen.json", import.meta.url), "utf8"));
+    if (r.fecha === today && r.texto) return r.texto;
+  } catch {}
+  const n = Math.min(3, H.length);
+  let i0 = 0, best = -1;
+  for (let i = 0; i + n <= H.length; i++) {
+    const v = H.slice(i, i + n).reduce((t, h) => t + P.scoreBeach(mejor.b, h).total, 0);
+    if (v > best) { best = v; i0 = i; }
+  }
+  const ws = H.map(h => P.weatherFor(mejor.b, h));
+  const min = k => Math.round(Math.min(...ws.map(o => o[k]))), max = k => Math.round(Math.max(...ws.map(o => o[k])));
+  const vm = vientoMedio(ws), cc = Math.round(ws.reduce((t, o) => t + o.cc, 0) / ws.length);
+  let t = `Lo mejor es ${mejor.b.name} entre las ${H[i0].hour} y las ${H[i0 + n - 1].hour + 1} h (${mejor.avg} puntos, ${P.label(mejor.avg).toLowerCase()}). ` +
+    `Se esperan ${min("t")}° a ${max("t")}°, viento del ${P.dirName(vm.dir)} de ${min("ws")}${min("ws") === max("ws") ? "" : " a " + max("ws")} km/h y ${cc}% de nubes.`;
+  const av = [];
+  if (max("pp") > 40) av.push(`puede llover (hasta ${max("pp")}%)`);
+  if (max("uv") >= 8) av.push("el sol pega fuerte, usá protector");
+  if (max("ws") >= 30) av.push("hay rachas de viento fuerte");
+  return av.length ? t + " Ojo: " + av.join("; ") + "." : t;
+}
+
 async function mensajeTurno(todas, today, turno, f) {
   const T = TURNOS[turno];
   const H = todas.filter(h => h.day === today && h.hour >= T.desde && h.hour <= T.hasta);
   if (!H.length) throw new Error("No hay pronóstico para este turno");
 
-  const porHora = H.map(h => ({ h, s: P.rankAt(P.BEACHES, h)[0] }));
-  const prom = promedios(H), mejor = prom[0], segunda = prom[1];
-
+  const mejor = promedios(H)[0];
   const lineas = [
-    `🏖️ Mejores playas · ${fecha(today)} · ${T.titulo}`,
+    `🏖️ Recomendación de playa · ${fecha(today)} · ${T.titulo}`,
     "",
     ...lineasAvisos(f),
-    `🏆 Mejor opción: ${mejor.b.name}`,
-    `${puntoColor(mejor.avg)} ${mejor.avg} puntos de promedio entre las ${T.desde} y las ${T.hasta} h, ${P.label(mejor.avg).toLowerCase()}`,
-    `🥈 Le sigue ${segunda.b.name} con ${segunda.avg}`,
+    `🏆 ${mejor.b.name} ${puntoColor(mejor.avg)} ${mejor.avg}`,
     "",
-    `🕗 La mejor playa hora por hora`,
-    ...porHora.map(({ h: hora, s }) => {
-      const h = P.weatherFor(s.b, hora);
-      return `${hh(hora.hour)} h ${puntoColor(s.total)} ${s.b.name} ${s.total} · 💨 ${Math.round(h.ws)} ${P.dirName(h.wd)}` +
-        (h.wh != null ? ` · 🌊 ${P.m1(h.wh)} m` : "") + ` · ${cielo(h.cc, h.pp)} ${Math.round(h.t)}°`;
-    })
+    await resumenDelDia(H, mejor, today)
   ];
 
   // Cambio de viento entre la mañana y la tarde
@@ -121,11 +137,6 @@ async function mensajeTurno(todas, today, turno, f) {
     }
   }
 
-  const lluvia = Math.max(...H.map(h => h.pp));
-  if (lluvia > 40) lineas.push("", `🌧️ Ojo: hasta ${lluvia}% de probabilidad de lluvia en este horario`);
-  const uv = Math.max(...H.map(h => h.uv));
-  if (uv >= 8) lineas.push("", `🧴 Índice UV ${Math.round(uv)}: protector y sombrilla`);
-
   const datos = lineaDatosDelDia(H[0]);
   if (datos) lineas.push("", datos);
   const ofi = lineaInumet(f, "hoy", turno === "mañana" ? 0 : 1);
@@ -134,8 +145,7 @@ async function mensajeTurno(todas, today, turno, f) {
   const votada = turno === "mañana" ? await masVotada(sumarDias(today, -1)) : await masVotada(today);
   if (votada) lineas.push("", `❤️ La más votada ${turno === "mañana" ? "ayer" : "hoy"}: ${votada}`);
 
-  lineas.push("", "🌟 80+ ideal · 🟢 60+ buena · 🟡 40+ regular · 🔴 mejor otro día");
-  if (SITE_URL) lineas.push("", `👉 Más detalle: ${SITE_URL}`);
+  if (SITE_URL) lineas.push("", `👉 Por más detalles de playas visitá: ${SITE_URL}`);
   return lineas.join("\n");
 }
 
@@ -165,7 +175,7 @@ async function mensajeAviso(todas, today, f) {
   if (ofi) lineas.push("", ofi);
   const av = lineasAvisos(f);
   if (av.length) lineas.push("", ...av.slice(0, -1));
-  if (SITE_URL) lineas.push("", `👉 Más detalle: ${SITE_URL}`);
+  if (SITE_URL) lineas.push("", `👉 Por más detalles de playas visitá: ${SITE_URL}`);
   return lineas.join("\n");
 }
 
