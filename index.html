@@ -24,7 +24,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#f7f3ea,#061a2b);--card:light-dark(#ffffff,#0b2a44);--soft-bg:light-dark(#efe6d3,#0e3352);
 --ink:light-dark(#0b2236,#eaf3f9);--soft:light-dark(#5b6876,#9fb6c9);--line:light-dark(#e6dcc6,#1a4264);
---land:light-dark(#efe2c4,#123a5a);--land-line:light-dark(#d8c49a,#2a5b82);--sea:light-dark(#d6ecf3,#082640);--sea2:light-dark(#bfe0ec,#0a3150);
+--land:light-dark(#efe2c4,#123a5a);--land2:light-dark(#e4d3ad,#0f3250);--sand:light-dark(#f8efd6,#235176);--shallow:light-dark(#ffffff,#1b6a8f);--wave:light-dark(rgba(255,255,255,.9),rgba(140,200,225,.35));--land-line:light-dark(#d8c49a,#2a5b82);--sea:light-dark(#d6ecf3,#082640);--sea2:light-dark(#bfe0ec,#0a3150);
 --ocean:#0a3d62;--sea-acc:#1aa6a6;--sun:#ffb703;--coral:#ef5b4b;
 --shadow:0 1px 2px rgba(11,34,54,.06),0 6px 20px rgba(11,34,54,.06);
 --disp:"Plus Jakarta Sans",system-ui,sans-serif}
@@ -144,7 +144,15 @@ main{padding-block:22px 8px}
 .map{display:block;width:100%;height:auto}
 @media(max-width:720px){.map{width:auto;height:330px}}
 .map text{font-family:"Inter",system-ui,sans-serif}
-.map .nm{font-size:15px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--sea);stroke-width:5px;stroke-linejoin:round}
+.map .nm{font-size:14px;font-weight:700;fill:var(--ink)}
+.map .pin{cursor:pointer;outline:none}
+.map .pin:focus-visible rect{stroke:#ffb703;stroke-width:3}
+.mapinfo{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--soft-bg)}
+.mapinfo[hidden]{display:none}
+.mapinfo .mi-s{flex:none;color:#fff;font:800 18px/1 var(--disp);border-radius:12px;padding:9px 11px;min-width:46px;text-align:center}
+.mapinfo small{display:block;color:var(--soft);font-size:13px}
+.mapinfo p{margin-top:4px;font-size:15px}
+.mapinfo .mi-x{margin-inline-start:auto;border:0;background:transparent;font-size:24px;line-height:1;color:var(--soft);min-width:44px;min-height:44px}
 .map .town{font-family:var(--disp);font-weight:800;font-size:18px;fill:var(--land-line);letter-spacing:.02em}
 .map .sm{font-size:12px;fill:var(--soft)}
 .maphint{display:none}
@@ -156,7 +164,8 @@ main{padding-block:22px 8px}
       <div class="legend" id="legend"></div>
     </div>
     <div class="mapwrap" id="mapwrap"><svg class="map" id="map" role="img" aria-label="Mapa esquemático de la costa con cada playa, hacia dónde mira, su puntaje y la dirección del viento y de las olas"></svg></div>
-    <p class="note maphint">Deslizá el mapa hacia los costados para ver todas las playas.</p>
+    <div class="mapinfo" id="mapInfo" hidden></div>
+    <p class="note maphint">Tocá una playa para ver el detalle. Deslizá el mapa hacia los costados para ver todas.</p>
     <p class="note" style="margin-top:8px">Esquema, no a escala. Cada playa se dibuja con su orientación hacia el mar; las flechas amarillas muestran hacia dónde sopla el viento. Las olas se indican en la leyenda.</p>
   </section>
 
@@ -348,8 +357,8 @@ footer{background:transparent!important;color:var(--soft)!important;border-top:1
 .install[hidden],.install [hidden]{display:none!important}
 footer .linkbtn{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 </style>
-<script src="config.js?v=11"></script>
-<script src="playas.js?v=11"></script>
+<script src="config.js?v=12"></script>
+<script src="playas.js?v=12"></script>
 <script>
 {
 const P=globalThis.PLAYAS, CFG=globalThis.PLAYAS_CONFIG||{};
@@ -719,46 +728,69 @@ const COAST=[[0,250],[90,262],[170,280],[240,296],[290,312],[345,326],[395,342],
 const VIEW={"todas":[0,20,1060,430],"La Paloma":[0,150,760,300],"La Pedrera":[660,30,400,210]};
 function coastY(x){for(let i=1;i<COAST.length;i++){const [x0,y0]=COAST[i-1],[x1,y1]=COAST[i];if(x<=x1&&x1>x0)return y0+(y1-y0)*(x-x0)/(x1-x0)}return COAST[COAST.length-1][1]}
 
+let mapSel=null, lastMap=null;
+// Curva suave que pasa por los puntos de la costa (Catmull-Rom pasado a Bézier)
+const smooth=pts=>{let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)},${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)},${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0]},${p2[1]}`}return d};
 function drawMap(hh,r){
+  lastMap=[hh,r];
   const v=VIEW[city], vis=new Set(r.map(s=>s.b.id)), byId=Object.fromEntries(r.map(s=>[s.b.id,s]));
   const svg=$("map"); svg.setAttribute("viewBox",v.join(" "));
-  const land="M0,0 L"+COAST.map(p=>p.join(",")).join(" L")+" L1060,0 Z";
+  const cd=smooth(COAST), land=cd+" L1060,0 L0,0 Z", topId=r[0].b.id;
   let s=`<defs>
     <marker id="aW" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L9 5L0 9z" fill="#f2a900"/></marker>
-    <marker id="aS" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1L9 5L0 9z" fill="#1aa6a6"/></marker>
     <marker id="aF" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 1L9 5L0 9z" fill="var(--ink)"/></marker>
     <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sea)"/><stop offset="1" stop-color="var(--sea2)"/></linearGradient>
+    <linearGradient id="landG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--land2)"/><stop offset="1" stop-color="var(--land)"/></linearGradient>
+    <pattern id="wv" width="64" height="34" patternUnits="userSpaceOnUse"><path d="M0 9q8-7 16 0t16 0 16 0 16 0" fill="none" stroke="var(--wave)" stroke-width="1.3" stroke-linecap="round"/><path d="M-16 26q8-7 16 0t16 0 16 0 16 0 16 0" fill="none" stroke="var(--wave)" stroke-width="1.3" stroke-linecap="round"/></pattern>
+    <pattern id="urb" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><path d="M0 7h14M7 0v14" stroke="var(--land-line)" stroke-width=".8" opacity=".25"/></pattern>
+    <filter id="sh" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#06223a" flood-opacity=".28"/></filter>
+    <clipPath id="landC"><path d="${land}"/></clipPath>
   </defs>`;
-  s+=`<rect x="0" y="0" width="1060" height="460" fill="url(#seaG)"/>`;
-  s+=`<path d="${land}" fill="var(--land)" stroke="var(--land-line)" stroke-width="2" stroke-linejoin="round"/>`;
+  s+=`<rect x="0" y="0" width="1060" height="460" fill="url(#seaG)"/><rect x="0" y="0" width="1060" height="460" fill="url(#wv)" opacity=".55"/>`;
+  // aguas poco profundas: franjas más claras que siguen la costa
+  [[170,.18],[105,.22],[52,.3]].forEach(([w,o])=>{s+=`<path d="${cd}" fill="none" stroke="var(--shallow)" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${o}"/>`});
+  s+=`<path d="${land}" fill="url(#landG)"/>`;
+  // zona urbana de La Paloma y La Pedrera, y la espuma en el borde del agua
+  s+=`<g clip-path="url(#landC)"><ellipse cx="300" cy="185" rx="260" ry="120" fill="url(#urb)"/><ellipse cx="840" cy="60" rx="140" ry="60" fill="url(#urb)"/></g>`;
+  s+=`<path d="${cd}" fill="none" stroke="var(--sand)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="${cd}" fill="none" stroke="var(--land-line)" stroke-width="1.4" opacity=".7" transform="translate(0 -4.5)"/>`;
+  s+=`<path d="${cd}" fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray="3 6" stroke-linecap="round" opacity=".85" transform="translate(0 5)"/>`;
   s+=`<text class="town" x="230" y="225">LA PALOMA</text><text class="town" x="800" y="70">LA PEDRERA</text>`;
-  s+=`<text class="sm" x="690" y="128">~10 km</text><text class="sm" x="455" y="228">Puerto</text>`;
+  s+=`<text class="sm" x="690" y="128">~10 km</text><text class="sm" x="455" y="228">Puerto</text><circle cx="446" cy="238" r="3" fill="var(--soft)"/>`;
   // faro
   s+=`<g transform="translate(392 318)"><path d="M-4 0 L-2.5 -18 L2.5 -18 L4 0Z" fill="#fff" stroke="var(--ink)" stroke-width="1.4"/><rect x="-3.5" y="-23" width="7" height="5" fill="#ffb703" stroke="var(--ink)" stroke-width="1.2"/><path d="M-3 -10h6" stroke="#ef5b4b" stroke-width="3"/></g><text class="sm" x="360" y="300">Faro</text>`;
-  // flechas de viento (hacia dónde sopla) y de olas (hacia dónde avanzan), sobre el mar
+  // flechas de viento (hacia dónde sopla) sobre el mar
   const labels=Object.entries(MAP).filter(([id])=>vis.has(id)).map(([,p])=>[p[2],p[3]]);
   const field=(dir,col,mk,len,dx,dy)=>{
     if(dir==null) return "";
     const t=rad(dir+180), ux=Math.sin(t), uy=-Math.cos(t); let o="";
     for(let x=90+dx;x<1060;x+=210) for(let y=70+dy;y<460;y+=120){
-      if(y<coastY(x)+28) continue;
-      if(labels.some(([lx,ly])=>x>lx-30&&x<lx+150&&Math.abs(y-ly)<34)) continue;
-      o+=`<line x1="${(x-ux*len).toFixed(1)}" y1="${(y-uy*len).toFixed(1)}" x2="${(x+ux*len).toFixed(1)}" y2="${(y+uy*len).toFixed(1)}" stroke="${col}" stroke-width="3.4" stroke-linecap="round" marker-end="url(#${mk})" opacity=".9"/>`;
+      if(y<coastY(x)+34) continue;
+      if(labels.some(([lx,ly])=>x>lx-40&&x<lx+170&&Math.abs(y-ly)<38)) continue;
+      o+=`<line x1="${(x-ux*len).toFixed(1)}" y1="${(y-uy*len).toFixed(1)}" x2="${(x+ux*len).toFixed(1)}" y2="${(y+uy*len).toFixed(1)}" stroke="${col}" stroke-width="3.4" stroke-linecap="round" marker-end="url(#${mk})" opacity=".85"/>`;
     }
     return o;
   };
   s+=field(hh.wd,"#f2a900","aW",15,0,0);
-  // playas: tramo de costa con el color del puntaje y una flecha hacia donde mira
+  // playas: tramo de arena con el color del puntaje, flecha hacia el mar y una chapita con puntaje y nombre
+  const pins=[];
   P.BEACHES.forEach(b0=>{
     const p=MAP[b0.id]; if(!p||!vis.has(b0.id)) return;
     const sc=byId[b0.id], b=sc.b, f=rad(b.face), nx=Math.sin(f), ny=-Math.cos(f), tx=Math.cos(f), ty=Math.sin(f);
-    const [x,y,lx,ly]=p, L=22, col=color(sc.total);
-    s+=`<line x1="${x}" y1="${y}" x2="${lx}" y2="${ly}" stroke="var(--soft)" stroke-width="1.2" stroke-dasharray="1 5" stroke-linecap="round" opacity=".7"/>`;
-    s+=`<line x1="${(x-tx*L).toFixed(1)}" y1="${(y-ty*L).toFixed(1)}" x2="${(x+tx*L).toFixed(1)}" y2="${(y+ty*L).toFixed(1)}" stroke="${col}" stroke-width="10" stroke-linecap="round"/>`;
+    const [x,y,lx,ly]=p, L=22, col=color(sc.total), sel=mapSel===b.id, nw=Math.round(b.name.length*7.6+16);
+    s+=`<line x1="${x}" y1="${y}" x2="${lx}" y2="${ly}" stroke="var(--soft)" stroke-width="1.3" opacity=".55"/><circle cx="${x}" cy="${y}" r="3" fill="var(--card)" stroke="var(--soft)" stroke-width="1.3"/>`;
+    s+=`<line x1="${(x-tx*L).toFixed(1)}" y1="${(y-ty*L).toFixed(1)}" x2="${(x+tx*L).toFixed(1)}" y2="${(y+ty*L).toFixed(1)}" stroke="#fff" stroke-width="14" stroke-linecap="round" opacity=".9"/><line x1="${(x-tx*L).toFixed(1)}" y1="${(y-ty*L).toFixed(1)}" x2="${(x+tx*L).toFixed(1)}" y2="${(y+ty*L).toFixed(1)}" stroke="${col}" stroke-width="9" stroke-linecap="round"/>`;
     s+=`<line x1="${x}" y1="${y}" x2="${(x+nx*20).toFixed(1)}" y2="${(y+ny*20).toFixed(1)}" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#aF)"/>`;
-    s+=`<g><circle cx="${lx}" cy="${ly}" r="16" fill="${col}" stroke="var(--card)" stroke-width="2.5"/><text x="${lx}" y="${ly+5}" text-anchor="middle" font-size="14" font-weight="800" style="fill:#fff">${sc.total}</text><text class="nm" x="${lx+21}" y="${ly+5}">${esc(b.name)}</text><title>${esc(b.name)}: ${sc.total}, mira hacia el ${dirName(b.face)}</title></g>`;
+    pins.push(`<g class="pin" data-id="${esc(b.id)}" tabindex="0" role="button" aria-label="${esc(b.name)}: puntaje ${sc.total}"><title>${esc(b.name)}: ${sc.total}, mira hacia el ${dirName(b.face)}</title>`+
+      `${b.id===topId?`<circle cx="${lx}" cy="${ly}" r="22" fill="none" stroke="${col}" stroke-width="2.5" opacity=".45"/>`:""}`+
+      `<rect x="${lx-4}" y="${ly-13}" width="${nw+20}" height="26" rx="13" fill="var(--card)" stroke="${sel?"var(--ink)":"var(--line)"}" stroke-width="${sel?2:1}" filter="url(#sh)"/>`+
+      `<text class="nm" x="${lx+19}" y="${ly+5}">${esc(b.name)}</text>`+
+      `<circle cx="${lx}" cy="${ly}" r="15" fill="${col}" stroke="var(--card)" stroke-width="3" filter="url(#sh)"/><text x="${lx}" y="${ly+5}" text-anchor="middle" font-size="14" font-weight="800" style="fill:#fff">${sc.total}</text></g>`);
   });
+  s+=pins.join("");
+  // brújula
+  s+=`<g transform="translate(${v[0]+34} ${v[1]+40})" opacity=".95"><circle r="19" fill="var(--card)" stroke="var(--line)" stroke-width="1.2" filter="url(#sh)"/><path d="M0 -14 L5 3 L0 0 L-5 3Z" fill="#ef5b4b"/><path d="M0 14 L5 -3 L0 0 L-5 -3Z" fill="var(--soft)" opacity=".6"/><text y="-21" text-anchor="middle" font-size="11" font-weight="800" style="fill:var(--ink)">N</text></g>`;
   svg.innerHTML=s;
+  renderMapInfo();
   const mw=$("mapwrap");
   if(mw.scrollWidth>mw.clientWidth+4&&!mw.dataset.centered){mw.dataset.centered="1";const fx=city==="La Pedrera"?0.5:city==="La Paloma"?0.52:0.37;mw.scrollLeft=Math.max(0,mw.scrollWidth*fx-mw.clientWidth/2)}
   $("mapTitle").textContent=city==="todas"?"Mapa de la costa":"Mapa de "+city;
@@ -767,6 +799,22 @@ function drawMap(hh,r){
     (w.wvd!=null?`<span><svg width="26" height="10" aria-hidden="true"><path d="M2 6q4-6 8 0t8 0 6 0" fill="none" stroke="#1aa6a6" stroke-width="2.4" stroke-linecap="round"/></svg>Olas del ${dirName(w.wvd)}, ${m1(w.wh)} m</span>`:"")+
     `<span><i style="background:#0e8f8f"></i>80+</span><span><i style="background:#2bb3a3"></i>60+</span><span><i style="background:#e9a100"></i>40+</span><span><i style="background:#ef5b4b"></i>menos</span>`;
 }
+
+function renderMapInfo(){
+  const box=$("mapInfo"); if(!lastMap) return;
+  const [hh,r]=lastMap, sc=r.find(x=>x.b.id===mapSel);
+  if(!sc){box.hidden=true;return}
+  const b=sc.b,w=P.weatherFor(b,hh),rk=r.indexOf(sc)+1;
+  const bits=[`Mira hacia el ${dirName(b.face)} (${b.face}°)`,`viento ${sc.kind||""} de ${Math.round(w.ws)} km/h`];
+  if(w.wh!=null) bits.push(`olas de ${m1(w.wh)} m mar adentro`);
+  const td=P.tideText?P.tideText(w):null;
+  if(td) bits.push(`marea ${td.dir}, baja a las ${td.lowText}`);
+  box.innerHTML=`<span class="mi-s" style="background:${color(sc.total)}">${sc.total}</span><div><b>${esc(b.name)}</b> <small>${esc(b.city)} · puesto ${rk} de ${r.length} · ${esc(P.label(sc.total))}</small><p>${esc(bits.join(", "))}.${b.lowTide?" Con marea baja: "+esc(b.lowTide)+".":""}</p></div><button type="button" class="mi-x" aria-label="Cerrar">×</button>`;
+  box.hidden=false;
+}
+const mapPick=e=>{if(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" ")return;const id=e.target.closest(".pin")?.dataset.id;if(!id)return;e.preventDefault();mapSel=mapSel===id?null:id;if(lastMap)drawMap(...lastMap)};
+$("map").addEventListener("click",mapPick);$("map").addEventListener("keydown",mapPick);
+$("mapInfo").addEventListener("click",e=>{if(e.target.closest(".mi-x")){mapSel=null;if(lastMap)drawMap(...lastMap)}});
 
 function renderCfg(){
   if($("cfgBody").dataset.done) return;

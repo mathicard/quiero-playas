@@ -1,6 +1,6 @@
 // Service worker mínimo: permite instalar la app y abrir la última versión descargada si no hay internet.
 // Siempre pide primero la versión más nueva a la red, así no queda una página vieja guardada.
-const CACHE = "quiero-playas-v3";
+const CACHE = "quiero-playas-v4";
 const SHELL = ["./", "index.html", "playas.js", "config.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {
