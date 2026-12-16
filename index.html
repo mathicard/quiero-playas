@@ -131,6 +131,8 @@ main{padding-block:22px 8px}
   <section class="card tip" id="tipCard" hidden>
     <div class="tiph"><span class="tipico" aria-hidden="true">💡</span><h2>Recomendación del día</h2><span class="tipbadge" id="tipBadge"></span></div>
     <p id="tipTxt"></p>
+    <p class="planb" id="tipB" hidden></p>
+    <button type="button" class="share tipshare" id="tipShare">Compartir como imagen</button>
   </section>
 
 <style>
@@ -149,6 +151,20 @@ main{padding-block:22px 8px}
 .map .pin:focus-visible rect{stroke:#ffb703;stroke-width:3}
 .mapinfo{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--soft-bg)}
 .mapinfo[hidden]{display:none}
+.dl{font-style:normal;font-weight:700;white-space:nowrap}
+.dl.up{color:light-dark(#0b7a5f,#4fd1a8)}.dl.dn{color:light-dark(#b3321f,#ff8c7a)}
+.scrub{display:flex;align-items:center;gap:12px;margin-top:12px}
+.scrub button{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;cursor:pointer}
+.scrub button:focus-visible,.scrub input:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+.scrub input{flex:1;min-width:0;-webkit-appearance:none;appearance:none;height:22px;background:transparent;margin:0}
+.scrub input::-webkit-slider-runnable-track{height:10px;border-radius:6px;background:var(--trk,var(--line))}
+.scrub input::-moz-range-track{height:10px;border-radius:6px;background:var(--trk,var(--line))}
+.scrub input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-8px;border-radius:50%;background:var(--ink);border:4px solid var(--card);box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.scrub input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ink);border:4px solid var(--card)}
+.scrub output{flex:none;min-width:54px;text-align:right;font:800 17px/1 var(--disp)}
+.planb{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--soft-bg);font-size:15px}
+.planb[hidden]{display:none}
+.tipshare{margin-top:12px}
 .mapinfo .mi-s{flex:none;color:#fff;font:800 18px/1 var(--disp);border-radius:12px;padding:9px 11px;min-width:46px;text-align:center}
 .mapinfo small{display:block;color:var(--soft);font-size:13px}
 .mapinfo p{margin-top:4px;font-size:15px}
@@ -164,6 +180,7 @@ main{padding-block:22px 8px}
       <div class="legend" id="legend"></div>
     </div>
     <div class="mapwrap" id="mapwrap"><svg class="map" id="map" role="img" aria-label="Mapa esquemático de la costa con cada playa, hacia dónde mira, su puntaje y la dirección del viento y de las olas"></svg></div>
+    <div class="scrub" id="scrub"><button type="button" id="scrubPlay" aria-label="Reproducir el día hora por hora">▶</button><input type="range" id="scrubR" min="0" max="0" step="1" value="0" aria-label="Hora del día"><output id="scrubOut" for="scrubR"></output></div>
     <div class="mapinfo" id="mapInfo" hidden></div>
     <p class="note maphint">Tocá una playa para ver el detalle. Deslizá el mapa hacia los costados para ver todas.</p>
     <p class="note" style="margin-top:8px">Esquema, no a escala. Cada playa se dibuja con su orientación hacia el mar; las flechas amarillas muestran hacia dónde sopla el viento. Las olas se indican en la leyenda.</p>
@@ -357,8 +374,8 @@ footer{background:transparent!important;color:var(--soft)!important;border-top:1
 .install[hidden],.install [hidden]{display:none!important}
 footer .linkbtn{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 </style>
-<script src="config.js?v=12"></script>
-<script src="playas.js?v=12"></script>
+<script src="config.js?v=13"></script>
+<script src="playas.js?v=13"></script>
 <script>
 {
 const P=globalThis.PLAYAS, CFG=globalThis.PLAYAS_CONFIG||{};
@@ -386,7 +403,7 @@ function save(){
 
 const slug=c=>c.toLowerCase().replace(/\s+/g,"-");
 let city=(()=>{const hsh=location.hash.slice(1);const f=P.CITIES.find(c=>slug(c)===hsh);if(f)return f;try{const v=localStorage.getItem(CITY_KEY);if(v==="todas"||P.CITIES.includes(v))return v}catch(e){}return "todas"})();
-const ACTS=P.ACTIVITIES, ACT_ICON={sol:"☀️",surf:"🏄",caminar:"🚶"};
+const ACTS=P.ACTIVITIES, ACT_ICON={sol:"☀️",surf:"🏄",caminar:"🚶",familia:"👨‍👩‍👧"};
 let act=(()=>{try{const q=new URLSearchParams(location.search).get("act");if(ACTS.some(a=>a.id===q))return q}catch(e){}try{const v=localStorage.getItem(ACT_KEY);if(ACTS.some(a=>a.id===v))return v}catch(e){}return "sol"})();
 const actInfo=()=>ACTS.find(a=>a.id===act);
 const visible=()=>city==="todas"?beaches:beaches.filter(b=>b.city===city);
@@ -417,7 +434,7 @@ async function toggleLike(id){
   loadLikes();
 }
 
-let H=[], days=[], selDay=null, selIdx=null, hasWaves=false, oficial=null;
+let PREV=[], H=[], days=[], selDay=null, selIdx=null, hasWaves=false, oficial=null;
 
 // Fuentes oficiales: las guarda cada 3 horas un proceso automático en data/oficial.json
 const LINKS=[
@@ -466,12 +483,13 @@ function dayLabel(d,i){
 }
 
 async function init(){
-  try{ H=await P.fetchForecast(); }
+  try{ H=await P.fetchForecast(7,1); }
   catch(e){
     $("msg").innerHTML='No se pudo cargar el pronóstico. <button type="button" id="retry" class="share">Reintentar</button>';
     $("retry").onclick=()=>{$("msg").textContent="Cargando pronóstico…";init()};
     return;
   }
+  {const t0=P.nowLocal().slice(0,10);PREV=H.filter(h=>h.day<t0);H=H.filter(h=>h.day>=t0)}
   hasWaves=H.some(h=>h.wh!=null);
   days=[...new Set(H.map(h=>h.day))];
   const now=P.nowLocal(), cur=now.slice(0,13);
@@ -583,7 +601,7 @@ function tipFacts(){
   const ws=hs.map(x=>P.weatherFor(wb,x)), f=ws[0], l=ws[ws.length-1];
   const sc=Math.round(w.reduce((t,e)=>t+P.scoreBeach(wb,e.x,act).total,0)/w.length);
   const avg=k=>ws.reduce((t,o)=>t+o[k],0)/ws.length;
-  return {di,wb,from:w[0].x.hour,to:w[w.length-1].x.hour+1,sc,day:avgs[0],
+  return {top3:avgs.slice(0,3),di,wb,from:w[0].x.hour,to:w[w.length-1].x.hour+1,sc,day:avgs[0],
     tmin:Math.round(Math.min(...ws.map(o=>o.t))),tmax:Math.round(Math.max(...ws.map(o=>o.t))),
     wmin:Math.round(Math.min(...ws.map(o=>o.ws))),wmax:Math.round(Math.max(...ws.map(o=>o.ws))),wd:P.dirName(avg("wd")),
     cc:Math.round(avg("cc")),pp:Math.max(...ws.map(o=>o.pp)),uv:Math.max(...ws.map(o=>o.uv||0)),
@@ -611,6 +629,7 @@ function renderTip(){
   const ia=resumen&&resumen.texto&&resumen.fecha===days[0]&&selDay===days[0]&&act==="sol"&&city==="todas";
   $("tipTxt").textContent=ia?resumen.texto:tipText(f);
   $("tipBadge").textContent=ia?"Escrito con IA":"Resumen automático";
+  const pb=planB();$("tipB").hidden=!pb;$("tipB").textContent=pb?"🔄 "+pb:"";
   c.hidden=false;
 }
 
@@ -701,7 +720,7 @@ function render(){
   $("rank").innerHTML=r.map(s=>{
     const w=P.weatherFor(s.b,hh), td=P.tideText(w);
     const extra=s.b.lowTide&&td?.isLow?" · "+esc(s.b.lowTide):"";
-    return `<div class="item"><div class="v" style="background:${color(s.total)}">${s.total}</div><div class="n"><b>${esc(s.b.name)}</b><a href="${esc(maps(s.b))}" target="_blank" rel="noopener">Cómo llegar</a><small>${esc(s.b.city)} · ${esc(s.detail)}${extra}</small>${repLine(s.b.id)}</div>${likeBtn(s.b)||"<span></span>"}<div class="bar"><i style="width:${s.total}%;background:${color(s.total)}"></i></div></div>`;
+    return `<div class="item"><div class="v" style="background:${color(s.total)}">${s.total}</div><div class="n"><b>${esc(s.b.name)}</b><a href="${esc(maps(s.b))}" target="_blank" rel="noopener">Cómo llegar</a><small>${esc(s.b.city)} · ${esc(s.detail)}${extra}${deltaTxt(deltaOf(s.b,hh))?" · "+deltaTxt(deltaOf(s.b,hh)):""}</small>${repLine(s.b.id)}</div>${likeBtn(s.b)||"<span></span>"}<div class="bar"><i style="width:${s.total}%;background:${color(s.total)}"></i></div></div>`;
   }).join("");
 
   const dayIdx=H.map((x,i)=>i).filter(i=>H[i].day===selDay);
@@ -712,6 +731,7 @@ function render(){
 
   renderWeek();
   renderTip();
+  renderScrub(idxs);
   renderRep(top.b);
   drawMap(hh,r);
   renderCfg();
@@ -800,6 +820,9 @@ function drawMap(hh,r){
     `<span><i style="background:#0e8f8f"></i>80+</span><span><i style="background:#2bb3a3"></i>60+</span><span><i style="background:#e9a100"></i>40+</span><span><i style="background:#ef5b4b"></i>menos</span>`;
 }
 
+// Comparación con ayer: mismo horario, mismo tipo de actividad
+const deltaOf=(b,hh)=>{if(hh.day!==days[0])return null;const p=PREV.find(x=>x.hour===hh.hour);if(!p)return null;return P.scoreBeach(b,hh,act).total-P.scoreBeach(b,p,act).total};
+const deltaTxt=d=>d==null||d===0?"":`<em class="dl ${d>0?"up":"dn"}">${d>0?"▲ +"+d:"▼ "+d} vs ayer</em>`;
 function renderMapInfo(){
   const box=$("mapInfo"); if(!lastMap) return;
   const [hh,r]=lastMap, sc=r.find(x=>x.b.id===mapSel);
@@ -809,12 +832,89 @@ function renderMapInfo(){
   if(w.wh!=null) bits.push(`olas de ${m1(w.wh)} m mar adentro`);
   const td=P.tideText?P.tideText(w):null;
   if(td) bits.push(`marea ${td.dir}, baja a las ${td.lowText}`);
+  const dl=deltaOf(b,hh);if(dl) bits.push(`${dl>0?"mejor":"peor"} que ayer a esta hora (${dl>0?"+":""}${dl})`);
   box.innerHTML=`<span class="mi-s" style="background:${color(sc.total)}">${sc.total}</span><div><b>${esc(b.name)}</b> <small>${esc(b.city)} · puesto ${rk} de ${r.length} · ${esc(P.label(sc.total))}</small><p>${esc(bits.join(", "))}.${b.lowTide?" Con marea baja: "+esc(b.lowTide)+".":""}</p></div><button type="button" class="mi-x" aria-label="Cerrar">×</button>`;
   box.hidden=false;
 }
 const mapPick=e=>{if(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" ")return;const id=e.target.closest(".pin")?.dataset.id;if(!id)return;e.preventDefault();mapSel=mapSel===id?null:id;if(lastMap)drawMap(...lastMap)};
 $("map").addEventListener("click",mapPick);$("map").addEventListener("keydown",mapPick);
 $("mapInfo").addEventListener("click",e=>{if(e.target.closest(".mi-x")){mapSel=null;if(lastMap)drawMap(...lastMap)}});
+
+// Plan B: si a la tarde otra playa le gana por bastante a la de la mañana, se avisa
+function vmean(hs,w){let x=0,y=0;hs.forEach(o=>{const q=P.weatherFor(w,o);x+=Math.sin(q.wd*Math.PI/180);y+=Math.cos(q.wd*Math.PI/180)});return (Math.atan2(x,y)*180/Math.PI+360)%360}
+function planB(){
+  const di=days.indexOf(selDay), now=P.nowLocal().slice(0,13), vis=visible();
+  const seg=(a,b)=>H.filter(x=>x.day===selDay&&x.hour>=a&&x.hour<=b&&!(di===0&&x.time.slice(0,13)<now));
+  const M=seg(10,13), T=seg(15,18); if(!M.length||!T.length) return "";
+  const avg=(b,hs)=>hs.reduce((t,x)=>t+P.scoreBeach(b,x,act).total,0)/hs.length;
+  const rk=hs=>vis.map(b=>({b,a:Math.round(avg(b,hs))})).sort((x,y)=>y.a-x.a)[0];
+  const m=rk(M), t=rk(T); if(m.b.id===t.b.id) return "";
+  const mT=Math.round(avg(m.b,T)); if(t.a-mT<6) return "";
+  const rot=P.angDiff(vmean(M,m.b),vmean(T,t.b))>=45;
+  return `Plan B: después de las 15 h conviene ${t.b.name} (${t.a}) en vez de ${m.b.name} (${mT}).`+(rot?` El viento rota al ${dirName(vmean(T,t.b))}.`:"");
+}
+
+// Barra de horas del mapa: mueve la hora de todo el panel y se puede reproducir
+let scrubIdxs=[], scrubT=null;
+function stopScrub(){clearInterval(scrubT);scrubT=null;$("scrubPlay").textContent="▶";$("scrubPlay").setAttribute("aria-label","Reproducir el día hora por hora")}
+function renderScrub(idxs){
+  scrubIdxs=idxs; const r=$("scrubR");
+  r.max=Math.max(0,idxs.length-1); r.value=Math.max(0,idxs.indexOf(selIdx));
+  const cs=idxs.map(i=>color(rankAt(H[i])[0].total));
+  r.style.setProperty("--trk",`linear-gradient(90deg,${cs.map((c,i)=>`${c} ${(i/cs.length*100).toFixed(1)}% ${((i+1)/cs.length*100).toFixed(1)}%`).join(",")})`);
+  r.setAttribute("aria-valuetext",H[selIdx].hour+" horas"); $("scrubOut").textContent=H[selIdx].hour+" h";
+  $("scrub").hidden=idxs.length<2;
+}
+$("scrubR").addEventListener("input",e=>{stopScrub();const i=scrubIdxs[+e.target.value];if(i!=null){selIdx=i;render()}});
+$("scrubPlay").addEventListener("click",()=>{
+  if(scrubT){stopScrub();return}
+  $("scrubPlay").textContent="❚❚";$("scrubPlay").setAttribute("aria-label","Pausar");
+  scrubT=setInterval(()=>{const k=scrubIdxs.indexOf(selIdx);selIdx=scrubIdxs[(k+1)%scrubIdxs.length];render()},1100);
+});
+
+// Compartir la recomendación como imagen (tarjeta para WhatsApp e Instagram)
+async function shareImage(){
+  const f=tipFacts(), btn=$("tipShare"); if(!f) return;
+  btn.disabled=true; btn.textContent="Preparando…";
+  try{
+    await document.fonts.ready;
+    const W=1080,HH=1350,c=document.createElement("canvas"); c.width=W; c.height=HH; const g=c.getContext("2d");
+    const FD='"Plus Jakarta Sans",system-ui,sans-serif', FB='Inter,system-ui,sans-serif';
+    const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
+    const fit=(t,w,px,wt)=>{let s=px;g.font=`${wt} ${s}px ${FD}`;while(g.measureText(t).width>w&&s>34){s-=2;g.font=`${wt} ${s}px ${FD}`}return s};
+    const bg=g.createLinearGradient(0,0,0,HH);bg.addColorStop(0,"#0a3d62");bg.addColorStop(1,"#12a3a3");g.fillStyle=bg;g.fillRect(0,0,W,HH);
+    g.strokeStyle="rgba(255,255,255,.12)";g.lineWidth=3;
+    for(let k=0;k<7;k++){g.beginPath();const y=1000+k*55;g.moveTo(0,y);for(let x=0;x<=W;x+=20)g.lineTo(x,y+Math.sin(x/55+k)*9);g.stroke()}
+    g.fillStyle="#ffc933";g.beginPath();g.arc(930,150,64,0,7);g.fill();g.fillStyle="rgba(255,201,51,.25)";g.beginPath();g.arc(930,150,96,0,7);g.fill();
+    g.fillStyle="#fff";g.font=`800 56px ${FD}`;g.fillText("Dónde Ir Playas",70,130);
+    g.globalAlpha=.85;g.font=`500 30px ${FB}`;g.fillText("La Paloma y La Pedrera",70,178);g.globalAlpha=1;
+    g.fillStyle="#fff";rr(60,250,960,590,40);g.fill();
+    const nm=f.di===0?"Hoy":dayLabel(selDay,f.di), col=color(f.sc);
+    g.fillStyle="#5b6876";g.font=`600 32px ${FB}`;g.fillText(`${nm} · ${actInfo().short}`,110,325);
+    g.fillStyle="#0b2236";fit(f.wb.name,860,92,800);g.fillText(f.wb.name,110,430);
+    g.fillStyle=col;g.beginPath();g.arc(200,585,84,0,7);g.fill();
+    g.fillStyle="#fff";g.textAlign="center";g.font=`800 76px ${FD}`;g.fillText(String(f.sc),200,613);g.textAlign="left";
+    g.fillStyle=col;g.font=`800 52px ${FD}`;g.fillText(P.label(f.sc),320,572);
+    g.fillStyle="#0b2236";g.font=`600 36px ${FB}`;g.fillText(`Mejor horario: ${f.from} a ${f.to} h`,320,628);
+    g.fillStyle="#5b6876";g.font=`500 34px ${FB}`;
+    g.fillText(`${f.tmin}° a ${f.tmax}°  ·  viento ${f.wd} ${f.wmin===f.wmax?f.wmax:f.wmin+"-"+f.wmax} km/h`,110,745);
+    g.fillText(`${f.cc}% de nubes${f.pp>=40?"  ·  lluvia hasta "+f.pp+"%":""}${f.ola!=null?"  ·  olas "+f.ola.toFixed(1).replace(".",",")+" m":""}`,110,795);
+    g.fillStyle="#fff";g.font=`800 40px ${FD}`;g.fillText("Las mejores del día",70,925);
+    f.top3.forEach((t,i)=>{const y=955+i*108;g.fillStyle="rgba(255,255,255,.16)";rr(60,y,960,90,28);g.fill();
+      g.fillStyle=color(t.a);g.beginPath();g.arc(120,y+45,32,0,7);g.fill();
+      g.fillStyle="#fff";g.textAlign="center";g.font=`800 30px ${FD}`;g.fillText(String(t.a),120,y+56);g.textAlign="left";
+      g.font=`700 38px ${FD}`;g.fillText(t.b.name,180,y+57);g.globalAlpha=.8;g.font=`500 28px ${FB}`;g.textAlign="right";g.fillText(t.b.city,990,y+56);g.textAlign="left";g.globalAlpha=1});
+    g.fillStyle="#fff";g.globalAlpha=.9;g.font=`600 30px ${FB}`;g.textAlign="center";g.fillText(location.host+location.pathname.replace(/index\.html$/,""),W/2,1318);g.textAlign="left";g.globalAlpha=1;
+    const blob=await new Promise(r=>c.toBlob(r,"image/png")), file=new File([blob],"donde-ir-playas.png",{type:"image/png"});
+    const url=location.origin+location.pathname;
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file],title:"Dónde Ir Playas",text:`${f.wb.name}, ${f.sc} puntos. Más detalles de playas: ${url}`})}catch(e){if(e.name!=="AbortError")throw e}
+    }else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="donde-ir-playas.png";document.body.appendChild(a);a.click();a.remove()}
+    btn.textContent="Listo";
+  }catch(e){btn.textContent="No se pudo crear la imagen"}
+  setTimeout(()=>{btn.disabled=false;btn.textContent="Compartir como imagen"},2500);
+}
+$("tipShare").addEventListener("click",shareImage);
 
 function renderCfg(){
   if($("cfgBody").dataset.done) return;

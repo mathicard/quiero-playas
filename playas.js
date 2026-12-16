@@ -48,7 +48,8 @@
   const ACTIVITIES = [
     { id: "sol", name: "Sol y baño", short: "tomar sol y bañarse" },
     { id: "surf", name: "Surf", short: "surfear" },
-    { id: "caminar", name: "Caminar", short: "caminar" }
+    { id: "caminar", name: "Caminar", short: "caminar" },
+    { id: "familia", name: "Familia", short: "ir con niños" }
   ];
   // Interpolación lineal por tramos: pts = [[x, puntaje], ...] con x creciente
   const curve = (pts, x) => {
@@ -68,6 +69,11 @@
   const WALK_TIDE = [[0, 100], [2, 85], [4, 50], [6, 20]];
   const WALK_WAVE = [[0.5, 100], [1.2, 60], [2.0, 20]];
   const WALK_UV = [[0, 100], [7, 100], [10, 70], [12, 40]];
+
+  // Familia (con niños): poca ola en la orilla, poco viento y agua templada
+  const FAM_H = [[0, 100], [0.3, 100], [0.6, 70], [1.0, 25], [1.5, 0]];
+  const FAM_W = [[0, 100], [8, 100], [15, 60], [25, 15], [32, 0]];
+  const FAM_T = [[16, 0], [20, 60], [23, 100], [30, 100], [34, 50]];
 
   const windKind = theta => theta > 120 ? "de tierra" : theta >= 60 ? "de costado" : "de frente";
   const hoursToLow = h => (h.tideLows && h.tideLows.length) ? Math.min(...h.tideLows.map(l => Math.abs(h.hour - l))) : null;
@@ -103,6 +109,15 @@
       const rain = 1 - 0.8 * clamp((h.pp - 15) / 70, 0, 1);
       const total = Math.round((0.30 * wS + 0.25 * tS + 0.20 * tideS + 0.10 * waveS + 0.10 * uvS + 0.05 * cS) * rain);
       return { b, total, kind, effH, act, detail: "viento " + kind + (lo != null && lo <= 2 ? " · marea baja" : "") + (effH != null ? " · olas ~" + m1(effH) + " m" : "") };
+    }
+
+    if (act === "familia") {
+      const effW = wind * (0.3 + 0.7 * expo * b.shelter);
+      const effH = reach == null ? null : h.wh * (0.2 + 0.8 * reach) * b.shelter;
+      const hS = effH == null ? 70 : curve(FAM_H, effH), wS = curve(FAM_W, effW), tS = curve(FAM_T, h.t);
+      const rain = 1 - 0.7 * clamp((h.pp - 20) / 60, 0, 1);
+      const total = Math.round((0.4 * hS + 0.4 * wS + 0.2 * tS) * rain);
+      return { b, total, kind, effH, act, detail: "viento " + kind + (effH != null ? " · olas ~" + m1(effH) + " m" : "") };
     }
 
     const effW = wind * (0.3 + 0.7 * expo * b.shelter);
@@ -142,6 +157,12 @@
       if (td) t += " Marea " + td.dir + ", baja a las " + td.lowText + (hoursToLow(h) <= 2 ? ": hay más arena firme." : ".");
       return t;
     }
+    if (s.act === "familia") {
+      let t = s.effH == null ? "Sin datos de olas." : "Olas de ~" + m1(s.effH) + " m en la orilla" + (s.effH <= 0.4 ? ": agua tranquila para los chicos." : s.effH <= 0.8 ? ": con olitas, conviene estar cerca de los chicos." : ": hay oleaje, no es lo ideal con chicos.");
+      t += " Viento " + s.kind + " de " + wind + " km/h" + (wind <= 12 ? ": casi no molesta." : ": levanta arena y enfría.");
+      if (h.uv >= 8) t += " UV " + Math.round(h.uv) + ": sombrilla y protector.";
+      return t;
+    }
     return "";
   }
 
@@ -149,8 +170,8 @@
 
   // Devuelve las horas de 8 a 20 de hoy y los dos días siguientes, con viento, tiempo y olas.
   // Los campos de primer nivel son de La Paloma; h.pts tiene los datos de cada punto.
-  async function fetchPoint(pt, nDays) {
-    const tz = "&timezone=" + encodeURIComponent(TZ) + "&forecast_days=" + nDays;
+  async function fetchPoint(pt, nDays, past = 0) {
+    const tz = "&timezone=" + encodeURIComponent(TZ) + "&forecast_days=" + nDays + (past ? "&past_days=" + past : "");
     const wUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + pt.lat + "&longitude=" + pt.lon +
       "&hourly=temperature_2m,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation_probability,uv_index&daily=sunset&wind_speed_unit=kmh" + tz;
     const mUrl = "https://marine-api.open-meteo.com/v1/marine?latitude=" + pt.mlat + "&longitude=" + pt.mlon + "&hourly=wave_height,wave_direction,wave_period,sea_surface_temperature,sea_level_height_msl" + tz;
@@ -190,9 +211,9 @@
     return { times: x.time, byTime: out };
   }
 
-  async function fetchForecast(nDays = 7) {
+  async function fetchForecast(nDays = 7, past = 0) {
     const names = Object.keys(POINTS);
-    const res = await Promise.allSettled(names.map(n => fetchPoint(POINTS[n], nDays)));
+    const res = await Promise.allSettled(names.map(n => fetchPoint(POINTS[n], nDays, past)));
     if (res[0].status !== "fulfilled") throw res[0].reason;   // sin La Paloma no hay página
     const base = res[0].value;
     return base.times.map(t => {
