@@ -18,6 +18,7 @@
     { id: "la-aguada", name: "La Aguada", face: 150, shelter: 1, zone: "Este" },
     { id: "bahia-grande", name: "Bahía Grande", face: 110, shelter: 0.7, zone: "Bahía" },
     { id: "bahia-chica", name: "Bahía Chica", face: 100, shelter: 0.6, zone: "Bahía", lowTide: "con marea baja se llega caminando a la isla La Tuna; preguntá a los guardavidas" },
+    { id: "la-batidora", name: "La Batidora", face: 115, shelter: 0.8, zone: "Faro" },
     { id: "playa-del-faro", name: "Playa del Faro", face: 165, shelter: 0.6, zone: "Faro", lowTide: "con marea baja quedan piscinas entre las rocas" },
     { id: "la-balconada", name: "La Balconada", face: 205, shelter: 0.9, zone: "Faro" },
     { id: "el-cabito", name: "El Cabito", face: 210, shelter: 0.8, zone: "Oeste", lowTide: "con marea baja quedan piscinas entre las rocas" },
