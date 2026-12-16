@@ -186,7 +186,8 @@ main{padding-block:22px 8px}
 .fuentes{margin-top:18px}
 .ofi{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
 .ofi>div{background:var(--soft-bg);border-radius:14px;padding:12px 14px;font-size:15px}
-.ofi h3{font-size:16px;margin-bottom:6px}
+.ofi h3{font-size:16px;margin-bottom:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ofi h3 svg{flex:none}
 .ofi p{margin:4px 0}
 .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin-top:14px}
 .links a{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;text-decoration:none;min-height:44px}
@@ -314,7 +315,7 @@ footer{background:transparent!important;color:var(--soft)!important;border-top:1
 .week .wb small{display:block;font-size:12px;color:var(--soft)}
 .week .wv{font:800 16px/1 var(--disp);color:#fff;border-radius:11px;padding:7px 10px;min-width:44px;text-align:center}
 .week .wt{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--soft);white-space:nowrap}
-.week .wt svg{color:var(--sea-acc)}
+.week .wt svg{flex:none}
 .week .best{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#0e8f8f}
 .week .far{opacity:.8}
 @media(max-width:620px){.week button{grid-template-columns:minmax(64px,.7fr) minmax(0,1.3fr) 52px;row-gap:2px}.week .wt{grid-column:1/-1}}
@@ -337,8 +338,8 @@ footer{background:transparent!important;color:var(--soft)!important;border-top:1
 .install[hidden],.install [hidden]{display:none!important}
 footer .linkbtn{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 </style>
-<script src="config.js?v=9"></script>
-<script src="playas.js?v=9"></script>
+<script src="config.js?v=10"></script>
+<script src="playas.js?v=10"></script>
 <script>
 {
 const P=globalThis.PLAYAS, CFG=globalThis.PLAYAS_CONFIG||{};
@@ -424,7 +425,7 @@ function renderOficial(){
   const numDe=d=>+((d.grupo||"").match(/\d+/)||[NaN])[0];
   const pr=(o.inumet?.pronostico||[]).filter(d=>!(numDe(d)<hoyN&&hoyN-numDe(d)<15)).slice(0,2);
   const nomDia=d=>numDe(d)===hoyN?"Hoy":numDe(d)===hoyN+1?"Mañana":"";
-  $("inumet").innerHTML=pr.length?pr.map(d=>`<div><h3>INUMET · ${nomDia(d)?nomDia(d)+" ("+esc(d.grupo)+")":esc(d.grupo)}</h3>${d.min!=null||d.max!=null?`<p><b>${d.min!=null?"Mín "+esc(d.min)+"°":""}${d.min!=null&&d.max!=null?" · ":""}${d.max!=null?"Máx "+esc(d.max)+"°":""}</b></p>`:""}${d.partes.map(x=>`<p><b>${esc(x.momento)}:</b> ${esc([x.cielo,x.evolucion,x.extra].filter(Boolean).join(". "))}.${x.viento?" Viento: "+esc(x.viento)+".":""}</p>`).join("")}</div>`).join(""):"";
+  $("inumet").innerHTML=pr.length?pr.map(d=>`<div><h3>${wxIco(50,0,26,(d.partes[0]?.cielo||"")+" "+(d.partes[0]?.evolucion||"")+" "+(d.partes[0]?.extra||""))} INUMET · ${nomDia(d)?nomDia(d)+" ("+esc(d.grupo)+")":esc(d.grupo)}</h3>${d.min!=null||d.max!=null?`<p><b>${d.min!=null?"Mín "+esc(d.min)+"°":""}${d.min!=null&&d.max!=null?" · ":""}${d.max!=null?"Máx "+esc(d.max)+"°":""}</b></p>`:""}${d.partes.map(x=>`<p><b>${esc(x.momento)}:</b> ${esc([x.cielo,x.evolucion,x.extra].filter(Boolean).join(". "))}.${x.viento?" Viento: "+esc(x.viento)+".":""}</p>`).join("")}</div>`).join(""):"";
   $("ofiNote").textContent=pr.length?"Pronóstico de INUMET para la zona Este del país"+(o.actualizado?", consultado el "+new Date(o.actualizado).toLocaleString("es-UY",{timeZone:"America/Montevideo",day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"}):"")+", y links a los reportes oficiales del estado de las playas.":"Links a los reportes oficiales del estado de las playas.";
   $("links").innerHTML=LINKS.map(([u,t,d])=>`<a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join("");
 }
@@ -561,7 +562,7 @@ function renderWeek(){
   const top=rows.reduce((a,b)=>b.a>a.a?b:a);
   $("weekTitle").textContent="Los próximos "+rows.length+" días";
   $("weekNote").textContent=`Mejor día para ${actInfo().short}: ${dayLabel(top.d,top.di)} en ${top.b.name} (${top.a}). Promedio de 10 a 18 h. Más allá de 3 días el pronóstico es menos preciso.`;
-  $("week").innerHTML=rows.map(r=>`<button type="button" data-d="${esc(r.d)}" aria-pressed="${r.d===selDay}" class="${r.di>=4?"far":""}" aria-label="${esc(dayLabel(r.d,r.di))}: ${esc(r.b.name)}, puntaje ${r.a}, máxima ${r.tmax} grados, lluvia hasta ${r.pp} por ciento"><span class="wd">${esc(dayShort(r.d,r.di))}${r===top?'<small class="best">Mejor día</small>':`<small>${esc(dateTxt(r.d))}</small>`}</span><span class="wb"><b>${esc(r.b.name)}</b><small>${esc(r.b.city)}</small></span><span class="wv" style="background:${color(r.a)}">${r.a}</span><span class="wt">${skyIco(r.cc,18)}${r.tmin}° a ${r.tmax}°${r.pp>=30?" · lluvia "+r.pp+"%":""}</span></button>`).join("");
+  $("week").innerHTML=rows.map(r=>`<button type="button" data-d="${esc(r.d)}" aria-pressed="${r.d===selDay}" class="${r.di>=4?"far":""}" aria-label="${esc(dayLabel(r.d,r.di))}: ${esc(r.b.name)}, puntaje ${r.a}, máxima ${r.tmax} grados, lluvia hasta ${r.pp} por ciento"><span class="wd">${esc(dayShort(r.d,r.di))}${r===top?'<small class="best">Mejor día</small>':`<small>${esc(dateTxt(r.d))}</small>`}</span><span class="wb"><b>${esc(r.b.name)}</b><small>${esc(r.b.city)}</small></span><span class="wv" style="background:${color(r.a)}">${r.a}</span><span class="wt">${wxIco(r.cc,r.pp,26)}${r.tmin}° a ${r.tmax}°${r.pp>=30?" · lluvia "+r.pp+"%":""}</span></button>`).join("");
 }
 
 // Temperatura y nubosidad hora por hora del día elegido (en el punto de la playa destacada)
@@ -572,6 +573,30 @@ const SKY={
 };
 const sky=cc=>cc<25?"sun":cc<60?"part":"cloud";
 const skyIco=(cc,z=24)=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SKY[sky(cc)]}</svg>`;
+// Dibujitos del tiempo, a color: sol, parcial, nublado, lluvia y tormenta
+const WX={
+  sun:'<g stroke="#f5a300" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></g><circle cx="12" cy="12" r="4.8" fill="#ffc933"/>',
+  sunBack:'<g stroke="#f5a300" stroke-width="1.8" stroke-linecap="round"><path d="M8 1.8v1.8M1.8 8h1.8M3.6 3.6l1.2 1.2M12.4 3.6l-1.2 1.2"/></g><circle cx="8" cy="8" r="3.6" fill="#ffc933"/>',
+  cloud:'<path d="M7 20h10.5a4.2 4.2 0 0 0 .4-8.4 6 6 0 0 0-11.4 1.5A3.5 3.5 0 0 0 7 20z" fill="#c9d6e4" stroke="#8ea3b8" stroke-width="1.2" stroke-linejoin="round"/>',
+  cloudLow:'<path d="M7 19h10.5a4.2 4.2 0 0 0 .4-8.4 6 6 0 0 0-11.4 1.5A3.5 3.5 0 0 0 7 19z" fill="#aab9ca" stroke="#7d92a8" stroke-width="1.2" stroke-linejoin="round"/>',
+  rain:'<g stroke="#2f8fe8" stroke-width="2" stroke-linecap="round"><path d="M8 20.5l-.8 2M12.5 20.5l-.8 2M17 20.5l-.8 2"/></g>',
+  bolt:'<path d="M12.8 15.5 10 20h2.5l-.8 3 3.6-4.8h-2.4z" fill="#ffc933" stroke="#e59a00" stroke-width=".8" stroke-linejoin="round"/>'
+};
+const wxKind=(cc,pp=0,txt="")=>{
+  const t=txt.toLowerCase();
+  if(/tormenta/.test(t)) return "storm";
+  if(/lluvi|precipit|chubasc|llovizn/.test(t)||pp>=60) return "rain";
+  if(/nubos|cubierto|niebl|neblin|nublad/.test(t)) return /algo|parcial|variable/.test(t)?"part":"cloud";
+  if(/claro|despejad|sol/.test(t)) return "sun";
+  return cc<25?"sun":cc<60?"part":"cloud";
+};
+const wxIco=(cc,pp=0,z=26,txt="")=>{
+  const k=wxKind(cc,pp,txt);
+  const lift=p=>`<g transform="translate(0 -3.5)">${p}</g>`;
+  const body={sun:WX.sun,part:WX.sunBack+`<g transform="translate(3 2) scale(.82)">${WX.cloud}</g>`,cloud:WX.cloud,rain:lift(WX.cloudLow)+WX.rain,storm:lift(WX.cloudLow)+WX.bolt}[k];
+  const lab={sun:"Despejado",part:"Algo nublado",cloud:"Nublado",rain:"Lluvia",storm:"Tormenta"}[k];
+  return `<svg width="${z}" height="${z}" viewBox="0 0 24 24" role="img" aria-label="${lab}">${body}</svg>`;
+};
 
 function render(){
   $("acts").innerHTML=ACTS.map(a=>`<button type="button" data-a="${esc(a.id)}" aria-pressed="${a.id===act}"><span aria-hidden="true">${ACT_ICON[a.id]}</span>${esc(a.name)}</button>`).join("");
@@ -580,7 +605,7 @@ function render(){
   const now=P.nowLocal().slice(0,13);
   const idxs=H.map((h,i)=>i).filter(i=>H[i].day===selDay&&!(H[i].day===days[0]&&H[i].time.slice(0,13)<now));
   if(!idxs.includes(selIdx)) selIdx=idxs[0];
-  $("hours").innerHTML=idxs.map(i=>{const best=rankAt(H[i])[0], w=P.weatherFor(best.b,H[i]);return `<button type="button" data-i="${i}" aria-pressed="${i===selIdx}" style="--c:${color(best.total)}" aria-label="${H[i].hour} horas, puntaje ${best.total}, ${Math.round(w.t)} grados, ${Math.round(w.cc)} por ciento de nubes"><b>${H[i].hour} h</b><span>${best.total}</span><small>${Math.round(w.t)}° ${skyIco(w.cc,12)}${Math.round(w.cc)}%</small></button>`}).join("");
+  $("hours").innerHTML=idxs.map(i=>{const best=rankAt(H[i])[0], w=P.weatherFor(best.b,H[i]);return `<button type="button" data-i="${i}" aria-pressed="${i===selIdx}" style="--c:${color(best.total)}" aria-label="${H[i].hour} horas, puntaje ${best.total}, ${Math.round(w.t)} grados, ${Math.round(w.cc)} por ciento de nubes"><b>${H[i].hour} h</b><span>${best.total}</span><small>${Math.round(w.t)}° ${wxIco(w.cc,w.pp,14)}${Math.round(w.cc)}%</small></button>`}).join("");
 
   const hh=H[selIdx], r=rankAt(hh), top=r[0], h=P.weatherFor(top.b,hh), tide=P.tideText(h);
   $("when").textContent=dayLabel(hh.day,days.indexOf(hh.day))+" a las "+hh.hour+":00 · la mejor opción para "+actInfo().short+(city==="todas"?"":" en "+city);
