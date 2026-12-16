@@ -128,6 +128,10 @@ main{padding-block:22px 8px}
     </div>
     <div class="stats" id="stats"></div>
   </section>
+  <section class="card tip" id="tipCard" hidden>
+    <div class="tiph"><span class="tipico" aria-hidden="true">💡</span><h2>Recomendación del día</h2><span class="tipbadge" id="tipBadge"></span></div>
+    <p id="tipTxt"></p>
+  </section>
 
 <style>
 .mapsec{margin-top:18px;padding:18px 18px 14px}
@@ -160,6 +164,12 @@ main{padding-block:22px 8px}
 .two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
 .panel{padding:18px}
+.tip{margin-top:18px;padding:16px 18px}
+.tiph{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tiph h2{font-size:clamp(18px,3vw,22px)}
+.tipbadge{margin-inline-start:auto;font-size:12px;font-weight:700;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.tip p{margin-top:8px;font-size:16px;line-height:1.55}
+
 .panel h2{font-size:clamp(20px,3.4vw,26px);margin-bottom:4px}
 .list{display:grid;margin-top:12px}
 .item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 2px;border-top:1px solid var(--line)}
@@ -338,8 +348,8 @@ footer{background:transparent!important;color:var(--soft)!important;border-top:1
 .install[hidden],.install [hidden]{display:none!important}
 footer .linkbtn{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 </style>
-<script src="config.js?v=10"></script>
-<script src="playas.js?v=10"></script>
+<script src="config.js?v=11"></script>
+<script src="playas.js?v=11"></script>
 <script>
 {
 const P=globalThis.PLAYAS, CFG=globalThis.PLAYAS_CONFIG||{};
@@ -413,6 +423,7 @@ const LINKS=[
 ];
 async function loadOficial(){
   try{const r=await fetch("data/oficial.json?t="+Date.now(),{cache:"no-store"});if(r.ok){oficial=await r.json();renderOficial()}}catch(e){}
+  try{const r=await fetch("data/resumen.json?t="+Date.now(),{cache:"no-store"});if(r.ok){resumen=await r.json();renderTip()}}catch(e){}
 }
 function renderOficial(){
   const o=oficial||{}, adv=o.inumet?.advertencias||[], cia=o.cianobacterias||[];
@@ -548,6 +559,52 @@ async function sendRep(k){
 }
 
 // Resumen de la semana: mejor playa de cada día según la actividad elegida (promedio de 10 a 18 h)
+// Recomendación del día: texto armado con las reglas de abajo; si hay un resumen escrito con IA para hoy, se muestra ese
+let resumen=null;
+function tipFacts(){
+  const now=P.nowLocal().slice(0,13), di=days.indexOf(selDay), vis=visible();
+  let hs=H.filter(x=>x.day===selDay&&x.hour>=10&&x.hour<=18&&!(di===0&&x.time.slice(0,13)<now));
+  if(hs.length<2) return null;
+  const best=hs.map(x=>{const r=P.rankAt(vis,x,act);return {x,b:r[0].b,s:r[0].total}});
+  let w=best.slice(0,Math.min(3,best.length)),bw=-1,bi=0;
+  for(let i=0;i+Math.min(3,best.length)<=best.length;i++){const seg=best.slice(i,i+Math.min(3,best.length)),m=seg.reduce((t,e)=>t+e.s,0)/seg.length;if(m>bw){bw=m;bi=i;w=seg}}
+  const cnt={};w.forEach(e=>cnt[e.b.id]=(cnt[e.b.id]||0)+1);
+  const wb=w.map(e=>e.b).sort((a,b)=>cnt[b.id]-cnt[a.id])[0];
+  const avgs=vis.map(b=>({b,a:Math.round(hs.reduce((t,x)=>t+P.scoreBeach(b,x,act).total,0)/hs.length)})).sort((x,y)=>y.a-x.a);
+  const ws=hs.map(x=>P.weatherFor(wb,x)), f=ws[0], l=ws[ws.length-1];
+  const sc=Math.round(w.reduce((t,e)=>t+P.scoreBeach(wb,e.x,act).total,0)/w.length);
+  const avg=k=>ws.reduce((t,o)=>t+o[k],0)/ws.length;
+  return {di,wb,from:w[0].x.hour,to:w[w.length-1].x.hour+1,sc,day:avgs[0],
+    tmin:Math.round(Math.min(...ws.map(o=>o.t))),tmax:Math.round(Math.max(...ws.map(o=>o.t))),
+    wmin:Math.round(Math.min(...ws.map(o=>o.ws))),wmax:Math.round(Math.max(...ws.map(o=>o.ws))),wd:P.dirName(avg("wd")),
+    cc:Math.round(avg("cc")),pp:Math.max(...ws.map(o=>o.pp)),uv:Math.max(...ws.map(o=>o.uv||0)),
+    trend:l.ws-f.ws>=6?"sube":f.ws-l.ws>=6?"baja":"",ola:ws.some(o=>o.wh!=null)?Math.max(...ws.map(o=>o.wh||0)):null};
+}
+function tipText(f){
+  const a=actInfo().short, nm=f.di===0?"Hoy":dayLabel(selDay,f.di);
+  let t;
+  if(f.sc<40) t=`${nm} no es un buen día para ${a}: lo menos malo es ${f.wb.name}, entre las ${f.from} y las ${f.to} h (puntaje ${f.sc}).`;
+  else t=`${nm} para ${a}, lo mejor es ${f.wb.name} entre las ${f.from} y las ${f.to} h (puntaje ${f.sc}, ${P.label(f.sc).toLowerCase()}).`;
+  t+=` Se esperan ${f.tmin}° a ${f.tmax}°, viento del ${f.wd} ${f.wmin===f.wmax?"de "+f.wmax:"de "+f.wmin+" a "+f.wmax} km/h${f.trend==="sube"?" que sube hacia la tarde":f.trend==="baja"?" que afloja hacia la tarde":""} y ${f.cc}% de nubes.`;
+  const av=[];
+  if(f.pp>=40) av.push(`puede llover (hasta ${f.pp}%)`);
+  if(f.uv>=8) av.push("el sol pega fuerte, usá protector");
+  if(f.wmax>=30) av.push("hay rachas de viento fuerte");
+  if(act==="surf"&&f.ola!=null) av.push(`olas de hasta ${f.ola.toFixed(1).replace(".",",")} m mar adentro`);
+  const adv=(oficial?.inumet?.advertencias||[]).length;
+  if(adv) av.push("INUMET tiene una advertencia vigente para la zona, mirala arriba");
+  if(av.length) t+=" Ojo: "+av.join("; ")+".";
+  return t;
+}
+function renderTip(){
+  const c=$("tipCard"), f=tipFacts();
+  if(!f){c.hidden=true;return}
+  const ia=resumen&&resumen.texto&&resumen.fecha===days[0]&&selDay===days[0]&&act==="sol"&&city==="todas";
+  $("tipTxt").textContent=ia?resumen.texto:tipText(f);
+  $("tipBadge").textContent=ia?"Escrito con IA":"Resumen automático";
+  c.hidden=false;
+}
+
 function renderWeek(){
   const vis=visible(), now=P.nowLocal().slice(0,13);
   const rows=days.map((d,di)=>{
@@ -645,6 +702,7 @@ function render(){
   $("cols").innerHTML=tops.map(t=>`<button type="button" data-i="${t.i}" aria-label="${H[t.i].hour} horas: ${esc(t.s.b.name)}, ${t.s.total}"><i style="height:${Math.max(4,t.s.total)}%;background:${color(t.s.total)};opacity:${t.i===selIdx?1:.5}"></i><span>${H[t.i].hour}</span></button>`).join("");
 
   renderWeek();
+  renderTip();
   renderRep(top.b);
   drawMap(hh,r);
   renderCfg();

@@ -1,0 +1,34 @@
+name: Resumen del día con IA
+
+on:
+  schedule:
+    - cron: "50 9 * * *"    # 06:50 en Uruguay
+    - cron: "50 15 * * *"   # 12:50 en Uruguay
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  resumen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Escribir el resumen
+        run: node bot/resumen-ia.mjs data/resumen.json
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Guardar si cambió
+        run: |
+          if [ -n "$(git status --porcelain data/resumen.json)" ]; then
+            git config user.name "quiero-playas-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add data/resumen.json
+            git commit -m "Actualizar resumen del día"
+            git push
+          else
+            echo "Sin cambios."
+          fi

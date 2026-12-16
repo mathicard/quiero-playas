@@ -57,3 +57,13 @@ Las orientaciones iniciales son estimadas. Para corregirlas para todos, editá `
 Cada 3 horas, el workflow "Fuentes oficiales" lee el pronóstico de INUMET para la zona Este, las advertencias de INUMET que mencionen Rocha, La Paloma o La Pedrera, y los comunicados del Ministerio de Ambiente sobre cianobacterias en la zona de las últimas 3 semanas. Lo guarda en `data/oficial.json`, y la página y el bot lo muestran.
 
 Ninguna de estas fuentes tiene una API oficial documentada: se leen del propio sitio de cada organismo. Si un sitio cambia, esa parte deja de aparecer, pero el resto sigue funcionando. En `data/oficial.json`, el campo `errores` muestra qué fuente falló.
+
+## Recomendación del día con IA (opcional)
+
+La caja "Recomendación del día" se arma sola con las reglas de la página (mejor playa y horario, viento, temperatura, lluvia, UV). Si querés que el texto lo escriba una IA:
+
+1. Entrá a https://aistudio.google.com/apikey y creá una clave gratis (Gemini).
+2. En GitHub: **Settings → Secrets and variables → Actions → New repository secret**, nombre `GEMINI_API_KEY`.
+3. En **Actions → Resumen del día con IA → Run workflow** para probarlo. Después corre solo a las 06:50 y 12:50.
+
+Si la IA falla o no hay clave, la página sigue mostrando el resumen automático. La IA escribe el resumen de "Sol y baño" para todas las playas; en las otras actividades se usa el automático.
