@@ -1,12 +1,12 @@
 {
-  "actualizado": "2026-12-16T11:44:12.796Z",
+  "actualizado": "2026-12-16T19:31:27.844Z",
   "inumet": {
     "pronostico": [
       {
         "dia": "hoy",
         "grupo": "Miércoles 16",
-        "min": 10,
-        "max": 29,
+        "min": 12,
+        "max": 31,
         "partes": [
           {
             "momento": "Mañana",
