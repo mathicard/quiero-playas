@@ -1,151 +1,19 @@
 {
-  "actualizado": "2026-12-16T07:25:09.515Z",
+  "actualizado": "2026-12-16T11:44:12.796Z",
   "inumet": {
     "pronostico": [
       {
         "dia": "hoy",
-        "grupo": "Martes 15",
-        "min": 16,
-        "max": 29,
-        "partes": [
-          {
-            "momento": "Mañana",
-            "cielo": "Algo nuboso y nuboso",
-            "evolucion": "Neblinas",
-            "extra": "",
-            "viento": "SW 20-30 km/h, rachas de hasta 40 km/h"
-          },
-          {
-            "momento": "Tarde/Noche",
-            "cielo": "Algo nuboso, períodos de nuboso",
-            "evolucion": "",
-            "extra": "",
-            "viento": "Sector W 10-30 km/h, a variables 10-20 km/h"
-          }
-        ]
-      },
-      {
-        "dia": "hoy",
-        "grupo": "Martes 15",
-        "min": 16,
-        "max": 29,
-        "partes": [
-          {
-            "momento": "Mañana",
-            "cielo": "Algo nuboso y nuboso",
-            "evolucion": "",
-            "extra": "Neblinas y bancos de niebla",
-            "viento": "W y SW 10-30 km/h, rachas de hasta 40 km/h"
-          },
-          {
-            "momento": "Tarde/Noche",
-            "cielo": "Algo nuboso, períodos de nuboso",
-            "evolucion": "Neblinas",
-            "extra": "",
-            "viento": "Sector W 10-30 km/h, a variables 10-20 km/h"
-          }
-        ]
-      },
-      {
-        "dia": "hoy",
-        "grupo": "Martes 15",
-        "min": 17,
-        "max": 29,
-        "partes": [
-          {
-            "momento": "Mañana",
-            "cielo": "Algo nuboso y nuboso",
-            "evolucion": "Precipitaciones y tormentas aisladas",
-            "extra": "Nieblas y neblinas",
-            "viento": "Variables 0-10 km/h al SW 10-40 km/h"
-          },
-          {
-            "momento": "Tarde/Noche",
-            "cielo": "Algo nuboso y nuboso",
-            "evolucion": "Baja probabilidad de precipitaciones escasas",
-            "extra": "Neblinas y bancos de niebla",
-            "viento": "SW 10-30 km/h, rachas hasta 40 km/h en zonas costeras. A variables 0-10 km/h"
-          }
-        ]
-      },
-      {
-        "dia": "hoy",
-        "grupo": "Martes 15",
-        "min": 15,
-        "max": 28,
-        "partes": [
-          {
-            "momento": "Mañana",
-            "cielo": "Algo nuboso y nuboso",
-            "evolucion": "",
-            "extra": "Neblinas",
-            "viento": "SW 20-30 km/h, rachas de hasta 40 km/h"
-          },
-          {
-            "momento": "Tarde/Noche",
-            "cielo": "Algo nuboso, períodos de nuboso",
-            "evolucion": "",
-            "extra": "",
-            "viento": "SW al SE 10-30 km/h"
-          }
-        ]
-      },
-      {
-        "dia": "mañana",
         "grupo": "Miércoles 16",
-        "min": 16,
-        "max": 31,
+        "min": 10,
+        "max": 29,
         "partes": [
           {
             "momento": "Mañana",
             "cielo": "Claro y algo nuboso",
-            "evolucion": "Neblinas y bancos de niebla",
-            "extra": "",
-            "viento": "Variables 10-20 km/h. Periodos calmos"
-          },
-          {
-            "momento": "Tarde/Noche",
-            "cielo": "Algo nuboso y nuboso",
-            "evolucion": "",
-            "extra": "",
-            "viento": "Sector N 10-30 km/h. Periodos de variables 0-10 km/h"
-          }
-        ]
-      },
-      {
-        "dia": "mañana",
-        "grupo": "Miércoles 16",
-        "min": 14,
-        "max": 30,
-        "partes": [
-          {
-            "momento": "Mañana",
-            "cielo": "Claro y algo nuboso, períodos de nuboso",
             "evolucion": "Nieblas y neblinas",
             "extra": "",
-            "viento": "Variables 10-20 km/h. Periodos calmos"
-          },
-          {
-            "momento": "Tarde/Noche",
-            "cielo": "Algo nuboso y nuboso",
-            "evolucion": "",
-            "extra": "",
-            "viento": "Sector W al sector N 10-30 km/h. Periodos de variables 0-10 km/h"
-          }
-        ]
-      },
-      {
-        "dia": "mañana",
-        "grupo": "Miércoles 16",
-        "min": 13,
-        "max": 29,
-        "partes": [
-          {
-            "momento": "Mañana",
-            "cielo": "Algo nuboso y nuboso, períodos de claro",
-            "evolucion": "Nieblas y neblinas",
-            "extra": "",
-            "viento": "Variables 0-10 km/h al sector W 10-30 km/h"
+            "viento": "SW y W 10-30 km/h. Periodos de variables 0-10 km/h"
           },
           {
             "momento": "Tarde/Noche",
@@ -158,23 +26,45 @@
       },
       {
         "dia": "mañana",
-        "grupo": "Miércoles 16",
-        "min": 15,
+        "grupo": "Jueves 17",
+        "min": 13,
         "max": 32,
         "partes": [
           {
             "momento": "Mañana",
-            "cielo": "Claro y algo nuboso",
+            "cielo": "Algo nuboso, períodos de nuboso",
             "evolucion": "Neblinas y bancos de niebla",
             "extra": "",
-            "viento": "SE 10-20 km/h. Periodos de variables 0-10 km/h"
+            "viento": "NE al NW 10-30 km/h, rachas hasta 40 km/h"
           },
           {
             "momento": "Tarde/Noche",
-            "cielo": "Algo nuboso y nuboso",
-            "evolucion": "",
+            "cielo": "Aumento de nubosidad",
+            "evolucion": "Neblinas",
             "extra": "",
-            "viento": "Variables 0-10 km/h al NE 10-30 km/h, rachas hasta 40 km/h"
+            "viento": "Sector N 10-30 km/h, rachas hasta 50 km/h en zonas costeras. Períodos de variables 0-30 km/h"
+          }
+        ]
+      },
+      {
+        "dia": "después",
+        "grupo": "Viernes 18",
+        "min": 18,
+        "max": 29,
+        "partes": [
+          {
+            "momento": "Mañana",
+            "cielo": "Nuboso y cubierto",
+            "evolucion": "Precipitaciones y probables tormentas",
+            "extra": "",
+            "viento": "NW al SW 10-40 km/h, rachas de hasta 40 km/h"
+          },
+          {
+            "momento": "Tarde/Noche",
+            "cielo": "Nuboso y cubierto",
+            "evolucion": "Precipitaciones y probables tormentas",
+            "extra": "",
+            "viento": "S al SE y E 20-30 km/h, rachas de hasta 40 km/h"
           }
         ]
       }
