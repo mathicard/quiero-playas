@@ -420,8 +420,11 @@ function renderOficial(){
     ...cia.map(c=>`<div class="aviso ciano"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d8a64" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 14h5"/></svg><div><b>Cianobacterias: comunicado del Ministerio de Ambiente (${esc(c.fecha)})</b>${esc(c.titulo)}. <a href="${esc(c.url)}" target="_blank" rel="noopener">Leer comunicado</a></div></div>`)
   ];
   $("avisos").className=items.length?"avisos":""; $("avisos").innerHTML=items.join("");
-  const pr=o.inumet?.pronostico||[];
-  $("inumet").innerHTML=pr.length?pr.map(d=>`<div><h3>INUMET · ${d.dia==="hoy"?"Hoy":"Mañana"}${d.grupo?" ("+esc(d.grupo)+")":""}</h3>${d.min!=null||d.max!=null?`<p><b>${d.min!=null?"Mín "+esc(d.min)+"°":""}${d.min!=null&&d.max!=null?" · ":""}${d.max!=null?"Máx "+esc(d.max)+"°":""}</b></p>`:""}${d.partes.map(x=>`<p><b>${esc(x.momento)}:</b> ${esc([x.cielo,x.evolucion,x.extra].filter(Boolean).join(". "))}.${x.viento?" Viento: "+esc(x.viento)+".":""}</p>`).join("")}</div>`).join(""):"";
+  const hoyN=+new Intl.DateTimeFormat("en-CA",{timeZone:"America/Montevideo",day:"numeric"}).format(new Date());
+  const numDe=d=>+((d.grupo||"").match(/\d+/)||[NaN])[0];
+  const pr=(o.inumet?.pronostico||[]).filter(d=>!(numDe(d)<hoyN&&hoyN-numDe(d)<15)).slice(0,2);
+  const nomDia=d=>numDe(d)===hoyN?"Hoy":numDe(d)===hoyN+1?"Mañana":"";
+  $("inumet").innerHTML=pr.length?pr.map(d=>`<div><h3>INUMET · ${nomDia(d)?nomDia(d)+" ("+esc(d.grupo)+")":esc(d.grupo)}</h3>${d.min!=null||d.max!=null?`<p><b>${d.min!=null?"Mín "+esc(d.min)+"°":""}${d.min!=null&&d.max!=null?" · ":""}${d.max!=null?"Máx "+esc(d.max)+"°":""}</b></p>`:""}${d.partes.map(x=>`<p><b>${esc(x.momento)}:</b> ${esc([x.cielo,x.evolucion,x.extra].filter(Boolean).join(". "))}.${x.viento?" Viento: "+esc(x.viento)+".":""}</p>`).join("")}</div>`).join(""):"";
   $("ofiNote").textContent=pr.length?"Pronóstico de INUMET para la zona Este del país"+(o.actualizado?", consultado el "+new Date(o.actualizado).toLocaleString("es-UY",{timeZone:"America/Montevideo",day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"}):"")+", y links a los reportes oficiales del estado de las playas.":"Links a los reportes oficiales del estado de las playas.";
   $("links").innerHTML=LINKS.map(([u,t,d])=>`<a href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join("");
 }

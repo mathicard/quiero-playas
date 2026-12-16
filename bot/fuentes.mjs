@@ -20,9 +20,9 @@ const limpio = s => String(s ?? "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, 
 // Pronóstico oficial de INUMET para la zona Este
 export async function inumetPronostico() {
   const j = JSON.parse(await texto("https://www.inumet.gub.uy/reportes/pronosticos/pronosticoV4.json"));
-  const items = (j.items || []).filter(it => /este/i.test(it.zonaLarga || "") && !/punta/i.test(it.zonaLarga || ""));
-  return items.filter(it => it.diaMasN === 0 || it.diaMasN === 1).map(it => ({
-    dia: it.diaMasN === 0 ? "hoy" : "mañana",
+  const items = (j.items || []).filter(it => limpio(it.zonaLarga).toLowerCase() === "este");
+  return items.filter(it => it.diaMasN >= 0 && it.diaMasN <= 2).map(it => ({
+    dia: it.diaMasN === 0 ? "hoy" : it.diaMasN === 1 ? "mañana" : "después",
     grupo: limpio(it.grupo),
     min: it.tempMin ?? null, max: it.tempMax ?? null,
     partes: (it.subgrupos || []).sort((a, b) => (a.orden || 0) - (b.orden || 0)).map(s => ({
