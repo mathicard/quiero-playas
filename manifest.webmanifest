@@ -1,6 +1,6 @@
 {
-  "name": "Quiero Playas",
-  "short_name": "Quiero Playas",
+  "name": "Dónde Ir Playas",
+  "short_name": "Dónde Ir Playas",
   "description": "Qué playa de La Paloma y La Pedrera conviene hoy, hora por hora.",
   "start_url": "./",
   "display": "standalone",
