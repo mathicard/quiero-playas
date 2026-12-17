@@ -1,12 +1,12 @@
 {
-  "actualizado": "2026-12-17T15:54:06.433Z",
+  "actualizado": "2026-12-17T22:15:47.237Z",
   "inumet": {
     "pronostico": [
       {
         "dia": "hoy",
         "grupo": "Jueves 17",
         "min": 15,
-        "max": 33,
+        "max": 35,
         "partes": [
           {
             "momento": "Mañana",
@@ -34,15 +34,15 @@
             "momento": "Mañana",
             "cielo": "Nuboso y cubierto",
             "evolucion": "Precipitaciones y tormentas",
-            "extra": "",
+            "extra": "Neblinas y bancos de niebla",
             "viento": "NW al SW 10-40 km/h. Periodos de variables 0-10 km/h"
           },
           {
             "momento": "Tarde/Noche",
             "cielo": "Nuboso y cubierto",
             "evolucion": "Precipitaciones y tormentas",
-            "extra": "Neblinas",
-            "viento": "SW al SE 20-30 km/h, rachas de hasta 40 km/h"
+            "extra": "Neblinas y bancos de niebla",
+            "viento": "SW al sector E 10-30 km/h"
           }
         ]
       },
@@ -57,7 +57,7 @@
             "cielo": "Algo nuboso y nuboso",
             "evolucion": "Probables precipitaciones",
             "extra": "Neblinas",
-            "viento": "SE y E 10-30 km/h"
+            "viento": "SE y E 10-30 km/h, rachas de hasta 40 km/h en zonas costeras"
           },
           {
             "momento": "Tarde/Noche",
