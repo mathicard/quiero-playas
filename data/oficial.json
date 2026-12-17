@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-16T19:31:27.844Z",
+  "actualizado": "2026-12-17T01:50:38.010Z",
   "inumet": {
     "pronostico": [
       {
@@ -32,16 +32,16 @@
         "partes": [
           {
             "momento": "Mañana",
-            "cielo": "Algo nuboso, períodos de nuboso",
+            "cielo": "Algo nuboso y nuboso, períodos de claro",
             "evolucion": "Neblinas y bancos de niebla",
             "extra": "",
             "viento": "NE al NW 10-30 km/h, rachas hasta 40 km/h"
           },
           {
             "momento": "Tarde/Noche",
-            "cielo": "Aumento de nubosidad",
-            "evolucion": "Neblinas",
-            "extra": "",
+            "cielo": "Nuboso",
+            "evolucion": "Probables precipitaciones",
+            "extra": "Neblinas",
             "viento": "Sector N 10-30 km/h, rachas hasta 50 km/h en zonas costeras. Períodos de variables 0-30 km/h"
           }
         ]
@@ -55,16 +55,16 @@
           {
             "momento": "Mañana",
             "cielo": "Nuboso y cubierto",
-            "evolucion": "Precipitaciones y probables tormentas",
+            "evolucion": "Precipitaciones y tormentas",
             "extra": "",
-            "viento": "NW al SW 10-40 km/h, rachas de hasta 40 km/h"
+            "viento": "NW al SW 10-40 km/h. Periodos de variables 0-10 km/h"
           },
           {
             "momento": "Tarde/Noche",
             "cielo": "Nuboso y cubierto",
-            "evolucion": "Precipitaciones y probables tormentas",
-            "extra": "",
-            "viento": "S al SE y E 20-30 km/h, rachas de hasta 40 km/h"
+            "evolucion": "Precipitaciones y tormentas",
+            "extra": "Neblinas",
+            "viento": "SW al SE 20-30 km/h, rachas de hasta 40 km/h"
           }
         ]
       }
