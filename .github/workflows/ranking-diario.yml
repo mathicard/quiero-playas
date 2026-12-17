@@ -2,9 +2,10 @@ name: Ranking diario por Telegram
 
 on:
   schedule:
-    # GitHub suele demorar los envíos programados unos minutos, por eso arrancan 10 minutos antes.
-    - cron: "50 10 * * *"   # 07:50 en Uruguay: turno mañana (8 a 13 h)
-    - cron: "50 17 * * *"   # 14:50 en Uruguay: turno tarde (15 a 19 h)
+    # GitHub demora los envíos programados de 5 a 20 minutos. Arrancan 30 minutos antes
+    # y el paso "Esperar la hora" espera hasta las 8:00 y las 15:00 de Uruguay para enviar.
+    - cron: "30 10 * * *"   # 07:30 en Uruguay: envía a las 8:00 (turno mañana, 8 a 13 h)
+    - cron: "30 17 * * *"   # 14:30 en Uruguay: envía a las 15:00 (turno tarde, 15 a 19 h)
     - cron: "50 22 * * *"   # 19:50 en Uruguay: aviso, solo si mañana pinta un día ideal
   workflow_dispatch:        # botón "Run workflow" para probarlo a mano
     inputs:
@@ -22,6 +23,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Esperar la hora
+        if: github.event_name == 'schedule'
+        run: |
+          # Uruguay es UTC-3 todo el año. Si el cron arrancó a las 10 UTC se envía a las 11:00 UTC (8:00 UY); si arrancó a las 17 UTC, a las 18:00 UTC (15:00 UY).
+          h=$(date -u +%H); h=$((10#$h))
+          if [ "$h" -eq 10 ]; then t=11; elif [ "$h" -eq 17 ]; then t=18; else exit 0; fi
+          target=$(date -u -d "$(date -u +%F) $t:00:00" +%s); now=$(date -u +%s)
+          if [ "$target" -gt "$now" ] && [ $((target-now)) -le 3000 ]; then sleep $((target-now)); fi
       - name: Enviar ranking
         run: node bot/enviar-ranking.mjs
         env:
