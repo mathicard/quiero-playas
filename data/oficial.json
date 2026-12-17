@@ -1,34 +1,12 @@
 {
-  "actualizado": "2026-12-17T01:50:38.010Z",
+  "actualizado": "2026-12-17T15:54:06.433Z",
   "inumet": {
     "pronostico": [
       {
         "dia": "hoy",
-        "grupo": "Miércoles 16",
-        "min": 12,
-        "max": 31,
-        "partes": [
-          {
-            "momento": "Mañana",
-            "cielo": "Claro y algo nuboso",
-            "evolucion": "Nieblas y neblinas",
-            "extra": "",
-            "viento": "SW y W 10-30 km/h. Periodos de variables 0-10 km/h"
-          },
-          {
-            "momento": "Tarde/Noche",
-            "cielo": "Claro y algo nuboso, períodos de nuboso",
-            "evolucion": "Neblinas",
-            "extra": "",
-            "viento": "SW al NE 10-30 km/h, rachas hasta 40 km/h"
-          }
-        ]
-      },
-      {
-        "dia": "mañana",
         "grupo": "Jueves 17",
-        "min": 13,
-        "max": 32,
+        "min": 15,
+        "max": 33,
         "partes": [
           {
             "momento": "Mañana",
@@ -47,7 +25,7 @@
         ]
       },
       {
-        "dia": "después",
+        "dia": "mañana",
         "grupo": "Viernes 18",
         "min": 18,
         "max": 29,
@@ -65,6 +43,28 @@
             "evolucion": "Precipitaciones y tormentas",
             "extra": "Neblinas",
             "viento": "SW al SE 20-30 km/h, rachas de hasta 40 km/h"
+          }
+        ]
+      },
+      {
+        "dia": "después",
+        "grupo": "Sábado 19",
+        "min": 15,
+        "max": 29,
+        "partes": [
+          {
+            "momento": "Mañana",
+            "cielo": "Algo nuboso y nuboso",
+            "evolucion": "Probables precipitaciones",
+            "extra": "Neblinas",
+            "viento": "SE y E 10-30 km/h"
+          },
+          {
+            "momento": "Tarde/Noche",
+            "cielo": "Algo nuboso y nuboso",
+            "evolucion": "Ventoso",
+            "extra": "",
+            "viento": "Sector E 10-40 km/h, rachas de hasta 60 km/h"
           }
         ]
       }
