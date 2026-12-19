@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-19T19:10:37.693Z",
+  "actualizado": "2026-12-19T23:56:13.563Z",
   "inumet": {
     "pronostico": [
       {
@@ -20,7 +20,7 @@
             "cielo": "Algo nuboso y nuboso, períodos de cubierto",
             "evolucion": "Probable formación de tormentas aisladas",
             "extra": "",
-            "viento": "Sector E 10-40 km/h, rachas de hasta 50 km/h"
+            "viento": "E al NE 20-40 km/h, rachas de hasta 50 km/h"
           }
         ]
       },
@@ -35,14 +35,14 @@
             "cielo": "Nuboso y cubierto",
             "evolucion": "Probables precipitaciones y tormentas",
             "extra": "Neblinas",
-            "viento": "NE y E 20-40 km/h, rachas de hasta 50 km/h. Amainando"
+            "viento": "NE 20-40 km/h, rachas de hasta 50 km/h. Amainando"
           },
           {
             "momento": "Tarde/Noche",
             "cielo": "Nuboso y cubierto, períodos de algo nuboso",
             "evolucion": "Precipitaciones y probables tormentas",
             "extra": "Mejorando. Nieblas y neblinas",
-            "viento": "Sector N al sector S 10-20 km/h. Periodo de variables 0-10 km/h"
+            "viento": "Sector N 10-30 km/h, rachas de 40 km/h. Periodo de variables 0-10 km/h"
           }
         ]
       },
@@ -57,7 +57,7 @@
             "cielo": "Nuboso, períodos de cubierto",
             "evolucion": "Neblinas y bancos de niebla",
             "extra": "",
-            "viento": "Sector E 10-30 km/h. Períodos de variables 10-20 km/h"
+            "viento": "Sector N 10-30 km/h. Períodos de variables 10-20 km/h"
           },
           {
             "momento": "Tarde/Noche",
