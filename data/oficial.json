@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-19T15:04:32.967Z",
+  "actualizado": "2026-12-19T19:10:37.693Z",
   "inumet": {
     "pronostico": [
       {
@@ -50,7 +50,7 @@
         "dia": "después",
         "grupo": "Lunes 21",
         "min": 18,
-        "max": 31,
+        "max": 33,
         "partes": [
           {
             "momento": "Mañana",
