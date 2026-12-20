@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-20T15:20:23.722Z",
+  "actualizado": "2026-12-20T19:25:18.483Z",
   "inumet": {
     "pronostico": [
       {
@@ -69,15 +69,7 @@
         ]
       }
     ],
-    "advertencias": [
-      {
-        "tipo": "alerta",
-        "fenomeno": "",
-        "nivel": "",
-        "desde": "",
-        "url": "https://www.inumet.gub.uy/"
-      }
-    ]
+    "advertencias": []
   },
   "cianobacterias": [],
   "errores": {
