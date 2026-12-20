@@ -1,53 +1,31 @@
 {
-  "actualizado": "2026-12-19T23:56:13.563Z",
+  "actualizado": "2026-12-20T15:20:23.722Z",
   "inumet": {
     "pronostico": [
       {
         "dia": "hoy",
-        "grupo": "Sábado 19",
-        "min": 16,
-        "max": 30,
-        "partes": [
-          {
-            "momento": "Mañana",
-            "cielo": "Algo nuboso y nuboso",
-            "evolucion": "",
-            "extra": "Neblinas y bancos de niebla",
-            "viento": "Sector E 10-30 km/h"
-          },
-          {
-            "momento": "Tarde/Noche",
-            "cielo": "Algo nuboso y nuboso, períodos de cubierto",
-            "evolucion": "Probable formación de tormentas aisladas",
-            "extra": "",
-            "viento": "E al NE 20-40 km/h, rachas de hasta 50 km/h"
-          }
-        ]
-      },
-      {
-        "dia": "mañana",
         "grupo": "Domingo 20",
-        "min": 16,
+        "min": 19,
         "max": 30,
         "partes": [
           {
             "momento": "Mañana",
             "cielo": "Nuboso y cubierto",
-            "evolucion": "Probables precipitaciones y tormentas",
-            "extra": "Neblinas",
+            "evolucion": "Precipitaciones y tormentas aisladas",
+            "extra": "",
             "viento": "NE 20-40 km/h, rachas de hasta 50 km/h. Amainando"
           },
           {
             "momento": "Tarde/Noche",
             "cielo": "Nuboso y cubierto, períodos de algo nuboso",
-            "evolucion": "Precipitaciones y probables tormentas",
-            "extra": "Mejorando. Nieblas y neblinas",
-            "viento": "Sector N 10-30 km/h, rachas de 40 km/h. Periodo de variables 0-10 km/h"
+            "evolucion": "Precipitaciones y tormentas aisladas",
+            "extra": "Mejorando. Neblinas",
+            "viento": "NE y N 10-30 km/h, rachas de 40 km/h. Periodo de variables 0-10 km/h"
           }
         ]
       },
       {
-        "dia": "después",
+        "dia": "mañana",
         "grupo": "Lunes 21",
         "min": 18,
         "max": 33,
@@ -62,14 +40,44 @@
           {
             "momento": "Tarde/Noche",
             "cielo": "Nuboso",
-            "evolucion": "Neblinas",
-            "extra": "",
+            "evolucion": "Probable formación de tormentas aisladas",
+            "extra": "Neblinas",
             "viento": "Sector E 10-40 km/h. Períodos de variables 10-20 km/h"
+          }
+        ]
+      },
+      {
+        "dia": "después",
+        "grupo": "Martes 22",
+        "min": 19,
+        "max": 32,
+        "partes": [
+          {
+            "momento": "Mañana",
+            "cielo": "Cubierto",
+            "evolucion": "Precipitaciones y tormentas aisladas",
+            "extra": "Neblinas y bancos de niebla",
+            "viento": "NE al NW 10-40 km/h. Periodo de variables 0-10 km/h"
+          },
+          {
+            "momento": "Tarde/Noche",
+            "cielo": "Cubierto",
+            "evolucion": "Precipitaciones y tormentas",
+            "extra": "Mejoras temporarias. Nieblas y neblinas",
+            "viento": "NW al SE 10-40 km/h. Periodo de variables 0-10 km/h"
           }
         ]
       }
     ],
-    "advertencias": []
+    "advertencias": [
+      {
+        "tipo": "alerta",
+        "fenomeno": "",
+        "nivel": "",
+        "desde": "",
+        "url": "https://www.inumet.gub.uy/"
+      }
+    ]
   },
   "cianobacterias": [],
   "errores": {
