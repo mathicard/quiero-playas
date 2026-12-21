@@ -1,53 +1,31 @@
 {
-  "actualizado": "2026-12-21T00:31:03.189Z",
+  "actualizado": "2026-12-21T19:13:52.914Z",
   "inumet": {
     "pronostico": [
       {
         "dia": "hoy",
-        "grupo": "Domingo 20",
-        "min": 19,
-        "max": 30,
-        "partes": [
-          {
-            "momento": "Mañana",
-            "cielo": "Nuboso y cubierto",
-            "evolucion": "Precipitaciones y tormentas aisladas",
-            "extra": "",
-            "viento": "NE 20-40 km/h, rachas de hasta 50 km/h. Amainando"
-          },
-          {
-            "momento": "Tarde/Noche",
-            "cielo": "Nuboso y cubierto, períodos de algo nuboso",
-            "evolucion": "Precipitaciones y tormentas aisladas",
-            "extra": "Neblinas",
-            "viento": "Sector E 10-40 km/h. Periodo de variables 0-10 km/h"
-          }
-        ]
-      },
-      {
-        "dia": "mañana",
         "grupo": "Lunes 21",
-        "min": 18,
+        "min": 17,
         "max": 33,
         "partes": [
           {
             "momento": "Mañana",
             "cielo": "Nuboso, períodos de cubierto",
-            "evolucion": "Neblinas y bancos de niebla",
+            "evolucion": "Nieblas y neblinas",
             "extra": "",
             "viento": "Sector N 10-30 km/h, rotando al S y SE 10-30 km/h, rachas de 40-50 km/h"
           },
           {
             "momento": "Tarde/Noche",
             "cielo": "Nuboso",
-            "evolucion": "Probable formación de tormentas aisladas",
+            "evolucion": "Tormentas aisladas",
             "extra": "Neblinas",
-            "viento": "Variables 10-40 km/h. Períodos de variables 10-20 km/h"
+            "viento": "Variables 10-40 km/h. Períodos de variables 10-20 km/h. Rachas fuertes asociadas a tormentas"
           }
         ]
       },
       {
-        "dia": "después",
+        "dia": "mañana",
         "grupo": "Martes 22",
         "min": 20,
         "max": 31,
@@ -57,14 +35,36 @@
             "cielo": "Cubierto",
             "evolucion": "Precipitaciones y tormentas aisladas",
             "extra": "Neblinas y bancos de niebla",
-            "viento": "Variables 10-40 km/h. Periodo de variables 0-10 km/h"
+            "viento": "Variables 10-40 km/h. Periodos de variables 0-10 km/h"
           },
           {
             "momento": "Tarde/Noche",
             "cielo": "Cubierto",
             "evolucion": "Precipitaciones y tormentas",
             "extra": "Mejoras temporarias. Nieblas y neblinas",
-            "viento": "NW al SE 10-40 km/h. Periodo de variables 0-10 km/h"
+            "viento": "NW al Sector E 10-40 km/h. Periodos de variables 0-10 km/h"
+          }
+        ]
+      },
+      {
+        "dia": "después",
+        "grupo": "Miércoles 23",
+        "min": 20,
+        "max": 29,
+        "partes": [
+          {
+            "momento": "Mañana",
+            "cielo": "Cubierto",
+            "evolucion": "Precipitaciones y tormentas",
+            "extra": "",
+            "viento": "SE al Sector E 20-40 km/h, rachas de hasta 50 km/h. Rachas fuertes asociadas a tormentas"
+          },
+          {
+            "momento": "Tarde/Noche",
+            "cielo": "Nuboso y cubierto",
+            "evolucion": "Precipitaciones y tormentas",
+            "extra": "Mejoras temporarias",
+            "viento": "Sector N 10-40 km/h"
           }
         ]
       }
