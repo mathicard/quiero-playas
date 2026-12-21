@@ -166,7 +166,17 @@
     return "";
   }
 
-  async function getJSON(u) { const r = await fetch(u); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }
+  // Open-Meteo limita por IP y GitHub comparte IPs entre muchos proyectos: ante un 429 o un error 5xx se reintenta con espera creciente.
+  async function getJSON(u) {
+    const waits = [3000, 8000, 20000, 40000];
+    for (let i = 0; ; i++) {
+      let r;
+      try { r = await fetch(u); } catch (e) { if (i >= waits.length) throw e; await new Promise(f => setTimeout(f, waits[i])); continue; }
+      if (r.ok) return r.json();
+      if ((r.status !== 429 && r.status < 500) || i >= waits.length) throw new Error("HTTP " + r.status);
+      await new Promise(f => setTimeout(f, waits[i] + Math.random() * 2000));
+    }
+  }
 
   // Devuelve las horas de 8 a 20 de hoy y los dos días siguientes, con viento, tiempo y olas.
   // Los campos de primer nivel son de La Paloma; h.pts tiene los datos de cada punto.
