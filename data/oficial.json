@@ -1,45 +1,23 @@
 {
-  "actualizado": "2026-12-22T02:44:50.163Z",
+  "actualizado": "2026-12-22T16:58:28.867Z",
   "inumet": {
     "pronostico": [
       {
         "dia": "hoy",
-        "grupo": "Lunes 21",
-        "min": 17,
-        "max": 36,
-        "partes": [
-          {
-            "momento": "Mañana",
-            "cielo": "Nuboso, períodos de cubierto",
-            "evolucion": "Nieblas y neblinas",
-            "extra": "",
-            "viento": "Sector N 10-30 km/h, rotando al S y SE 10-30 km/h, rachas de 40-50 km/h"
-          },
-          {
-            "momento": "Tarde/Noche",
-            "cielo": "Nuboso",
-            "evolucion": "Tormentas aisladas",
-            "extra": "Neblinas",
-            "viento": "Variables al sector N 10-40 km/h"
-          }
-        ]
-      },
-      {
-        "dia": "mañana",
         "grupo": "Martes 22",
         "min": 20,
-        "max": 31,
+        "max": 33,
         "partes": [
           {
             "momento": "Mañana",
             "cielo": "Cubierto",
-            "evolucion": "Precipitaciones y tormentas aisladas",
+            "evolucion": "Precipitaciones y probables tormentas",
             "extra": "Neblinas y bancos de niebla",
             "viento": "Sector N 10-40 km/h. Periodos de variables 0-10 km/h"
           },
           {
             "momento": "Tarde/Noche",
-            "cielo": "Cubierto",
+            "cielo": "Nuboso y cubierto",
             "evolucion": "Precipitaciones y tormentas",
             "extra": "Mejoras temporarias. Nieblas y neblinas",
             "viento": "NW al sector E 10-40 km/h. Periodos de variables 0-10 km/h"
@@ -47,7 +25,7 @@
         ]
       },
       {
-        "dia": "después",
+        "dia": "mañana",
         "grupo": "Miércoles 23",
         "min": 20,
         "max": 29,
@@ -65,6 +43,28 @@
             "evolucion": "Precipitaciones y tormentas",
             "extra": "Mejoras temporarias",
             "viento": "Sector N 10-40 km/h"
+          }
+        ]
+      },
+      {
+        "dia": "después",
+        "grupo": "Jueves 24",
+        "min": 19,
+        "max": 28,
+        "partes": [
+          {
+            "momento": "Mañana",
+            "cielo": "Cubierto",
+            "evolucion": "Precipitaciones y tormentas",
+            "extra": "Neblinas y bancos de niebla",
+            "viento": "Sector N 10-40 km/h. Periodos de variables 10-20 km/h"
+          },
+          {
+            "momento": "Tarde/Noche",
+            "cielo": "Nuboso y cubierto",
+            "evolucion": "Probables precipitaciones",
+            "extra": "Neblinas y bancos de niebla",
+            "viento": "Sector N 10-30 km/h. Periodos de variables 10-20 km/h"
           }
         ]
       }
