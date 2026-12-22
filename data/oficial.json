@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-22T16:58:28.867Z",
+  "actualizado": "2026-12-22T23:19:48.886Z",
   "inumet": {
     "pronostico": [
       {
@@ -32,7 +32,7 @@
         "partes": [
           {
             "momento": "Mañana",
-            "cielo": "Cubierto",
+            "cielo": "Nuboso y cubierto",
             "evolucion": "Precipitaciones y tormentas",
             "extra": "",
             "viento": "Sector E al sector E 20-40 km/h, rachas de hasta 50 km/h. Rachas fuertes asociadas a tormentas"
