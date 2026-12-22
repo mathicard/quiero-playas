@@ -1,12 +1,12 @@
 {
-  "actualizado": "2026-12-21T19:13:52.914Z",
+  "actualizado": "2026-12-22T02:44:50.163Z",
   "inumet": {
     "pronostico": [
       {
         "dia": "hoy",
         "grupo": "Lunes 21",
         "min": 17,
-        "max": 33,
+        "max": 36,
         "partes": [
           {
             "momento": "Mañana",
@@ -20,7 +20,7 @@
             "cielo": "Nuboso",
             "evolucion": "Tormentas aisladas",
             "extra": "Neblinas",
-            "viento": "Variables 10-40 km/h. Períodos de variables 10-20 km/h. Rachas fuertes asociadas a tormentas"
+            "viento": "Variables al sector N 10-40 km/h"
           }
         ]
       },
@@ -35,14 +35,14 @@
             "cielo": "Cubierto",
             "evolucion": "Precipitaciones y tormentas aisladas",
             "extra": "Neblinas y bancos de niebla",
-            "viento": "Variables 10-40 km/h. Periodos de variables 0-10 km/h"
+            "viento": "Sector N 10-40 km/h. Periodos de variables 0-10 km/h"
           },
           {
             "momento": "Tarde/Noche",
             "cielo": "Cubierto",
             "evolucion": "Precipitaciones y tormentas",
             "extra": "Mejoras temporarias. Nieblas y neblinas",
-            "viento": "NW al Sector E 10-40 km/h. Periodos de variables 0-10 km/h"
+            "viento": "NW al sector E 10-40 km/h. Periodos de variables 0-10 km/h"
           }
         ]
       },
@@ -57,7 +57,7 @@
             "cielo": "Cubierto",
             "evolucion": "Precipitaciones y tormentas",
             "extra": "",
-            "viento": "SE al Sector E 20-40 km/h, rachas de hasta 50 km/h. Rachas fuertes asociadas a tormentas"
+            "viento": "Sector E al sector E 20-40 km/h, rachas de hasta 50 km/h. Rachas fuertes asociadas a tormentas"
           },
           {
             "momento": "Tarde/Noche",
