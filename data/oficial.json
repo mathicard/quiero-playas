@@ -1,33 +1,11 @@
 {
-  "actualizado": "2026-12-22T23:19:48.886Z",
+  "actualizado": "2026-12-23T16:45:05.626Z",
   "inumet": {
     "pronostico": [
       {
         "dia": "hoy",
-        "grupo": "Martes 22",
-        "min": 20,
-        "max": 33,
-        "partes": [
-          {
-            "momento": "Mañana",
-            "cielo": "Cubierto",
-            "evolucion": "Precipitaciones y probables tormentas",
-            "extra": "Neblinas y bancos de niebla",
-            "viento": "Sector N 10-40 km/h. Periodos de variables 0-10 km/h"
-          },
-          {
-            "momento": "Tarde/Noche",
-            "cielo": "Nuboso y cubierto",
-            "evolucion": "Precipitaciones y tormentas",
-            "extra": "Mejoras temporarias. Nieblas y neblinas",
-            "viento": "NW al sector E 10-40 km/h. Periodos de variables 0-10 km/h"
-          }
-        ]
-      },
-      {
-        "dia": "mañana",
         "grupo": "Miércoles 23",
-        "min": 20,
+        "min": 22,
         "max": 29,
         "partes": [
           {
@@ -35,7 +13,7 @@
             "cielo": "Nuboso y cubierto",
             "evolucion": "Precipitaciones y tormentas",
             "extra": "",
-            "viento": "Sector E al sector E 20-40 km/h, rachas de hasta 50 km/h. Rachas fuertes asociadas a tormentas"
+            "viento": "Sector E 20-40 km/h, rachas de hasta 50 km/h"
           },
           {
             "momento": "Tarde/Noche",
@@ -47,7 +25,7 @@
         ]
       },
       {
-        "dia": "después",
+        "dia": "mañana",
         "grupo": "Jueves 24",
         "min": 19,
         "max": 28,
@@ -62,9 +40,31 @@
           {
             "momento": "Tarde/Noche",
             "cielo": "Nuboso y cubierto",
-            "evolucion": "Probables precipitaciones",
+            "evolucion": "Precipitaciones y tormentas",
+            "extra": "Mejorando. Neblinas",
+            "viento": "NW 10-30 km/h a variables 10-20 km/h"
+          }
+        ]
+      },
+      {
+        "dia": "después",
+        "grupo": "Viernes 25",
+        "min": 18,
+        "max": 28,
+        "partes": [
+          {
+            "momento": "Mañana",
+            "cielo": "Nuboso y cubierto",
+            "evolucion": "Desmejorando con precipitaciones y tormentas",
             "extra": "Neblinas y bancos de niebla",
-            "viento": "Sector N 10-30 km/h. Periodos de variables 10-20 km/h"
+            "viento": "Variables 0-10 km/h al NE 10-30 km/h"
+          },
+          {
+            "momento": "Tarde/Noche",
+            "cielo": "Cubierto",
+            "evolucion": "Precipitaciones y tormentas",
+            "extra": "Mejoras temporarias. Neblinas",
+            "viento": "Sector E 10-30 km/h"
           }
         ]
       }
