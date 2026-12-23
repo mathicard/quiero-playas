@@ -1,12 +1,12 @@
 {
-  "actualizado": "2026-12-23T16:45:05.626Z",
+  "actualizado": "2026-12-23T23:15:22.276Z",
   "inumet": {
     "pronostico": [
       {
         "dia": "hoy",
         "grupo": "Miércoles 23",
         "min": 22,
-        "max": 29,
+        "max": 33,
         "partes": [
           {
             "momento": "Mañana",
@@ -20,7 +20,7 @@
             "cielo": "Nuboso y cubierto",
             "evolucion": "Precipitaciones y tormentas",
             "extra": "Mejoras temporarias",
-            "viento": "Sector N 10-40 km/h"
+            "viento": "Sector N 10-40 km/h. Ocasionales rachas muy fuertes asociadas a tormentas"
           }
         ]
       },
@@ -69,7 +69,15 @@
         ]
       }
     ],
-    "advertencias": []
+    "advertencias": [
+      {
+        "tipo": "alerta",
+        "fenomeno": "",
+        "nivel": "",
+        "desde": "",
+        "url": "https://www.inumet.gub.uy/"
+      }
+    ]
   },
   "cianobacterias": [],
   "errores": {
