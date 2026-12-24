@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-24T16:38:09.948Z",
+  "actualizado": "2026-12-24T23:05:59.645Z",
   "inumet": {
     "pronostico": [
       {
@@ -18,8 +18,8 @@
           {
             "momento": "Tarde/Noche",
             "cielo": "Nuboso y cubierto",
-            "evolucion": "Precipitaciones y tormentas",
-            "extra": "Mejoras temporarias. Nieblas y neblinas",
+            "evolucion": "Precipitaciones",
+            "extra": "Nieblas y neblinas",
             "viento": "NW 10-40 km/h a variables 10-20 km/h"
           }
         ]
@@ -42,7 +42,7 @@
             "cielo": "Cubierto",
             "evolucion": "Precipitaciones y tormentas",
             "extra": "Mejoras temporarias. Neblinas",
-            "viento": "Sector E 10-30 km/h"
+            "viento": "NE al N 10-30 km/h. rachas de hasta 50 km/h. Rachas fuertes asociadas a tormentas"
           }
         ]
       },
@@ -55,29 +55,21 @@
           {
             "momento": "Mañana",
             "cielo": "Nuboso y cubierto",
-            "evolucion": "",
-            "extra": "Neblinas y bancos de niebla",
-            "viento": "Sector E al sector S 10-30 km/h"
+            "evolucion": "Precipitaciones y tormentas",
+            "extra": "Mejorando. Nieblas y neblinas",
+            "viento": "Sector E al sector S 10-30 km/h, rachas de hasta 50 km/h"
           },
           {
             "momento": "Tarde/Noche",
             "cielo": "Disminución de nubosidad",
             "evolucion": "",
             "extra": "",
-            "viento": "Sector S 20-40 km/h"
+            "viento": "Sector S 20-40 km/h, rachas de hasta 50 km/h en zonas costeras"
           }
         ]
       }
     ],
-    "advertencias": [
-      {
-        "tipo": "alerta",
-        "fenomeno": "",
-        "nivel": "",
-        "desde": "",
-        "url": "https://www.inumet.gub.uy/"
-      }
-    ]
+    "advertencias": []
   },
   "cianobacterias": [],
   "errores": {
