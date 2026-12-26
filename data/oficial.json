@@ -1,33 +1,11 @@
 {
-  "actualizado": "2026-12-25T16:41:30.334Z",
+  "actualizado": "2026-12-26T15:45:56.772Z",
   "inumet": {
     "pronostico": [
       {
         "dia": "hoy",
-        "grupo": "Viernes 25",
-        "min": 18,
-        "max": 28,
-        "partes": [
-          {
-            "momento": "Mañana",
-            "cielo": "Nuboso y cubierto",
-            "evolucion": "Desmejorando con precipitaciones y tormentas",
-            "extra": "Neblinas y bancos de niebla",
-            "viento": "Variables 0-10 km/h al NE 10-30 km/h"
-          },
-          {
-            "momento": "Tarde/Noche",
-            "cielo": "Cubierto",
-            "evolucion": "Precipitaciones y tormentas",
-            "extra": "Mejoras temporarias. Nieblas y neblinas",
-            "viento": "Sector N 10-30 km/h. rachas de hasta 50 km/h a variables 0-20 km/h. Rachas muy fuertes asociadas a tormentas"
-          }
-        ]
-      },
-      {
-        "dia": "mañana",
         "grupo": "Sábado 26",
-        "min": 16,
+        "min": 19,
         "max": 29,
         "partes": [
           {
@@ -40,14 +18,14 @@
           {
             "momento": "Tarde/Noche",
             "cielo": "Disminución de nubosidad",
-            "evolucion": "",
+            "evolucion": "Probables precipitaciones aisladas",
             "extra": "",
-            "viento": "Sector S 20-40 km/h, rachas de hasta 50 km/h en zonas costeras"
+            "viento": "Sector S 10-30 km/h, rachas de hasta 40 km/h en zonas costeras"
           }
         ]
       },
       {
-        "dia": "después",
+        "dia": "mañana",
         "grupo": "Domingo 27",
         "min": 14,
         "max": 27,
@@ -67,17 +45,31 @@
             "viento": "S al sector E 10-30 km/h"
           }
         ]
+      },
+      {
+        "dia": "después",
+        "grupo": "Lunes 28",
+        "min": 11,
+        "max": 27,
+        "partes": [
+          {
+            "momento": "Mañana",
+            "cielo": "Claro y algo nuboso",
+            "evolucion": "Neblinas",
+            "extra": "",
+            "viento": "Sector E 10-30 km/h"
+          },
+          {
+            "momento": "Tarde/Noche",
+            "cielo": "Claro y algo nuboso, períodos de nuboso",
+            "evolucion": "Neblinas",
+            "extra": "",
+            "viento": "NE y E 10-30 km/h, rachas de hasta 50 km/h en zonas costeras"
+          }
+        ]
       }
     ],
-    "advertencias": [
-      {
-        "tipo": "alerta",
-        "fenomeno": "",
-        "nivel": "",
-        "desde": "",
-        "url": "https://www.inumet.gub.uy/"
-      }
-    ]
+    "advertencias": []
   },
   "cianobacterias": [],
   "errores": {
