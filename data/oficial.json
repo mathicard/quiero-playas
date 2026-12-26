@@ -1,12 +1,12 @@
 {
-  "actualizado": "2026-12-26T15:45:56.772Z",
+  "actualizado": "2026-12-26T22:04:45.692Z",
   "inumet": {
     "pronostico": [
       {
         "dia": "hoy",
         "grupo": "Sábado 26",
         "min": 19,
-        "max": 29,
+        "max": 30,
         "partes": [
           {
             "momento": "Mañana",
@@ -17,8 +17,8 @@
           },
           {
             "momento": "Tarde/Noche",
-            "cielo": "Disminución de nubosidad",
-            "evolucion": "Probables precipitaciones aisladas",
+            "cielo": "Claro y algo nuboso, períodos de nuboso",
+            "evolucion": "",
             "extra": "",
             "viento": "Sector S 10-30 km/h, rachas de hasta 40 km/h en zonas costeras"
           }
@@ -50,7 +50,7 @@
         "dia": "después",
         "grupo": "Lunes 28",
         "min": 11,
-        "max": 27,
+        "max": 25,
         "partes": [
           {
             "momento": "Mañana",
