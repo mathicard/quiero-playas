@@ -1,53 +1,31 @@
 {
-  "actualizado": "2026-12-26T22:04:45.692Z",
+  "actualizado": "2026-12-27T16:22:31.855Z",
   "inumet": {
     "pronostico": [
       {
         "dia": "hoy",
-        "grupo": "Sábado 26",
-        "min": 19,
-        "max": 30,
-        "partes": [
-          {
-            "momento": "Mañana",
-            "cielo": "Nuboso y cubierto",
-            "evolucion": "Precipitaciones y tormentas",
-            "extra": "Mejorando. Nieblas y neblinas",
-            "viento": "Sector E al sector S 10-30 km/h, rachas de hasta 60 km/h"
-          },
-          {
-            "momento": "Tarde/Noche",
-            "cielo": "Claro y algo nuboso, períodos de nuboso",
-            "evolucion": "",
-            "extra": "",
-            "viento": "Sector S 10-30 km/h, rachas de hasta 40 km/h en zonas costeras"
-          }
-        ]
-      },
-      {
-        "dia": "mañana",
         "grupo": "Domingo 27",
-        "min": 14,
+        "min": 15,
         "max": 27,
         "partes": [
           {
             "momento": "Mañana",
             "cielo": "Claro y algo nuboso, períodos de nuboso",
-            "evolucion": "Neblinas",
-            "extra": "",
-            "viento": "Sector S 10-30 km/h. Período de variables 0-10 km/h"
+            "evolucion": "Baja probabilidad de precipitaciones",
+            "extra": "Neblinas",
+            "viento": "S al SW 10-30 km/h"
           },
           {
             "momento": "Tarde/Noche",
             "cielo": "Algo nuboso y nuboso, períodos de claro",
-            "evolucion": "Neblinas",
-            "extra": "",
-            "viento": "S al sector E 10-30 km/h"
+            "evolucion": "Precipitaciones aisladas",
+            "extra": "Mejorando. Neblinas",
+            "viento": "SW al SE 10-30 km/h"
           }
         ]
       },
       {
-        "dia": "después",
+        "dia": "mañana",
         "grupo": "Lunes 28",
         "min": 11,
         "max": 25,
@@ -57,14 +35,36 @@
             "cielo": "Claro y algo nuboso",
             "evolucion": "Neblinas",
             "extra": "",
-            "viento": "Sector E 10-30 km/h"
+            "viento": "E y NE 10-30 km/h"
           },
           {
             "momento": "Tarde/Noche",
-            "cielo": "Claro y algo nuboso, períodos de nuboso",
+            "cielo": "Algo nuboso y nuboso",
             "evolucion": "Neblinas",
             "extra": "",
-            "viento": "NE y E 10-30 km/h, rachas de hasta 50 km/h en zonas costeras"
+            "viento": "NE 10-30 km/h, rachas de hasta 50 km/h en zonas costeras"
+          }
+        ]
+      },
+      {
+        "dia": "después",
+        "grupo": "Martes 29",
+        "min": 15,
+        "max": 30,
+        "partes": [
+          {
+            "momento": "Mañana",
+            "cielo": "Nuboso",
+            "evolucion": "Nieblas y neblinas",
+            "extra": "",
+            "viento": "Sector N 10-20 km/h"
+          },
+          {
+            "momento": "Tarde/Noche",
+            "cielo": "Nuboso",
+            "evolucion": "Neblinas y bancos de niebla",
+            "extra": "",
+            "viento": "Sector N 10-30 km/h. Periodos del SE en zonas costeras"
           }
         ]
       }
