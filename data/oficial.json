@@ -1,12 +1,12 @@
 {
-  "actualizado": "2026-12-29T17:25:00.511Z",
+  "actualizado": "2026-12-29T23:46:57.518Z",
   "inumet": {
     "pronostico": [
       {
         "dia": "hoy",
         "grupo": "Martes 29",
         "min": 15,
-        "max": 32,
+        "max": 33,
         "partes": [
           {
             "momento": "Mañana",
@@ -17,8 +17,8 @@
           },
           {
             "momento": "Tarde/Noche",
-            "cielo": "Nuboso, períodos de cubierto",
-            "evolucion": "Precipitaciones y probables tormentas",
+            "cielo": "Nuboso a cubierto",
+            "evolucion": "Probables tormentas aisladas",
             "extra": "Neblinas y bancos de niebla",
             "viento": "Sector N 10-30 km/h. Periodos del SE en zonas costeras"
           }
@@ -35,7 +35,7 @@
             "cielo": "Nuboso, períodos de cubierto",
             "evolucion": "Desmejorando con precipitaciones y tormentas",
             "extra": "Neblinas",
-            "viento": "NW 15–30 km/h. Rachas muy fuertes asociadas a tormentas"
+            "viento": "NW al SW 15–40 km/h. Rachas fuertes asociadas a tormentas"
           },
           {
             "momento": "Tarde/Noche",
@@ -61,23 +61,15 @@
           },
           {
             "momento": "Tarde/Noche",
-            "cielo": "Claro y algo nuboso",
+            "cielo": "Claro y algo nuboso, períodos de nuboso",
             "evolucion": "Neblinas",
             "extra": "",
-            "viento": "SW y S al NE 10-30 km/h"
+            "viento": "SW y S al NE 10-30 km/h. Períodos de variables 0-10 km/h"
           }
         ]
       }
     ],
-    "advertencias": [
-      {
-        "tipo": "alerta",
-        "fenomeno": "",
-        "nivel": "",
-        "desde": "",
-        "url": "https://www.inumet.gub.uy/"
-      }
-    ]
+    "advertencias": []
   },
   "cianobacterias": [],
   "errores": {
