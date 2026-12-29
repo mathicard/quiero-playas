@@ -1,53 +1,31 @@
 {
-  "actualizado": "2026-12-28T20:11:28.814Z",
+  "actualizado": "2026-12-29T03:46:54.149Z",
   "inumet": {
     "pronostico": [
       {
         "dia": "hoy",
-        "grupo": "Lunes 28",
-        "min": 9,
-        "max": 27,
-        "partes": [
-          {
-            "momento": "Mañana",
-            "cielo": "Nuboso, períodos de cubierto",
-            "evolucion": "Neblinas y bancos de niebla",
-            "extra": "",
-            "viento": "E al NE 10-30 km/h"
-          },
-          {
-            "momento": "Tarde/Noche",
-            "cielo": "Nuboso y cubierto, períodos de algo nuboso",
-            "evolucion": "Neblinas",
-            "extra": "",
-            "viento": "NE 10-30 km/h, rachas de hasta 50 km/h en zonas costeras"
-          }
-        ]
-      },
-      {
-        "dia": "mañana",
         "grupo": "Martes 29",
         "min": 15,
         "max": 32,
         "partes": [
           {
             "momento": "Mañana",
-            "cielo": "Algo nuboso y nuboso, períodos de cubierto",
-            "evolucion": "Nieblas y neblinas",
-            "extra": "",
+            "cielo": "Claro y algo nuboso, períodos de nuboso",
+            "evolucion": "Precipitaciones escasas",
+            "extra": "Nieblas y neblinas",
             "viento": "NE al NW 10-30 km/h, periodo de variables 0-10 km/h"
           },
           {
             "momento": "Tarde/Noche",
             "cielo": "Nuboso, períodos de cubierto",
-            "evolucion": "Neblinas y bancos de niebla",
-            "extra": "",
+            "evolucion": "Precipitaciones y probables tormentas",
+            "extra": "Neblinas y bancos de niebla",
             "viento": "Sector N 10-30 km/h. Periodos del SE en zonas costeras"
           }
         ]
       },
       {
-        "dia": "después",
+        "dia": "mañana",
         "grupo": "Miércoles 30",
         "min": 17,
         "max": 27,
@@ -63,8 +41,30 @@
             "momento": "Tarde/Noche",
             "cielo": "Nuboso y cubierto",
             "evolucion": "Precipitaciones y tormentas",
-            "extra": "Mejorando",
-            "viento": "NW 15–30 km/h rotando al S y SE 20-40 km/h, rachas de hasta 50 km/h"
+            "extra": "Ventoso en zonas costeras",
+            "viento": "NW 15–30 km/h rotando SW y S 20-40 km/h, rachas de hasta 60 km/h en zonas costeras"
+          }
+        ]
+      },
+      {
+        "dia": "después",
+        "grupo": "Jueves 31",
+        "min": 13,
+        "max": 23,
+        "partes": [
+          {
+            "momento": "Mañana",
+            "cielo": "Disminución de nubosidad",
+            "evolucion": "Neblinas y bancos de niebla",
+            "extra": "",
+            "viento": "SW y S 10-30 km/h, rachas de hasta 50 km/h en zonas costeras"
+          },
+          {
+            "momento": "Tarde/Noche",
+            "cielo": "Claro y algo nuboso",
+            "evolucion": "Neblinas",
+            "extra": "",
+            "viento": "SW y S al NE 10-30 km/h"
           }
         ]
       }
