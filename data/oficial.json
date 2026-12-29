@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-29T03:46:54.149Z",
+  "actualizado": "2026-12-29T17:25:00.511Z",
   "inumet": {
     "pronostico": [
       {
@@ -35,14 +35,14 @@
             "cielo": "Nuboso, períodos de cubierto",
             "evolucion": "Desmejorando con precipitaciones y tormentas",
             "extra": "Neblinas",
-            "viento": "NW 15–30 km/h"
+            "viento": "NW 15–30 km/h. Rachas muy fuertes asociadas a tormentas"
           },
           {
             "momento": "Tarde/Noche",
             "cielo": "Nuboso y cubierto",
             "evolucion": "Precipitaciones y tormentas",
             "extra": "Ventoso en zonas costeras",
-            "viento": "NW 15–30 km/h rotando SW y S 20-40 km/h, rachas de hasta 60 km/h en zonas costeras"
+            "viento": "NW 15–30 km/h rotando SW y S 20-40 km/h: Rachas de hasta 80 km/h en zonas costeras"
           }
         ]
       },
@@ -69,7 +69,15 @@
         ]
       }
     ],
-    "advertencias": []
+    "advertencias": [
+      {
+        "tipo": "alerta",
+        "fenomeno": "",
+        "nivel": "",
+        "desde": "",
+        "url": "https://www.inumet.gub.uy/"
+      }
+    ]
   },
   "cianobacterias": [],
   "errores": {
