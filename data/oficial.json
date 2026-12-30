@@ -1,12 +1,12 @@
 {
-  "actualizado": "2026-12-30T17:09:34.868Z",
+  "actualizado": "2026-12-30T23:47:12.614Z",
   "inumet": {
     "pronostico": [
       {
         "dia": "hoy",
         "grupo": "Miércoles 30",
         "min": 19,
-        "max": 27,
+        "max": 24,
         "partes": [
           {
             "momento": "Mañana",
@@ -18,9 +18,9 @@
           {
             "momento": "Tarde/Noche",
             "cielo": "Nuboso y cubierto",
-            "evolucion": "Precipitaciones aisladas y baja probabilidad de tormentas",
+            "evolucion": "Precipitaciones aisladas",
             "extra": "Descenso de temperatura. Ventoso",
-            "viento": "NW 15–30 km/h rotando SW y S 20-40 km/h: Rachas de hasta 80 km/h en zonas costeras"
+            "viento": "SW y S 20-40 km/h: Rachas de hasta 80 km/h en zonas costeras"
           }
         ]
       },
@@ -35,14 +35,14 @@
             "cielo": "Disminución de nubosidad",
             "evolucion": "Neblinas y bancos de niebla",
             "extra": "",
-            "viento": "SW y S 10-30 km/h, rachas de hasta 50 km/h en zonas costeras"
+            "viento": "SW y W 10-30 km/h, rachas de hasta 50 km/h en zonas costeras"
           },
           {
             "momento": "Tarde/Noche",
             "cielo": "Claro y algo nuboso, períodos de nuboso",
             "evolucion": "Neblinas",
             "extra": "",
-            "viento": "SW y S al NE 10-30 km/h. Períodos de variables 0-10 km/h"
+            "viento": "SW al sector N 10-30 km/h. Períodos de variables 0-10 km/h"
           }
         ]
       },
