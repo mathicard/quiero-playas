@@ -1,53 +1,31 @@
 {
-  "actualizado": "2026-12-29T23:46:57.518Z",
+  "actualizado": "2026-12-30T17:09:34.868Z",
   "inumet": {
     "pronostico": [
       {
         "dia": "hoy",
-        "grupo": "Martes 29",
-        "min": 15,
-        "max": 33,
-        "partes": [
-          {
-            "momento": "Mañana",
-            "cielo": "Claro y algo nuboso, períodos de nuboso",
-            "evolucion": "Precipitaciones escasas",
-            "extra": "Nieblas y neblinas",
-            "viento": "NE al NW 10-30 km/h, periodo de variables 0-10 km/h"
-          },
-          {
-            "momento": "Tarde/Noche",
-            "cielo": "Nuboso a cubierto",
-            "evolucion": "Probables tormentas aisladas",
-            "extra": "Neblinas y bancos de niebla",
-            "viento": "Sector N 10-30 km/h. Periodos del SE en zonas costeras"
-          }
-        ]
-      },
-      {
-        "dia": "mañana",
         "grupo": "Miércoles 30",
-        "min": 17,
+        "min": 19,
         "max": 27,
         "partes": [
           {
             "momento": "Mañana",
             "cielo": "Nuboso, períodos de cubierto",
-            "evolucion": "Desmejorando con precipitaciones y tormentas",
+            "evolucion": "Precipitaciones y tormentas",
             "extra": "Neblinas",
             "viento": "NW al SW 15–40 km/h. Rachas fuertes asociadas a tormentas"
           },
           {
             "momento": "Tarde/Noche",
             "cielo": "Nuboso y cubierto",
-            "evolucion": "Precipitaciones y tormentas",
-            "extra": "Ventoso en zonas costeras",
+            "evolucion": "Precipitaciones aisladas y baja probabilidad de tormentas",
+            "extra": "Descenso de temperatura. Ventoso",
             "viento": "NW 15–30 km/h rotando SW y S 20-40 km/h: Rachas de hasta 80 km/h en zonas costeras"
           }
         ]
       },
       {
-        "dia": "después",
+        "dia": "mañana",
         "grupo": "Jueves 31",
         "min": 13,
         "max": 23,
@@ -67,9 +45,39 @@
             "viento": "SW y S al NE 10-30 km/h. Períodos de variables 0-10 km/h"
           }
         ]
+      },
+      {
+        "dia": "después",
+        "grupo": "Viernes 01",
+        "min": 11,
+        "max": 26,
+        "partes": [
+          {
+            "momento": "Mañana",
+            "cielo": "Claro y algo nuboso",
+            "evolucion": "Neblinas y bancos de niebla",
+            "extra": "",
+            "viento": "Sector N sector E 10-30 km/h. Períodos de variables 10-20 km/h"
+          },
+          {
+            "momento": "Tarde/Noche",
+            "cielo": "Claro y algo nuboso, períodos de nuboso",
+            "evolucion": "Neblinas y bancos de niebla",
+            "extra": "",
+            "viento": "SE y E 10-30 km/h"
+          }
+        ]
       }
     ],
-    "advertencias": []
+    "advertencias": [
+      {
+        "tipo": "alerta",
+        "fenomeno": "",
+        "nivel": "",
+        "desde": "",
+        "url": "https://www.inumet.gub.uy/"
+      }
+    ]
   },
   "cianobacterias": [],
   "errores": {
