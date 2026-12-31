@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-31T17:22:31.623Z",
+  "actualizado": "2026-12-31T23:44:59.043Z",
   "inumet": {
     "pronostico": [
       {
@@ -17,10 +17,10 @@
           },
           {
             "momento": "Tarde/Noche",
-            "cielo": "Claro y algo nuboso, períodos de nuboso",
-            "evolucion": "Neblinas",
+            "cielo": "Claro y algo nuboso",
+            "evolucion": "",
             "extra": "",
-            "viento": "SW al sector N 10-30 km/h. Períodos de variables 0-10 km/h"
+            "viento": "SE al sector N 10-30 km/h. Períodos de variables 0-10 km/h"
           }
         ]
       },
@@ -28,14 +28,14 @@
         "dia": "mañana",
         "grupo": "Viernes 01",
         "min": 11,
-        "max": 26,
+        "max": 27,
         "partes": [
           {
             "momento": "Mañana",
             "cielo": "Claro y algo nuboso",
             "evolucion": "Neblinas y bancos de niebla",
             "extra": "",
-            "viento": "Sector N sector S 10-30 km/h, rachas de hasta 40 km/h. Períodos de variables 10-20 km/h"
+            "viento": "Sector N al sector S 10-30 km/h, rachas de hasta 40 km/h. Períodos de variables 10-20 km/h"
           },
           {
             "momento": "Tarde/Noche",
