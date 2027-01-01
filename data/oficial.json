@@ -1,41 +1,19 @@
 {
-  "actualizado": "2026-12-31T23:44:59.043Z",
+  "actualizado": "2027-01-01T17:36:55.268Z",
   "inumet": {
     "pronostico": [
       {
         "dia": "hoy",
-        "grupo": "Jueves 31",
-        "min": 8,
-        "max": 23,
-        "partes": [
-          {
-            "momento": "Mañana",
-            "cielo": "Disminución de nubosidad",
-            "evolucion": "Neblinas y bancos de niebla",
-            "extra": "",
-            "viento": "SW 10-30 km/h, rachas de hasta 40 km/h en zonas costeras"
-          },
-          {
-            "momento": "Tarde/Noche",
-            "cielo": "Claro y algo nuboso",
-            "evolucion": "",
-            "extra": "",
-            "viento": "SE al sector N 10-30 km/h. Períodos de variables 0-10 km/h"
-          }
-        ]
-      },
-      {
-        "dia": "mañana",
         "grupo": "Viernes 01",
-        "min": 11,
-        "max": 27,
+        "min": 12,
+        "max": 28,
         "partes": [
           {
             "momento": "Mañana",
             "cielo": "Claro y algo nuboso",
             "evolucion": "Neblinas y bancos de niebla",
             "extra": "",
-            "viento": "Sector N al sector S 10-30 km/h, rachas de hasta 40 km/h. Períodos de variables 10-20 km/h"
+            "viento": "NW al sector S 10-30 km/h, rachas de hasta 40 km/h. Períodos de variables 10-20 km/h"
           },
           {
             "momento": "Tarde/Noche",
@@ -47,7 +25,7 @@
         ]
       },
       {
-        "dia": "después",
+        "dia": "mañana",
         "grupo": "Sábado 02",
         "min": 13,
         "max": 27,
@@ -61,10 +39,32 @@
           },
           {
             "momento": "Tarde/Noche",
-            "cielo": "Algo nuboso",
+            "cielo": "Claro y algo nuboso",
             "evolucion": "Neblinas",
             "extra": "",
             "viento": "Sector E 10-40 km/h"
+          }
+        ]
+      },
+      {
+        "dia": "después",
+        "grupo": "Domingo 03",
+        "min": 13,
+        "max": 28,
+        "partes": [
+          {
+            "momento": "Mañana",
+            "cielo": "Claro y algo nuboso a nuboso",
+            "evolucion": "Neblinas y bancos de niebla",
+            "extra": "",
+            "viento": "NE y E 20-40 km/h"
+          },
+          {
+            "momento": "Tarde/Noche",
+            "cielo": "Nuboso, períodos de cubierto",
+            "evolucion": "Baja probabilidad de precipitaciones",
+            "extra": "",
+            "viento": "NE 10-30 km/h, rachas de hasta 40 km/h en zonas costeras"
           }
         ]
       }
