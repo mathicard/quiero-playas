@@ -10,12 +10,14 @@
     polonio: { lat: -34.38, lon: -53.80, mlat: -34.42, mlon: -53.66 },
     diablo: { lat: -34.00, lon: -53.54, mlat: -34.04, mlon: -53.40 },
     // Maldonado
-    piriapolis: { lat: -34.87, lon: -55.27, mlat: -35.00, mlon: -55.25 },
+    piriapolis: { lat: -34.85, lon: -55.30, mlat: -34.98, mlon: -55.28 },
     puntaeste: { lat: -34.94, lon: -54.93, mlat: -35.06, mlon: -54.86 },
     barra: { lat: -34.88, lon: -54.75, mlat: -35.00, mlon: -54.72 },
     // Canelones
     costa: { lat: -34.82, lon: -55.93, mlat: -34.93, mlon: -55.93 },
     costaoro: { lat: -34.77, lon: -55.72, mlat: -34.88, mlon: -55.72 },
+    costaazul: { lat: -34.77, lon: -55.60, mlat: -34.88, mlon: -55.60 },
+    costaeste: { lat: -34.78, lon: -55.45, mlat: -34.89, mlon: -55.45 },
     // Montevideo
     montevideo: { lat: -34.91, lon: -56.12, mlat: -34.99, mlon: -56.10 }
   };
@@ -59,9 +61,15 @@
     ...mk("Rocha", "La Coronilla", "diablo", [
       ["la-coronilla", "Playa La Coronilla", 95, 1, -33.8870, -53.5110],
       ["barra-del-chuy", "Barra del Chuy", 100, 1, -33.7400, -53.3700]]),
+    ...mk("Maldonado", "Solís y Las Flores", "piriapolis", [
+      ["solis", "Balneario Solís", 215, 0.9, -34.7931, -55.3833],
+      ["bella-vista", "Playa Bella Vista", 220, 0.9, -34.8040, -55.3600],
+      ["las-flores", "Playa Las Flores", 220, 0.9, -34.8150, -55.3300],
+      ["playa-verde-mald", "Playa Verde (Maldonado)", 220, 0.9, -34.8264, -55.3139]]),
     ...mk("Maldonado", "Piriápolis", "piriapolis", [
-      ["piriapolis-hermosa", "Playa Hermosa", 190, 0.8, -34.8650, -55.3050],
-      ["piriapolis-grande", "Playa Grande (Piriápolis)", 185, 0.8, -34.8650, -55.2780],
+      ["piriapolis-hermosa", "Playa Hermosa", 215, 0.8, -34.8420, -55.3000],
+      ["piriapolis-grande", "Playa Grande (Piriápolis)", 200, 0.8, -34.8560, -55.2820],
+      ["punta-fria", "Playa Punta Fría", 190, 0.6, -34.8700, -55.2620],
       ["punta-colorada", "Playa Punta Colorada", 195, 0.9, -34.9480, -55.2100]]),
     ...mk("Maldonado", "Punta Ballena", "puntaeste", [
       ["portezuelo", "Playa Portezuelo", 190, 0.9, -34.9080, -55.0270],
@@ -72,23 +80,36 @@
     ...mk("Maldonado", "La Barra", "barra", [
       ["la-barra", "Playa de La Barra", 130, 1, -34.9090, -54.8780],
       ["montoya", "Playa Montoya", 120, 1, -34.8890, -54.8390],
-      ["manantiales", "Playa Manantiales", 120, 1, -34.8760, -54.7970]]),
+      ["manantiales", "Playa Manantiales", 120, 1, -34.8760, -54.7970],
+      ["bikini", "Playa Bikini", 125, 1, -34.8730, -54.7930]]),
     ...mk("Maldonado", "José Ignacio", "barra", [
       ["ji-brava", "Playa Brava (José Ignacio)", 150, 1, -34.8420, -54.6380],
-      ["ji-mansa", "Playa Mansa (José Ignacio)", 225, 0.8, -34.8440, -54.6460]]),
+      ["ji-mansa", "Playa Mansa (José Ignacio)", 225, 0.8, -34.8440, -54.6460],
+      ["garzon", "Playa Laguna Garzón", 150, 1, -34.8020, -54.5450]]),
     ...mk("Canelones", "Ciudad de la Costa", "costa", [
       ["shangrila", "Playa Shangrilá", 165, 1, -34.8340, -55.9900],
-      ["lagomar", "Playa Lagomar", 165, 1, -34.8250, -55.9400]]),
+      ["lagomar", "Playa Lagomar", 165, 1, -34.8250, -55.9400],
+      ["solymar", "Playa Solymar", 165, 1, -34.8180, -55.9100]]),
     ...mk("Canelones", "Salinas", "costa", [
       ["neptunia", "Playa Neptunia", 165, 1, -34.8000, -55.8900],
       ["pinamar", "Playa Pinamar", 165, 1, -34.7950, -55.8600],
-      ["salinas", "Playa Salinas", 165, 1, -34.7850, -55.8300]]),
+      ["salinas", "Playa Salinas", 165, 1, -34.7850, -55.8300],
+      ["marindia", "Playa Marindia", 165, 1, -34.7800, -55.8050]]),
     ...mk("Canelones", "Atlántida", "costaoro", [
-      ["marindia", "Playa Marindia", 165, 1, -34.7800, -55.8000],
-      ["atlantida", "Playa Atlántida", 165, 1, -34.7750, -55.7600],
-      ["las-toscas", "Playa Las Toscas", 165, 1, -34.7720, -55.7200]]),
+      ["villa-argentina", "Playa Villa Argentina", 165, 1, -34.7780, -55.7850],
+      ["atlantida", "Playa Atlántida", 165, 1, -34.7750, -55.7610],
+      ["las-toscas", "Playa Las Toscas", 170, 1, -34.7710, -55.7400]]),
     ...mk("Canelones", "Parque del Plata", "costaoro", [
-      ["parque-del-plata", "Playa Parque del Plata", 165, 1, -34.7650, -55.6550]]),
+      ["parque-del-plata", "Playa Parque del Plata", 170, 1, -34.7650, -55.7000],
+      ["la-floresta", "Playa La Floresta", 175, 1, -34.7640, -55.6750]]),
+    ...mk("Canelones", "Costa Azul", "costaazul", [
+      ["costa-azul-can", "Playa Costa Azul", 180, 1, -34.7667, -55.6500],
+      ["bello-horizonte", "Playa Bello Horizonte", 180, 1, -34.7722, -55.6439],
+      ["guazuvira", "Playa Guazuvirá", 185, 1, -34.7622, -55.6389],
+      ["santa-lucia-del-este", "Playa Santa Lucía del Este", 190, 1, -34.7750, -55.5350]]),
+    ...mk("Canelones", "Cuchilla Alta", "costaeste", [
+      ["cuchilla-alta", "Playa Cuchilla Alta", 195, 1, -34.7800, -55.4870],
+      ["jaureguiberry", "Playa Jaureguiberry", 200, 1, -34.7930, -55.4000]]),
     ...mk("Montevideo", "Montevideo", "montevideo", [
       ["ramirez", "Playa Ramírez", 170, 1, -34.9180, -56.1700],
       ["pocitos", "Playa Pocitos", 150, 0.9, -34.9130, -56.1500],

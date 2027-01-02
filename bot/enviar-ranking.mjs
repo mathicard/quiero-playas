@@ -111,6 +111,24 @@ async function resumenDelDia(H, mejor, today) {
   return av.length ? t + " Ojo: " + av.join("; ") + "." : t;
 }
 
+// Mejor playa de cada uno de los otros departamentos en el mismo tramo horario (si falla la consulta, se omite)
+async function otrosDepartamentos(today, T) {
+  try {
+    const deptos = P.DEPTS.filter(d => d !== "Rocha");
+    const nombres = [...new Set(deptos.flatMap(d => P.pointsOf(d)))];
+    const f = await P.fetchForecast(2, 0, nombres);
+    const H = f.filter(h => h.day === today && h.hour >= T.desde && h.hour <= T.hasta);
+    if (!H.length) return [];
+    const out = [];
+    for (const d of deptos) {
+      const bs = P.ALL_BEACHES.filter(b => b.dept === d);
+      const mejor = bs.map(b => ({ b, avg: Math.round(H.reduce((t, h) => t + P.scoreBeach(b, h).total, 0) / H.length) })).sort((a, b) => b.avg - a.avg)[0];
+      out.push(`${puntoColor(mejor.avg)} ${d}: ${mejor.b.name} (${mejor.avg})`);
+    }
+    return out;
+  } catch (e) { console.error("Otros departamentos:", e.message); return []; }
+}
+
 async function mensajeTurno(todas, today, turno, f) {
   const T = TURNOS[turno];
   const H = todas.filter(h => h.day === today && h.hour >= T.desde && h.hour <= T.hasta);
@@ -139,6 +157,8 @@ async function mensajeTurno(todas, today, turno, f) {
 
   const datos = lineaDatosDelDia(H[0]);
   if (datos) lineas.push("", datos);
+  const otros = await otrosDepartamentos(today, T);
+  if (otros.length) lineas.push("", "🌎 La mejor en otros departamentos:", ...otros);
   const ofi = lineaInumet(f, "hoy", turno === "mañana" ? 0 : 1);
   if (ofi) lineas.push("", ofi);
 
