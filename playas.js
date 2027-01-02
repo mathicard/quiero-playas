@@ -5,29 +5,105 @@
   // Puntos de pronóstico: tiempo en tierra y olas mar adentro
   const POINTS = {
     paloma:  { lat: -34.66, lon: -54.16, mlat: -34.72, mlon: -54.15 },
-    pedrera: { lat: -34.59, lon: -54.12, mlat: -34.63, mlon: -54.07 }
+    pedrera: { lat: -34.59, lon: -54.12, mlat: -34.63, mlon: -54.07 },
+    // Rocha norte
+    polonio: { lat: -34.38, lon: -53.80, mlat: -34.42, mlon: -53.66 },
+    diablo: { lat: -34.00, lon: -53.54, mlat: -34.04, mlon: -53.40 },
+    // Maldonado
+    piriapolis: { lat: -34.87, lon: -55.27, mlat: -35.00, mlon: -55.25 },
+    puntaeste: { lat: -34.94, lon: -54.93, mlat: -35.06, mlon: -54.86 },
+    barra: { lat: -34.88, lon: -54.75, mlat: -35.00, mlon: -54.72 },
+    // Canelones
+    costa: { lat: -34.82, lon: -55.93, mlat: -34.93, mlon: -55.93 },
+    costaoro: { lat: -34.77, lon: -55.72, mlat: -34.88, mlon: -55.72 },
+    // Montevideo
+    montevideo: { lat: -34.91, lon: -56.12, mlat: -34.99, mlon: -56.10 }
   };
 
   // face: rumbo hacia el mar en grados (90 = este, 180 = sur, 270 = oeste)
   // shelter: 1 = playa abierta, 0,5 = muy protegida (baja el efecto del viento y las olas)
   const BEACHES = [
-    { id: "punta-rubia", name: "Punta Rubia", face: 130, shelter: 1, zone: "La Pedrera", city: "La Pedrera", point: "pedrera" },
-    { id: "el-desplayado", name: "El Desplayado", face: 125, shelter: 0.8, zone: "La Pedrera", city: "La Pedrera", point: "pedrera" },
-    { id: "playa-del-barco", name: "Playa del Barco", face: 150, shelter: 1, zone: "La Pedrera", city: "La Pedrera", point: "pedrera" },
-    { id: "costa-azul", name: "Costa Azul", face: 140, shelter: 1, zone: "Este" },
-    { id: "la-aguada", name: "La Aguada", face: 150, shelter: 1, zone: "Este" },
-    { id: "bahia-grande", name: "Bahía Grande", face: 110, shelter: 0.7, zone: "Bahía" },
-    { id: "bahia-chica", name: "Bahía Chica", face: 100, shelter: 0.6, zone: "Bahía", lowTide: "con marea baja se llega caminando a la isla La Tuna; preguntá a los guardavidas" },
-    { id: "la-batidora", name: "La Batidora", face: 115, shelter: 0.8, zone: "Faro" },
-    { id: "playa-del-faro", name: "Playa del Faro", face: 165, shelter: 0.6, zone: "Faro", lowTide: "con marea baja quedan piscinas entre las rocas" },
-    { id: "la-balconada", name: "La Balconada", face: 205, shelter: 0.9, zone: "Faro" },
-    { id: "el-cabito", name: "El Cabito", face: 210, shelter: 0.8, zone: "Oeste", lowTide: "con marea baja quedan piscinas entre las rocas" },
-    { id: "los-botes", name: "Los Botes", face: 215, shelter: 1, zone: "Oeste" },
-    { id: "anaconda", name: "Anaconda", face: 200, shelter: 1, zone: "Oeste" },
-    { id: "la-serena", name: "La Serena", face: 190, shelter: 1, zone: "Oeste" }
+    { id: "punta-rubia", lat: -34.58, lon: -54.116, name: "Punta Rubia", face: 130, shelter: 1, zone: "La Pedrera", city: "La Pedrera", point: "pedrera" },
+    { id: "el-desplayado", lat: -34.585, lon: -54.118, name: "El Desplayado", face: 125, shelter: 0.8, zone: "La Pedrera", city: "La Pedrera", point: "pedrera" },
+    { id: "playa-del-barco", lat: -34.59, lon: -54.12, name: "Playa del Barco", face: 150, shelter: 1, zone: "La Pedrera", city: "La Pedrera", point: "pedrera" },
+    { id: "costa-azul", lat: -34.633, lon: -54.133, name: "Costa Azul", face: 140, shelter: 1, zone: "Este" },
+    { id: "la-aguada", lat: -34.645, lon: -54.14, name: "La Aguada", face: 150, shelter: 1, zone: "Este" },
+    { id: "bahia-grande", lat: -34.657, lon: -54.147, name: "Bahía Grande", face: 110, shelter: 0.7, zone: "Bahía" },
+    { id: "bahia-chica", lat: -34.663, lon: -54.149, name: "Bahía Chica", face: 100, shelter: 0.6, zone: "Bahía", lowTide: "con marea baja se llega caminando a la isla La Tuna; preguntá a los guardavidas" },
+    { id: "la-batidora", lat: -34.6667, lon: -54.1515, name: "La Batidora", face: 115, shelter: 0.8, zone: "Faro" },
+    { id: "playa-del-faro", lat: -34.668, lon: -54.1535, name: "Playa del Faro", face: 165, shelter: 0.6, zone: "Faro", lowTide: "con marea baja quedan piscinas entre las rocas" },
+    { id: "la-balconada", lat: -34.665, lon: -54.161, name: "La Balconada", face: 205, shelter: 0.9, zone: "Faro" },
+    { id: "el-cabito", lat: -34.662, lon: -54.168, name: "El Cabito", face: 210, shelter: 0.8, zone: "Oeste", lowTide: "con marea baja quedan piscinas entre las rocas" },
+    { id: "los-botes", lat: -34.66, lon: -54.175, name: "Los Botes", face: 215, shelter: 1, zone: "Oeste" },
+    { id: "anaconda", lat: -34.658, lon: -54.183, name: "Anaconda", face: 200, shelter: 1, zone: "Oeste" },
+    { id: "la-serena", lat: -34.655, lon: -54.193, name: "La Serena", face: 190, shelter: 1, zone: "Oeste" }
   ];
   BEACHES.forEach(b => { b.city = b.city || "La Paloma"; });
   const CITIES = ["La Paloma", "La Pedrera"];
+
+  // Otros departamentos (orientación y reparo estimados: corregilos en "Ajustes" si conocés la playa)
+  const mk = (dept, city, point, rows) => rows.map(([id, name, face, shelter, lat, lon, extra]) => ({ id, name, face, shelter, lat, lon, zone: city, city, dept, point, ...(extra || {}) }));
+  const OTHERS = [
+    ...mk("Rocha", "Cabo Polonio", "polonio", [
+      ["polonio-sur", "Playa Sur (Cabo Polonio)", 195, 0.9, -34.4060, -53.7880],
+      ["polonio-norte", "Playa Norte (Cabo Polonio)", 70, 1, -34.3960, -53.7790]]),
+    ...mk("Rocha", "Barra de Valizas", "polonio", [
+      ["valizas", "Playa de Valizas", 95, 1, -34.3420, -53.8010]]),
+    ...mk("Rocha", "Punta del Diablo", "diablo", [
+      ["diablo-pescadores", "Playa de los Pescadores", 60, 0.8, -34.0370, -53.5400],
+      ["diablo-rivero", "Playa del Rivero", 100, 0.85, -34.0440, -53.5430],
+      ["diablo-viuda", "Playa de la Viuda", 100, 1, -34.0530, -53.5450],
+      ["diablo-grande", "Playa Grande (Punta del Diablo)", 100, 1, -34.0700, -53.5500]]),
+    ...mk("Rocha", "Santa Teresa", "diablo", [
+      ["santa-teresa", "Playa de Santa Teresa", 95, 1, -34.0130, -53.5380]]),
+    ...mk("Rocha", "La Coronilla", "diablo", [
+      ["la-coronilla", "Playa La Coronilla", 95, 1, -33.8870, -53.5110],
+      ["barra-del-chuy", "Barra del Chuy", 100, 1, -33.7400, -53.3700]]),
+    ...mk("Maldonado", "Piriápolis", "piriapolis", [
+      ["piriapolis-hermosa", "Playa Hermosa", 190, 0.8, -34.8650, -55.3050],
+      ["piriapolis-grande", "Playa Grande (Piriápolis)", 185, 0.8, -34.8650, -55.2780],
+      ["punta-colorada", "Playa Punta Colorada", 195, 0.9, -34.9480, -55.2100]]),
+    ...mk("Maldonado", "Punta Ballena", "puntaeste", [
+      ["portezuelo", "Playa Portezuelo", 190, 0.9, -34.9080, -55.0270],
+      ["punta-ballena", "Playa Punta Ballena", 190, 0.8, -34.9380, -55.0040]]),
+    ...mk("Maldonado", "Punta del Este", "puntaeste", [
+      ["punta-mansa", "Playa Mansa", 255, 0.7, -34.9560, -54.9610],
+      ["punta-brava", "Playa Brava", 110, 1, -34.9510, -54.9360]]),
+    ...mk("Maldonado", "La Barra", "barra", [
+      ["la-barra", "Playa de La Barra", 130, 1, -34.9090, -54.8780],
+      ["montoya", "Playa Montoya", 120, 1, -34.8890, -54.8390],
+      ["manantiales", "Playa Manantiales", 120, 1, -34.8760, -54.7970]]),
+    ...mk("Maldonado", "José Ignacio", "barra", [
+      ["ji-brava", "Playa Brava (José Ignacio)", 150, 1, -34.8420, -54.6380],
+      ["ji-mansa", "Playa Mansa (José Ignacio)", 225, 0.8, -34.8440, -54.6460]]),
+    ...mk("Canelones", "Ciudad de la Costa", "costa", [
+      ["shangrila", "Playa Shangrilá", 165, 1, -34.8340, -55.9900],
+      ["lagomar", "Playa Lagomar", 165, 1, -34.8250, -55.9400]]),
+    ...mk("Canelones", "Salinas", "costa", [
+      ["neptunia", "Playa Neptunia", 165, 1, -34.8000, -55.8900],
+      ["pinamar", "Playa Pinamar", 165, 1, -34.7950, -55.8600],
+      ["salinas", "Playa Salinas", 165, 1, -34.7850, -55.8300]]),
+    ...mk("Canelones", "Atlántida", "costaoro", [
+      ["marindia", "Playa Marindia", 165, 1, -34.7800, -55.8000],
+      ["atlantida", "Playa Atlántida", 165, 1, -34.7750, -55.7600],
+      ["las-toscas", "Playa Las Toscas", 165, 1, -34.7720, -55.7200]]),
+    ...mk("Canelones", "Parque del Plata", "costaoro", [
+      ["parque-del-plata", "Playa Parque del Plata", 165, 1, -34.7650, -55.6550]]),
+    ...mk("Montevideo", "Montevideo", "montevideo", [
+      ["ramirez", "Playa Ramírez", 170, 1, -34.9180, -56.1700],
+      ["pocitos", "Playa Pocitos", 150, 0.9, -34.9130, -56.1500],
+      ["buceo", "Playa Buceo", 155, 0.9, -34.9070, -56.1330],
+      ["malvin", "Playa Malvín", 165, 1, -34.9040, -56.1100],
+      ["playa-verde", "Playa Verde", 170, 1, -34.8950, -56.0800],
+      ["carrasco", "Playa Carrasco", 175, 1, -34.8900, -56.0500]])
+  ];
+  BEACHES.forEach(b => { b.dept = "Rocha"; });
+  const ALL_BEACHES = BEACHES.concat(OTHERS);
+  const CITIES_BY_DEPT = {};
+  ALL_BEACHES.forEach(b => { (CITIES_BY_DEPT[b.dept] = CITIES_BY_DEPT[b.dept] || []); if (!CITIES_BY_DEPT[b.dept].includes(b.city)) CITIES_BY_DEPT[b.dept].push(b.city); });
+  CITIES_BY_DEPT.Rocha.sort((a, b) => (a === "La Paloma" ? -1 : b === "La Paloma" ? 1 : 0));
+  const DEPTS = ["Rocha", "Maldonado", "Canelones", "Montevideo"];
+  const pointsOf = dept => [...new Set(ALL_BEACHES.filter(b => b.dept === dept).map(b => b.point || "paloma"))].sort((a, b) => (a === "paloma" ? -1 : b === "paloma" ? 1 : 0));
 
   const WIND_OK = 8, WIND_MAX = 30;      // km/h de viento efectivo: empieza a molestar / puntaje 0
   const WAVE_OK = 0.4, WAVE_MAX = 1.8;   // metros de ola efectiva: cómoda / puntaje 0
@@ -221,8 +297,7 @@
     return { times: x.time, byTime: out };
   }
 
-  async function fetchForecast(nDays = 7, past = 0) {
-    const names = Object.keys(POINTS);
+  async function fetchForecast(nDays = 7, past = 0, names = ["paloma", "pedrera"]) {
     const res = await Promise.allSettled(names.map(n => fetchPoint(POINTS[n], nDays, past)));
     if (res[0].status !== "fulfilled") throw res[0].reason;   // sin La Paloma no hay página
     const base = res[0].value;
@@ -244,5 +319,5 @@
     return new Intl.DateTimeFormat("sv-SE", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date()).replace(" ", "T");
   }
 
-  globalThis.PLAYAS = { TZ, BEACHES, CITIES, tideText, POINTS, weatherFor, scoreBeach, rankAt, explain, ACTIVITIES, fetchForecast, nowLocal, dirName, label, m1, angDiff };
+  globalThis.PLAYAS = { TZ, BEACHES, ALL_BEACHES, DEPTS, CITIES_BY_DEPT, pointsOf, CITIES, tideText, POINTS, weatherFor, scoreBeach, rankAt, explain, ACTIVITIES, fetchForecast, nowLocal, dirName, label, m1, angDiff };
 })();

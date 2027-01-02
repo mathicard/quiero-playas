@@ -44,7 +44,7 @@ async function masVotada(day) {
     if (!r.ok) return null;
     const o = (await r.json()) || {};
     const top = Object.entries(o).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1])[0];
-    const b = top && P.BEACHES.find(x => x.id === top[0]);
+    const b = top && P.ALL_BEACHES.find(x => x.id === top[0]);
     return b ? `${b.name} (${top[1]} ${top[1] === 1 ? "voto" : "votos"})` : null;
   } catch { return null; }
 }
