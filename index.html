@@ -61,6 +61,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 .controls{padding-block:6px 16px;display:grid;gap:12px}
 .seg[hidden]{display:none}
 .geo{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
+.sel{appearance:none;-webkit-appearance:none;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230b2236' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;color:#0b2236;font:700 15px/1.2 inherit;font-family:inherit;border-radius:999px;padding:9px 40px 9px 18px;min-height:42px;max-width:100%;min-width:220px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.sel:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
 #depts,#cities{overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
 #depts::-webkit-scrollbar,#cities::-webkit-scrollbar{display:none}
 #depts button,#cities button{white-space:nowrap;flex:none;scroll-snap-align:center}
@@ -68,8 +70,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
   .geo{display:grid;gap:8px}
   #depts{display:grid;grid-template-columns:repeat(4,1fr);width:100%;gap:2px}
   #depts button{padding:7px 2px;font-size:13.5px;min-height:38px}
-  #cities{width:100%}
-  #cities button{padding:7px 14px}
+  .sel{width:100%}
   .top{top:calc(-1*var(--hide,0px))!important}
 }
 .seg{display:inline-flex;gap:2px;background:rgba(255,255,255,.1);border-radius:999px;padding:4px;width:max-content;max-width:100%}
@@ -95,7 +96,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
   <div class="wrap controls">
     <div class="geo">
       <div class="seg" id="depts" role="group" aria-label="Departamento"></div>
-      <div class="seg" id="cities" role="group" aria-label="Localidad"></div>
+      <select class="sel" id="cities" aria-label="Elegir playa o localidad"></select>
     </div>
     <div class="row2">
       <div class="seg" id="days" role="group" aria-label="Día"></div>
@@ -390,8 +391,8 @@ footer{background:transparent!important;color:var(--soft)!important;border-top:1
 .install[hidden],.install [hidden]{display:none!important}
 footer .linkbtn{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 </style>
-<script src="config.js?v=16"></script>
-<script src="playas.js?v=16"></script>
+<script src="config.js?v=17"></script>
+<script src="playas.js?v=17"></script>
 <script>
 {
 const P=globalThis.PLAYAS, CFG=globalThis.PLAYAS_CONFIG||{};
@@ -419,7 +420,7 @@ function save(){
 
 const slug=c=>c.toLowerCase().replace(/\s+/g,"-");
 const CITY_DEPT=Object.fromEntries(P.DEPTS.flatMap(d=>P.CITIES_BY_DEPT[d].map(c=>[c,d])));
-let dept="Rocha", city="La Paloma";
+let dept="Rocha", city="La Paloma", beach=null;
 (()=>{
   const hsh=location.hash.slice(1), f=Object.keys(CITY_DEPT).find(c=>slug(c)===hsh)||P.DEPTS.find(d=>slug(d)===hsh);
   if(f){if(CITY_DEPT[f]){city=f;dept=CITY_DEPT[f]}else{dept=f;city="todas"}return}
@@ -432,7 +433,7 @@ let dept="Rocha", city="La Paloma";
 const ACTS=P.ACTIVITIES, ACT_ICON={sol:"☀️",surf:"🏄",caminar:"🚶",familia:"👨‍👩‍👧"};
 let act=(()=>{try{const q=new URLSearchParams(location.search).get("act");if(ACTS.some(a=>a.id===q))return q}catch(e){}try{const v=localStorage.getItem(ACT_KEY);if(ACTS.some(a=>a.id===v))return v}catch(e){}return "sol"})();
 const actInfo=()=>ACTS.find(a=>a.id===act);
-const visible=()=>beaches.filter(b=>b.dept===dept&&(city==="todas"||b.city===city));
+const visible=()=>beaches.filter(b=>b.dept===dept&&(beach?b.id===beach:(city==="todas"||b.city===city)));
 const rankAt=h=>P.rankAt(visible(),h,act);
 
 // Me gusta: un contador compartido por playa y por día, guardado en Firebase
@@ -543,7 +544,7 @@ async function init(){
 }
 async function changeDept(d,c){
   const keep=selDay;
-  dept=d; city=c; mapSel=null; delete $("mapwrap").dataset.centered;
+  dept=d; city=c; beach=null; mapSel=null; delete $("mapwrap").dataset.centered;
   try{localStorage.setItem(DEPT_KEY,d);localStorage.setItem(CITY_KEY,c)}catch(err){}
   history.replaceState(null,"",c==="todas"?location.pathname+location.search+"#"+slug(d):"#"+slug(c));
   if(FC[d]){useFc(FC[d],keep);render();return}
@@ -736,9 +737,13 @@ const wxIco=(cc,pp=0,z=26,txt="")=>{
 
 function renderChips(){
   $("depts").innerHTML=P.DEPTS.map(d=>`<button type="button" data-d="${esc(d)}" aria-pressed="${d===dept}">${esc(d)}</button>`).join("");
-  const cs=P.CITIES_BY_DEPT[dept]; $("cities").hidden=cs.length<2;
-  $("cities").innerHTML=[["todas","Todas"],...cs.map(c=>[c,c])].map(([v,t])=>`<button type="button" data-c="${esc(v)}" aria-pressed="${v===city}">${esc(t)}</button>`).join("");
-  const on=$("cities").querySelector("[aria-pressed=true]"); if(on&&$("cities").scrollWidth>$("cities").clientWidth) $("cities").scrollLeft=Math.max(0,on.offsetLeft-($("cities").clientWidth-on.offsetWidth)/2);
+  const cs=P.CITIES_BY_DEPT[dept], mine=beaches.filter(b=>b.dept===dept);
+  const opt=b=>`<option value="b:${esc(b.id)}">${esc(b.name)}</option>`;
+  $("cities").innerHTML=`<option value="todas">Todas las playas de ${esc(dept)}</option>`+cs.map(c=>{
+    const bs=mine.filter(b=>b.city===c);
+    return cs.length<2?`<optgroup label="${esc(c)}">${bs.map(opt).join("")}</optgroup>`:`<optgroup label="${esc(c)}"><option value="c:${esc(c)}">Todas en ${esc(c)}</option>${bs.map(opt).join("")}</optgroup>`;
+  }).join("");
+  $("cities").value=beach?"b:"+beach:city==="todas"?"todas":cs.length<2?"todas":"c:"+city;
   setHide();
 }
 // En el celular, el encabezado deja de ocupar lugar al bajar: solo quedan los días y las horas fijos
@@ -1002,7 +1007,7 @@ function renderMapInfo(){
   box.innerHTML=`<span class="mi-s" style="background:${color(sc.total)}">${sc.total}</span><div><b>${esc(b.name)}</b> <small>${esc(b.city)} · puesto ${rk} de ${r.length} · ${esc(P.label(sc.total))}</small><p>${esc(bits.join(", "))}.${b.lowTide?" Con marea baja: "+esc(b.lowTide)+".":""}</p></div><button type="button" class="mi-x" aria-label="Cerrar">×</button>`;
   box.hidden=false;
 }
-const mapPick=e=>{if(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" ")return;const id=e.target.closest(".pin")?.dataset.id;if(!id)return;if(id.startsWith("city:")){e.preventDefault();city=id.slice(5);mapSel=null;delete $("mapwrap").dataset.centered;try{localStorage.setItem(CITY_KEY,city)}catch(err){}history.replaceState(null,"","#"+slug(city));render();return}e.preventDefault();mapSel=mapSel===id?null:id;if(lastMap)drawMap(...lastMap)};
+const mapPick=e=>{if(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" ")return;const id=e.target.closest(".pin")?.dataset.id;if(!id)return;if(id.startsWith("city:")){e.preventDefault();city=id.slice(5);beach=null;mapSel=null;delete $("mapwrap").dataset.centered;try{localStorage.setItem(CITY_KEY,city)}catch(err){}history.replaceState(null,"","#"+slug(city));render();return}e.preventDefault();mapSel=mapSel===id?null:id;if(lastMap)drawMap(...lastMap)};
 $("map").addEventListener("click",mapPick);$("map").addEventListener("keydown",mapPick);
 $("mapInfo").addEventListener("click",e=>{if(e.target.closest(".mi-x")){mapSel=null;if(lastMap)drawMap(...lastMap)}});
 
@@ -1089,7 +1094,14 @@ function renderCfg(){
 }
 
 $("acts").addEventListener("click",e=>{const a=e.target.closest("button")?.dataset.a;if(!a||a===act)return;act=a;try{localStorage.setItem(ACT_KEY,a)}catch(err){}if(H.length)render()});
-$("cities").addEventListener("click",e=>{const c=e.target.closest("button")?.dataset.c;if(!c||c===city)return;city=c;mapSel=null;delete $("mapwrap").dataset.centered;try{localStorage.setItem(CITY_KEY,c)}catch(err){}history.replaceState(null,"",c==="todas"?location.pathname+location.search+"#"+slug(dept):"#"+slug(c));if(H.length)render()});
+$("cities").addEventListener("change",e=>{
+  const v=e.target.value; mapSel=null; beach=null; delete $("mapwrap").dataset.centered;
+  if(v==="todas") city="todas"; else if(v.startsWith("c:")) city=v.slice(2);
+  else{beach=v.slice(2);city=beaches.find(b=>b.id===beach)?.city||"todas"}
+  try{localStorage.setItem(CITY_KEY,city)}catch(err){}
+  history.replaceState(null,"",city==="todas"?location.pathname+location.search+"#"+slug(dept):"#"+slug(city));
+  if(H.length) render();
+});
 $("depts").addEventListener("click",e=>{const d=e.target.closest("button")?.dataset.d;if(!d||d===dept)return;changeDept(d,"todas")});
 const pickDay=d=>{selDay=d;const now=P.nowLocal().slice(0,13);const i=H.findIndex(h=>h.day===d&&h.hour===12&&h.time.slice(0,13)>=now);selIdx=i>=0?i:H.findIndex(h=>h.day===d);render()};
 $("days").addEventListener("click",e=>{const d=e.target.closest("button")?.dataset.d;if(d)pickDay(d)});
